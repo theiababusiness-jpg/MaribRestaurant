@@ -65,6 +65,10 @@ jobs:
             if [ -d public/images ]; then cp -rn public/images/. ../public_html/images/ || true; fi
             if [ -d images ]; then cp -rn images/. ../public_html/images/ || true; fi
             echo "IMG_COUNTS after: public_html=$(find ../public_html/images -type f | wc -l)"
+            echo "SEARCH missing samples:"
+            find /home/u384149813 -name "6b07ffbb-6010-43aa-9298-78bd7b4f159c.webp" -o -name "9fc2f9eb-8b93-4ec8-9cc8-78f7499ab4ba.webp" -o -name "c29451ab-4cdc-42bd-9242-8d748e7da1ca.webp" -o -name "73da4d1e-939a-4510-a5e4-f8d97acae21d.webp" 2>/dev/null
+            echo "STORAGE_COUNTS: laravel_storage=$(find storage/app/public -type f 2>/dev/null | wc -l) public_html_storage=$(find ../public_html/storage -type f 2>/dev/null | wc -l)"
+            ls -R ../public_html/storage 2>/dev/null | head -30
             ls ../public_html/images/ 2>/dev/null | head -20
 
             echo "== Install public_html entry point =="
