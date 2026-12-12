@@ -1002,15 +1002,26 @@ html{ scroll-behavior:smooth; }
   display:flex;
   gap:16px;
   align-items:center;
-  background:var(--card);
-  border:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(155,92,152,.16), rgba(255,255,255,.48));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(122,62,120,.22);
   border-radius:18px;
   padding:14px;
-  transition: box-shadow .15s ease, transform .08s ease;
+  box-shadow:0 10px 30px rgba(90,42,87,.12), inset 0 1px 0 rgba(255,255,255,.65);
+  transition: box-shadow .15s ease, transform .15s ease;
 }
 .product-row:hover{
-  transform:translateY(-1px);
-  box-shadow:0 10px 26px rgba(0,0,0,.08);
+  transform:translateY(-2px);
+  box-shadow:0 16px 38px rgba(90,42,87,.18), inset 0 1px 0 rgba(255,255,255,.65);
+}
+body.dark .product-row{
+  background:linear-gradient(135deg, rgba(155,92,152,.20), rgba(255,255,255,.06));
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+}
+body.dark .product-row:hover{
+  box-shadow:0 16px 38px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
 }
 
 .product-row__media{
