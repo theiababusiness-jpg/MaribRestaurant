@@ -36,17 +36,13 @@
         @endif
 
         <div class="product-row__foot">
-            <span class="product-row__price">
-                @if($displayPrice !== null)
-                    {{ $displayPrice }} {{ FrontLang::t('ريال', 'SAR') }}
-                @else
-                    {{ FrontLang::t('السعر عند الطلب', 'Ask cashier') }}
-                @endif
-            </span>
-
             @if($requiresDetails)
                 <a class="pill-btn pill-btn--details" href="{{ route('product.show', $p) }}">
-                    {{ FrontLang::t('تفاصيل الطلب', 'Order details') }}
+                    <span>{{ FrontLang::t('تفاصيل الطلب', 'Order details') }}</span>
+                    @if($displayPrice !== null)
+                        <span class="pill-btn__price">{{ $displayPrice }} {{ FrontLang::t('ريال', 'SAR') }}</span>
+                    @endif
+                    <span class="pill-btn__chev" aria-hidden="true">‹</span>
                 </a>
             @else
                 {{-- إضافة مباشرة: بنفس الافتراضيات في صفحة المنتج
@@ -60,9 +56,12 @@
                             <input type="hidden" name="options[]" value="{{ $group->options->first()->id }}">
                         @endif
                     @endforeach
-                    <button type="submit" class="pill-btn pill-btn--add">
-                        <span class="pill-btn__plus">+</span>
-                        {{ FrontLang::t('إضافة', 'Add') }}
+                    <button type="submit" class="pill-btn pill-btn--add" aria-label="{{ FrontLang::t('إضافة إلى السلة', 'Add to cart') }}">
+                        <span>{{ FrontLang::t('إضافة', 'Add') }}</span>
+                        @if($displayPrice !== null)
+                            <span class="pill-btn__price">{{ $displayPrice }} {{ FrontLang::t('ريال', 'SAR') }}</span>
+                        @endif
+                        <span class="pill-btn__plus" aria-hidden="true">+</span>
                     </button>
                 </form>
             @endif
