@@ -59,7 +59,12 @@
                                 <td>{{ $cat->id }}</td>
 
                                 <!-- name: اسم التصنيف -->
-                                <td><strong>{{ $cat->name }}</strong></td>
+                                <td>
+                                    @if($cat->image_path)
+                                        <img src="{{ asset($cat->image_path) }}" alt="" style="width:38px; height:38px; border-radius:50%; object-fit:cover; vertical-align:middle; margin-left:8px;">
+                                    @endif
+                                    <strong>{{ $cat->name }}</strong>
+                                </td>
 
                                 <!-- description: وصف التصنيف -->
                                 <td style="opacity:.8;">{{ $cat->description ?? '-' }}</td>

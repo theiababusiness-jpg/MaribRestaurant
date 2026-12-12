@@ -26,7 +26,7 @@
 
     <!-- فورم الإضافة -->
     <div class="card" style="margin-top:14px;">
-        <form action="{{ route('admin.categories.store') }}" method="POST" style="display:grid; gap:12px;">
+        <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data" style="display:grid; gap:12px;">
             @csrf
 
             <!-- name: اسم التصنيف -->
@@ -71,6 +71,14 @@
 
 
 
+            <!-- image: صورة التصنيف -->
+            <div>
+                <label class="label">صورة التصنيف (اختياري)</label>
+                <input class="input" type="file" name="image" accept="image/*" onchange="previewCategoryImage(this)">
+                <small style="opacity:.7;">تظهر كصورة الدائرة في المنيو والصفحة الرئيسية. إذا لم تختر صورة ستظهر صورة أول منتج في التصنيف.</small>
+                <img id="categoryImagePreview" src="" alt="" style="display:none; width:110px; height:110px; object-fit:cover; border-radius:50%; margin-top:8px;">
+            </div>
+
             <!-- slug: رابط التصنيف -->
             <div>
                 <label class="label">Slug (اختياري)</label>
@@ -101,5 +109,14 @@
 
 </div>
 <script src="{{ asset('js/auto-translate.js') }}"></script>
+<script>
+function previewCategoryImage(input) {
+    const img = document.getElementById('categoryImagePreview');
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function (e) { img.src = e.target.result; img.style.display = 'block'; };
+    reader.readAsDataURL(input.files[0]);
+}
+</script>
 </body>
 </html>

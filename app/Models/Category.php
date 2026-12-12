@@ -12,6 +12,7 @@ class Category extends Model
         'description',
         'description_en',
         'slug',
+        'image_path',
         'is_active',
         'sort_order',
         'seo_title',

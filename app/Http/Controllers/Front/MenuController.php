@@ -41,11 +41,14 @@ class MenuController extends Controller
             ])
             ->get();
 
-        // صورة غلاف لكل تصنيف لعرضها في الدوائر (أول صورة منتج نشط في التصنيف)
+        // صورة غلاف لكل تصنيف: صورة التصنيف من لوحة التحكم إن وُجدت،
+        // وإلا أول صورة منتج نشط في التصنيف.
         $categories->each(function (Category $category) {
-            $category->cover_image = $category->products->first(
-                fn ($product) => filled($product->image_path)
-            )?->image_path;
+            $category->cover_image = filled($category->image_path)
+                ? $category->image_path
+                : $category->products->first(
+                    fn ($product) => filled($product->image_path)
+                )?->image_path;
         });
 
         $activeCategorySlug = null;

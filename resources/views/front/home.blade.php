@@ -278,23 +278,29 @@ use Carbon\Carbon;
     </p>
 
 </div>
-{{-- شريط تصنيفات --}}
-<div style="margin-top:14px;" class="dark-section">
-    <div style="display:flex; gap:10px; overflow:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch;">
-
-        <a class="btn dark-btn" href="{{ route('menu.index') }}">
-            {{ FrontLang::t('عرض المنيو', 'View Menu') }}
+{{-- شريط التصنيفات: دوائر كالمنيو داخل شريط زجاجي ثابت يظهر ما خلفه عند السحب --}}
+<div class="home-cats-wrap">
+    <div class="home-cats">
+        <a class="menu-cat {{ ($catSlug === '' && empty($q)) ? 'is-active' : '' }}" href="{{ route('menu.index') }}">
+            <span class="menu-cat__img">🧾</span>
+            <span class="menu-cat__name">{{ FrontLang::t('المنيو', 'Menu') }}</span>
         </a>
 
         @foreach($categories as $cat)
             <a
-                class="chip {{ ($catSlug === $cat->slug) ? 'chip--active' : '' }} btn dark-chip"
+                class="menu-cat {{ ($catSlug === $cat->slug) ? 'is-active' : '' }}"
                 href="{{ route('home', ['cat' => $cat->slug]) }}#home-products"
             >
-                {{ FrontLang::db($cat->name, $cat->name_en) }}
+                <span class="menu-cat__img">
+                    @if(!empty($cat->cover_image))
+                        <img src="{{ asset($cat->cover_image) }}" alt="" loading="lazy">
+                    @else
+                        🍽️
+                    @endif
+                </span>
+                <span class="menu-cat__name">{{ FrontLang::db($cat->name, $cat->name_en) }}</span>
             </a>
         @endforeach
-
     </div>
 </div>
 

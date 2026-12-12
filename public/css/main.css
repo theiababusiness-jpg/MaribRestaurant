@@ -128,6 +128,10 @@ body{
   background: var(--primary-color);
   color:#fff;
   padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
 }
 
 .site-header__inner{
@@ -284,6 +288,7 @@ body[dir="rtl"] .nav{ justify-content: flex-start; }
 
 /* responsive switch */
 @media (max-width: 768px){
+  :root{ --header-h: 76px; }
   .header-desktop{ display:none; }
   .header-mobile{ display:flex; }
 }
@@ -962,7 +967,7 @@ html{ scroll-behavior:smooth; }
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
   position:sticky;
-  top:0;
+  top:var(--header-h);
   z-index:30;
   background:var(--card);
 }
@@ -1003,7 +1008,7 @@ html{ scroll-behavior:smooth; }
   box-shadow:0 0 0 4px rgba(122,62,120,.18), 0 8px 22px rgba(122,62,120,.35);
 }
 
-.menu-section{ scroll-margin-top:132px; }
+.menu-section{ scroll-margin-top:calc(var(--header-h) + 118px); }
 
 .menu-section__title{
   display:flex;
@@ -1170,4 +1175,95 @@ body.dark .menu-cat.is-active .menu-cat__img{
   .product-row__media img,
   .product-row__placeholder{ height:104px; }
   .product-row__title{ font-size:17px; }
+}
+
+/* =========================================================
+   HOME CATEGORIES (Glass sticky bar — دوائر التصنيفات)
+   يستخدم في: front/home — خلفية زجاجية يظهر ما خلفها عند السحب
+========================================================= */
+.home-cats-wrap{
+  position: sticky;
+  top: var(--header-h);
+  z-index: 25;
+  margin-top: 14px;
+  border-radius: 20px;
+  padding: 8px 6px 2px;
+  background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.30));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 10px 28px rgba(90,42,87,.10);
+}
+body.dark .home-cats-wrap{
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+  border-color: rgba(255,255,255,.14);
+}
+.home-cats{
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.home-cats::-webkit-scrollbar{ display: none; }
+
+/* =========================================================
+   WHATSAPP FLOATING BUTTON (زر واتساب عائم حيوي قابل للسحب)
+   يستخدم في: layouts/app
+========================================================= */
+.wa-float{
+  position: fixed;
+  bottom: 18px;
+  inset-inline-end: 18px;
+  z-index: 45;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(18,140,70,.38);
+  cursor: grab;
+  touch-action: none;
+  animation: waFloatIn .5s ease both;
+}
+.wa-float:active{ cursor: grabbing; }
+.wa-float__pulse{
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37,211,102,.45);
+  animation: waPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+.wa-float__icon{
+  position: relative;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  animation: waBob 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.wa-float__icon svg{ width: 100%; height: 100%; display: block; }
+
+@keyframes waFloatIn{
+  from{ opacity: 0; transform: scale(.6); }
+  to{ opacity: 1; transform: scale(1); }
+}
+@keyframes waPulse{
+  0%{ transform: scale(1); opacity: .7; }
+  100%{ transform: scale(1.7); opacity: 0; }
+}
+@keyframes waBob{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .wa-float,
+  .wa-float__pulse,
+  .wa-float__icon{ animation: none; }
 }

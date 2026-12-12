@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Services\Images\ImageProcessingService;
 use Illuminate\Http\Request;
 
 /**
@@ -46,7 +47,7 @@ class CategoryController extends Controller
      * store:
      * حفظ تصنيف جديد
      */
-    public function store(Request $request)
+    public function store(Request $request, ImageProcessingService $images)
     {
         // validate: التحقق من المدخلات
         $data = $request->validate([
@@ -57,6 +58,7 @@ class CategoryController extends Controller
             'slug'        => ['nullable', 'string', 'max:255', 'unique:categories,slug'],
             'is_active'   => ['nullable', 'boolean'],
             'sort_order'  => ['nullable', 'integer', 'min:0'],
+            'image'       => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         // is_active: لو checkbox غير محدد لن يرسل، فنخليه 0
@@ -70,7 +72,22 @@ class CategoryController extends Controller
             $data['slug'] = $this->makeArabicSlug($data['name']);
         }
 
-        Category::create($data);
+        unset($data['image']);
+
+        $images->persist(
+            $request->file('image'),
+            null,
+            'images/categories',
+            function (?string $imagePath) use ($data) {
+                $payload = $data;
+
+                if ($imagePath !== null) {
+                    $payload['image_path'] = $imagePath;
+                }
+
+                return Category::create($payload);
+            }
+        );
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'تم إضافة التصنيف بنجاح');
@@ -89,7 +106,7 @@ class CategoryController extends Controller
      * update:
      * تحديث تصنيف
      */
-    public function update(Request $request, Category $category)
+    public function update(Request $request, Category $category, ImageProcessingService $images)
     {
         // validate: التحقق من المدخلات
         $data = $request->validate([
@@ -100,6 +117,7 @@ class CategoryController extends Controller
             'slug'        => ['nullable', 'string', 'max:255', 'unique:categories,slug,' . $category->id],
             'is_active'   => ['nullable', 'boolean'],
             'sort_order'  => ['nullable', 'integer', 'min:0'],
+            'image'       => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         // is_active: checkbox
@@ -113,7 +131,24 @@ class CategoryController extends Controller
             $data['slug'] = $this->makeArabicSlug($data['name']);
         }
 
-        $category->update($data);
+        unset($data['image']);
+
+        $images->persist(
+            $request->file('image'),
+            $category->image_path,
+            'images/categories',
+            function (?string $imagePath) use ($category, $data) {
+                $payload = $data;
+
+                if ($imagePath !== null) {
+                    $payload['image_path'] = $imagePath;
+                }
+
+                $category->update($payload);
+
+                return $category;
+            }
+        );
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'تم تعديل التصنيف بنجاح');
@@ -123,10 +158,12 @@ class CategoryController extends Controller
      * destroy:
      * حذف تصنيف
      */
-    public function destroy(Category $category)
+    public function destroy(Category $category, ImageProcessingService $images)
     {
         // لاحقا: نمنع الحذف إذا يوجد منتجات داخل التصنيف
+        $imagePath = $category->image_path;
         $category->delete();
+        $images->delete($imagePath);
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'تم حذف التصنيف');

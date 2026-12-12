@@ -10,6 +10,83 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     console.log('front.js loaded');
+
+    /*
+      زر واتساب العائم: قابل للسحب لأي مكان (النقر العادي يفتح المحادثة)،
+      ويُثبَّت عند الحافة الأقرب أفقيًّا بعد السحب ويُحفظ مكانه.
+    */
+    const waButton = document.getElementById('waFloat');
+    if (waButton) {
+        const WA_POS_KEY = 'waFloatPos';
+
+        function clampWa(value, max) {
+            return Math.min(Math.max(value, 6), Math.max(max, 6));
+        }
+
+        function applyWaPos(pos) {
+            if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') return;
+            if (pos.x > window.innerWidth - 70 || pos.y > window.innerHeight - 70) return;
+            waButton.style.insetInlineEnd = 'auto';
+            waButton.style.bottom = 'auto';
+            waButton.style.left = pos.x + 'px';
+            waButton.style.top = pos.y + 'px';
+        }
+
+        try {
+            applyWaPos(JSON.parse(localStorage.getItem(WA_POS_KEY) || 'null'));
+        } catch (e) { /* تجاهل */ }
+
+        let waDragging = false;
+        let waMoved = false;
+        let waStartX = 0, waStartY = 0, waOrigX = 0, waOrigY = 0;
+
+        waButton.addEventListener('pointerdown', function (event) {
+            const rect = waButton.getBoundingClientRect();
+            waDragging = true;
+            waMoved = false;
+            waStartX = event.clientX;
+            waStartY = event.clientY;
+            waOrigX = rect.left;
+            waOrigY = rect.top;
+            waButton.style.insetInlineEnd = 'auto';
+            waButton.style.bottom = 'auto';
+            waButton.style.left = rect.left + 'px';
+            waButton.style.top = rect.top + 'px';
+            try { waButton.setPointerCapture(event.pointerId); } catch (e) { /* تجاهل */ }
+        });
+
+        waButton.addEventListener('pointermove', function (event) {
+            if (!waDragging) return;
+            const dx = event.clientX - waStartX;
+            const dy = event.clientY - waStartY;
+            if (Math.abs(dx) + Math.abs(dy) > 6) waMoved = true;
+            if (!waMoved) return;
+            const maxX = window.innerWidth - waButton.offsetWidth - 6;
+            const maxY = window.innerHeight - waButton.offsetHeight - 6;
+            waButton.style.left = clampWa(waOrigX + dx, maxX) + 'px';
+            waButton.style.top = clampWa(waOrigY + dy, maxY) + 'px';
+        });
+
+        function endWaDrag() {
+            if (!waDragging) return;
+            waDragging = false;
+            if (!waMoved) return;
+            const rect = waButton.getBoundingClientRect();
+            const snapLeft = rect.left + rect.width / 2 < window.innerWidth / 2;
+            const snappedX = snapLeft ? 14 : window.innerWidth - rect.width - 14;
+            waButton.style.left = snappedX + 'px';
+            try {
+                localStorage.setItem(WA_POS_KEY, JSON.stringify({ x: snappedX, y: rect.top }));
+            } catch (e) { /* تجاهل */ }
+            waButton.addEventListener('click', function suppressWaClick(event) {
+                event.preventDefault();
+                waButton.removeEventListener('click', suppressWaClick);
+            }, { once: true });
+        }
+
+        waButton.addEventListener('pointerup', endWaDrag);
+        waButton.addEventListener('pointercancel', endWaDrag);
+    }
 });
 /*
   Promo Slider (3 cards)

@@ -25,6 +25,24 @@ class HomeController extends Controller
             ->orderByDesc('id')
             ->get();
 
+        // صورة غلاف لكل تصنيف: صورة التصنيف من لوحة التحكم إن وُجدت،
+        // وإلا أول صورة منتج نشط في التصنيف.
+        $categories->each(function (Category $category) {
+            if (filled($category->image_path)) {
+                $category->cover_image = $category->image_path;
+                return;
+            }
+
+            $category->cover_image = Product::query()
+                ->where('category_id', $category->id)
+                ->where('is_active', 1)
+                ->whereNotNull('image_path')
+                ->where('image_path', '!=', '')
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->value('image_path');
+        });
+
         $productsQuery = Product::query()
             ->where('is_active', 1)
             ->with(['category', 'optionGroups.options'])
