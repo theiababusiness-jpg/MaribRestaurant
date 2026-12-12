@@ -35,7 +35,7 @@
 
   --header-h: 68px;
 }
-body.dark {
+body.dark, html.dark-init {
   --bg: #0f0f11;
   --bg-soft: #16161a;
   --card: #1c1c21;

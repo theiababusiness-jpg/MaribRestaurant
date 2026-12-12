@@ -328,3 +328,84 @@ transform:translateX(26px);
 }
 /* نهاية صندوق اختيار الرسالة الخاصة بالمتجات الغير معروضة */
 
+/* =========================================
+   الوضع الداكن للإدارة (body.dark من variables.css)
+   ========================================= */
+
+body.dark{
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark .card{
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+body.dark .input,
+body.dark .card input,
+body.dark .card textarea,
+body.dark .card select{
+  background: var(--bg-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark .btn--ghost{
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+}
+
+body.dark .table th,
+body.dark .table td{
+  border-bottom-color: var(--border);
+  color: var(--text);
+}
+
+body.dark .badge--ok,
+body.dark .alert--success{
+  color: #7bd88a;
+}
+
+body.dark .badge--off,
+body.dark .alert--danger{
+  color: #ff8f9d;
+}
+
+body.dark .toggle-slider{
+  background: #555;
+}
+
+body.dark .dashboard-card:hover{
+  box-shadow: 0 14px 35px rgba(0,0,0,.5);
+}
+
+/* زر تبديل الوضع الداكن (يُنشأ من admin-theme.js) */
+.admin-theme-toggle{
+  position: fixed;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.12);
+  background: #fff;
+  color: #333;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.dark .admin-theme-toggle{
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
     <meta charset="UTF-8">
     <title>إضافة خيار - مأرب</title>
     <link rel="stylesheet" href="/css/variables.css">
@@ -61,5 +62,6 @@
 </div>
 <script src="{{ asset('js/auto-translate.js') }}"></script>
 
+<script src="{{ asset('js/admin-theme.js') }}"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تعديل تصنيف - مطعم مأرب</title>
@@ -122,5 +123,6 @@ function previewCategoryImage(input) {
 }
 </script>
 
+<script src="{{ asset('js/admin-theme.js') }}"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() ?? 'ar' }}">
 <head>
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,5 +36,6 @@
     </footer>
     <script src="{{ asset('js/auto-translate.js') }}"></script>
     <script src="/js/admin.js"></script>
+    <script src="{{ asset('js/admin-theme.js') }}"></script>
 </body>
 </html>
