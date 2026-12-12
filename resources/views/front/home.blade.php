@@ -195,9 +195,9 @@ use Carbon\Carbon;
       if (abs === 0) {
         z = 30; opacity = 1;
       } else if (abs === 1) {
-        x = offset * 56; scale = .78; rotateY = offset * -36; translateZ = -120; opacity = .92; z = 20;
+        x = offset * 50; scale = .78; rotateY = offset * -36; translateZ = -120; opacity = .92; z = 20;
       } else if (abs === 2) {
-        x = offset * 102; scale = .6; rotateY = offset * -46; translateZ = -230; opacity = .5; z = 10;
+        x = offset * 92; scale = .6; rotateY = offset * -46; translateZ = -230; opacity = .5; z = 10;
       } else {
         x = offset * 150; scale = .55; rotateY = offset * -50; translateZ = -300; opacity = 0; z = 0;
       }

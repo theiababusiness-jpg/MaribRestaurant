@@ -463,6 +463,12 @@ body[dir="rtl"] .nav{ justify-content: flex-start; }
   padding: 14px 18px;
   border-radius: 12px;
   max-width: min(520px, 92%);
+  transition: opacity .5s ease;
+}
+
+/* نص البطاقات الجانبية مخفي حتى تصل للمقدمة (تركيز بصري على الأمامية) */
+.slide:not(.active) .slide__caption {
+  opacity: 0;
 }
 
 .slide__caption h2 {
