@@ -103,16 +103,6 @@ use Carbon\Carbon;
                 }
             @endphp
 
-            @if($bannerLink)
-                <div style="margin-top:10px;">
-                    <a class="btn " href="{{ $bannerLink }}">
-                        {{ !empty($banner->link_text)
-                            ? $banner->link_text
-                            : FrontLang::t('المزيد', 'More') }}
-                    </a>
-                </div>
-            @endif
-
             <div class="slide {{ $i === 0 ? 'active' : '' }}">
                 <img
                 src="{{ $banner->image_path
@@ -121,7 +111,7 @@ use Carbon\Carbon;
                         : $banner->image_path)
                     : '' }}"
                 alt="{{ $banner->title }}"
-                loading="lazy"
+                loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
             >
 
 
@@ -157,105 +147,119 @@ use Carbon\Carbon;
 
 <script>
 /*
-  سلايدر بسيط:
-  - تقليب تلقائي
-  - سحب بالجوال يمين/يسار
-  - نقاط (Dots) للتنقل
+  سلايدر العروض — Coverflow (دوران):
+  - بطاقة في المقدمة بالوسط كبيرة، والباقي خلفها على الجانبين بحجم أصغر وعمق ثلاثي الأبعاد
+  - كل 3 ثوانٍ تتبادل البطاقات أماكنها بحركة دائرية سلسة (بدون اختفاء/ظهور)
+  - سحب بالجوال + الضغط على بطاقة جانبية + نقاط التنقل
+  - إيقاف مؤقت عند التمرير فوقه أو لمسه، ولا تشغيل تلقائي مع تقليل الحركة
 */
 (function () {
-  const slider = document.getElementById('heroSlider');            // slider: عنصر السلايدر الرئيسي
-  const dotsWrap = document.getElementById('heroDots');            // dotsWrap: حاوية النقاط
+  const slider = document.getElementById('heroSlider');
   if (!slider) return;
 
-  const slides = Array.from(slider.querySelectorAll('.slide'));    // slides: كل الشرائح
-  if (slides.length === 0) return;
+  const slides = Array.from(slider.querySelectorAll('.slide'));
+  if (!slides.length) return;
 
-  let index = 0;          // index: رقم السلايد الحالي
-  let startX = 0;         // startX: بداية السحب بالجوال
-  let dragging = false;   // dragging: هل المستخدم يسحب حاليا؟
-  let timer = null;       // timer: مؤقت التقليب التلقائي
+  const dotsWrap = document.getElementById('heroDots');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AUTOPLAY_MS = 3000;
 
-  // makeDot: ينشئ نقطة واحدة
-  function makeDot(i){
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'انتقل إلى العرض رقم ' + (i+1));
-    btn.style.width = '10px';
-    btn.style.height = '10px';
-    btn.style.borderRadius = '999px';
-    btn.style.border = '0';
-    btn.style.cursor = 'pointer';
-    btn.style.opacity = '0.45';
-    btn.style.background = 'var(--primary-color)';
-    btn.addEventListener('click', () => {
-      showSlide(i);
-      startAuto();
+  let index = 0;
+  let timer = null;
+
+  const dots = slides.map(function (_, i) {
+    if (!dotsWrap) return null;
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'انتقل إلى العرض رقم ' + (i + 1));
+    dot.style.cssText = 'width:10px;height:10px;border-radius:999px;border:0;cursor:pointer;opacity:.45;background:var(--primary-color);transition:opacity .3s ease, transform .3s ease;padding:0;';
+    dot.addEventListener('click', function () { goTo(i); restartAutoplay(); });
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function circularOffset(i) {
+    const n = slides.length;
+    let offset = i - index;
+    if (offset > n / 2) offset -= n;
+    if (offset < -n / 2) offset += n;
+    return offset;
+  }
+
+  function render() {
+    slides.forEach(function (slide, i) {
+      const offset = circularOffset(i);
+      const abs = Math.abs(offset);
+      let x = 0, scale = 1, rotateY = 0, translateZ = 0, opacity = 0, z = 0;
+
+      if (abs === 0) {
+        z = 30; opacity = 1;
+      } else if (abs === 1) {
+        x = offset * 56; scale = .78; rotateY = offset * -36; translateZ = -120; opacity = .92; z = 20;
+      } else if (abs === 2) {
+        x = offset * 102; scale = .6; rotateY = offset * -46; translateZ = -230; opacity = .5; z = 10;
+      } else {
+        x = offset * 150; scale = .55; rotateY = offset * -50; translateZ = -300; opacity = 0; z = 0;
+      }
+
+      slide.style.transform = 'translate(-50%, -50%) translateX(' + x + '%) translateZ(' + translateZ + 'px) rotateY(' + rotateY + 'deg) scale(' + scale + ')';
+      slide.style.opacity = opacity;
+      slide.style.zIndex = z;
+      slide.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
+      slide.classList.toggle('active', offset === 0);
+      slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
     });
-    return btn;
-  }
 
-  // updateDots: يحدث شكل النقاط
-  function updateDots(){
-    if (!dotsWrap) return;
-    const dots = dotsWrap.querySelectorAll('button');
-    dots.forEach((d, i) => {
-      d.style.opacity = (i === index) ? '1' : '0.45';
-      d.style.transform = (i === index) ? 'scale(1.15)' : 'scale(1)';
+    dots.forEach(function (dot, i) {
+      if (!dot) return;
+      dot.style.opacity = i === index ? '1' : '.45';
+      dot.style.transform = i === index ? 'scale(1.25)' : 'scale(1)';
     });
   }
 
-  // showSlide: يعرض سلايد واحد ويخفي الباقي
-  function showSlide(i){
-    slides.forEach((s, k) => s.classList.toggle('active', k === i));
-    index = i;
-    updateDots();
-  }
+  function next() { index = (index + 1) % slides.length; render(); }
+  function prev() { index = (index - 1 + slides.length) % slides.length; render(); }
+  function goTo(i) { index = ((i % slides.length) + slides.length) % slides.length; render(); }
 
-  // next/prev: تنقل
-  function next(){ showSlide((index + 1) % slides.length); }
-  function prev(){ showSlide((index - 1 + slides.length) % slides.length); }
-
-  // startAuto/stopAuto: تقليب تلقائي
-  function startAuto(){
-    stopAuto();
-    timer = setInterval(next, 4500);
+  function startAutoplay() {
+    if (reducedMotion || slides.length < 2) return;
+    stopAutoplay();
+    timer = setInterval(next, AUTOPLAY_MS);
   }
-  function stopAuto(){
-    if (timer) clearInterval(timer);
-    timer = null;
+  function stopAutoplay() {
+    if (timer) { clearInterval(timer); timer = null; }
   }
+  function restartAutoplay() { startAutoplay(); }
 
-  // إنشاء النقاط حسب عدد السلايدات
-  if (dotsWrap){
-    dotsWrap.innerHTML = '';
-    slides.forEach((_, i) => dotsWrap.appendChild(makeDot(i)));
-  }
+  slides.forEach(function (slide, i) {
+    slide.addEventListener('click', function (event) {
+      if (circularOffset(i) === 0 || event.target.closest('a')) return;
+      goTo(i);
+      restartAutoplay();
+    });
+  });
 
-  // Touch events (سحب للجوال)
-  slider.addEventListener('touchstart', (e) => {
-    dragging = true;
-    startX = e.touches[0].clientX;
-    stopAuto();
+  let touchStartX = 0;
+  slider.addEventListener('touchstart', function (event) {
+    touchStartX = event.touches[0].clientX;
+    stopAutoplay();
   }, { passive: true });
 
-  slider.addEventListener('touchend', (e) => {
-    if (!dragging) return;
-    dragging = false;
-
-    const endX = e.changedTouches[0].clientX;
-    const diff = endX - startX;
-
-    // لو السحب أكثر من 40px نعتبره تنقل
+  slider.addEventListener('touchend', function (event) {
+    const diff = event.changedTouches[0].clientX - touchStartX;
     if (Math.abs(diff) > 40) {
-      if (diff < 0) next();
-      else prev();
+      if (diff < 0) { next(); } else { prev(); }
     }
-    startAuto();
+    restartAutoplay();
   }, { passive: true });
 
-  // تشغيل أولي
-  showSlide(0);
-  startAuto();
+  slider.addEventListener('mouseenter', stopAutoplay);
+  slider.addEventListener('mouseleave', restartAutoplay);
+  slider.addEventListener('focusin', stopAutoplay);
+  slider.addEventListener('focusout', restartAutoplay);
+
+  render();
+  startAutoplay();
 })();
 </script>
 
