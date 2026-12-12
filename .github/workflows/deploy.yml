@@ -75,7 +75,7 @@ jobs:
               ln -s ../laravel-app/storage/app/public ../public_html/storage || true
             fi
 
-            echo "== Laravel log (last 30 lines) =="
-            tail -n 30 storage/logs/laravel.log || true
+            echo "== Laravel log (last 150 lines) =="
+            tail -n 150 storage/logs/laravel.log || true
 
             echo "Deploy complete: $(git rev-parse --short HEAD)"
