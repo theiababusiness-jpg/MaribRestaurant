@@ -68,7 +68,8 @@
                 @foreach($categories as $cat)
                     <a
                         class="menu-cat {{ ($activeCategorySlug ?? '') === $cat->slug ? 'is-active' : '' }}"
-                        href="{{ route('menu.category', $cat) }}"
+                        href="#cat-{{ $cat->slug }}"
+                        data-cat-slug="{{ $cat->slug }}"
                     >
                         <span class="menu-cat__img">
                             @if(!empty($cat->cover_image))
@@ -82,16 +83,26 @@
                 @endforeach
             </div>
 
-            @if(!isset($products) || $products->count() === 0)
+            {{-- أقسام المنتجات حسب التصنيف (صفحة واحدة قابلة للتمرير) --}}
+            @php $hasAnyProducts = $categories->contains(fn ($category) => $category->products->count() > 0); @endphp
+
+            @if(!$hasAnyProducts)
                 <p class="page-subtitle dark-text">
-                    {{ FrontLang::t('لا توجد منتجات في هذا التصنيف حاليا.', 'No products in this category.') }}
+                    {{ FrontLang::t('لا توجد منتجات حاليا.', 'No products available right now.') }}
                 </p>
             @else
-                <div class="menu-products">
-                    @foreach($products as $p)
-                        @include('front.partials.product-row', ['p' => $p])
-                    @endforeach
-                </div>
+                @foreach($categories as $cat)
+                    @if($cat->products->count() > 0)
+                        <section class="menu-section" id="cat-{{ $cat->slug }}" data-cat-slug="{{ $cat->slug }}">
+                            <h3 class="menu-section__title">{{ FrontLang::db($cat->name, $cat->name_en ?? null) }}</h3>
+                            <div class="menu-products">
+                                @foreach($cat->products as $p)
+                                    @include('front.partials.product-row', ['p' => $p])
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
+                @endforeach
             @endif
         @endif
     @endif

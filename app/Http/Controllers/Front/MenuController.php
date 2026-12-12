@@ -25,49 +25,55 @@ class MenuController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
 
+        // التصنيفات محملة بمنتجاتها النشطة لعرض المنيو كاملًا مقسمًا
+        // حسب التصنيف في صفحة واحدة قابلة للتمرير (بدون بحث).
         $categories = Category::query()
             ->where('is_active', 1)
             ->orderBy('sort_order')
             ->orderByDesc('id')
+            ->with([
+                'products' => function ($query) {
+                    $query->where('is_active', 1)
+                        ->with('optionGroups.options')
+                        ->orderBy('sort_order')
+                        ->orderByDesc('id');
+                },
+            ])
             ->get();
 
         // صورة غلاف لكل تصنيف لعرضها في الدوائر (أول صورة منتج نشط في التصنيف)
         $categories->each(function (Category $category) {
-            $category->cover_image = Product::query()
-                ->where('category_id', $category->id)
-                ->where('is_active', 1)
-                ->whereNotNull('image_path')
-                ->where('image_path', '!=', '')
-                ->orderBy('sort_order')
-                ->orderByDesc('id')
-                ->value('image_path');
+            $category->cover_image = $category->products->first(
+                fn ($product) => filled($product->image_path)
+            )?->image_path;
         });
 
-        $productsQuery = Product::query()
-            ->where('is_active', 1)
-            ->with(['category', 'optionGroups.options'])
-            ->orderBy('sort_order')
-            ->orderByDesc('id');
-
         $activeCategorySlug = null;
+        $products = collect();
 
         if ($q !== '') {
-            $productsQuery->where(function ($query) use ($q) {
-                $query->where('name', 'like', "%{$q}%")
-                    ->orWhere('name_en', 'like', "%{$q}%")
-                    ->orWhere('description', 'like', "%{$q}%")
-                    ->orWhere('description_en', 'like', "%{$q}%");
-            });
+            $products = Product::query()
+                ->where('is_active', 1)
+                ->with(['category', 'optionGroups.options'])
+                ->where(function ($query) use ($q) {
+                    $query->where('name', 'like', "%{$q}%")
+                        ->orWhere('name_en', 'like', "%{$q}%")
+                        ->orWhere('description', 'like', "%{$q}%")
+                        ->orWhere('description_en', 'like', "%{$q}%");
+                })
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->get();
         } else {
-            $selectedCategory = $selectedCategory ?: $categories->first();
+            $selectedCategory = $selectedCategory
+                ? ($categories->firstWhere('slug', $selectedCategory->slug) ?? $selectedCategory)
+                : $categories->first();
 
             if ($selectedCategory) {
                 $activeCategorySlug = $selectedCategory->slug;
-                $productsQuery->where('category_id', $selectedCategory->id);
+                $products = $selectedCategory->products ?? collect();
             }
         }
-
-        $products = $productsQuery->get();
 
         $seoTitle = $selectedCategory
             ? FrontLang::db(

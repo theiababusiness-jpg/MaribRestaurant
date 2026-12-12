@@ -69,6 +69,52 @@ document.addEventListener('DOMContentLoaded', function () {
         badge.textContent = count;
     }
 
+    /*
+      ScrollSpy المنيو: عند التمرير يتغير القسم النشط في شريط التصنيفات
+      (الثابت أعلى الشاشة) حسب قسم المنتجات الظاهر حاليًا، ويُمرَّر
+      القسم النشط أفقيًّا ليبقى ظاهرًا.
+    */
+    const menuCatsBar = document.querySelector('.menu-cats');
+    const menuSections = document.querySelectorAll('.menu-section[data-cat-slug]');
+
+    if (menuCatsBar && menuSections.length) {
+        const menuCatLinks = menuCatsBar.querySelectorAll('.menu-cat[data-cat-slug]');
+
+        function setActiveMenuCat(slug) {
+            menuCatLinks.forEach(function (link) {
+                const isActive = link.dataset.catSlug === slug;
+                link.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        const menuObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    setActiveMenuCat(entry.target.dataset.catSlug);
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+        menuSections.forEach(function (section) {
+            menuObserver.observe(section);
+        });
+
+        if (!window.location.hash) {
+            const initialCat = menuCatsBar.querySelector('.menu-cat.is-active');
+            if (initialCat) {
+                const initialSection = document.getElementById('cat-' + initialCat.dataset.catSlug);
+                if (initialSection) {
+                    setTimeout(function () {
+                        initialSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 120);
+                }
+            }
+        }
+    }
+
     document.querySelectorAll('form.js-direct-add').forEach(function (form) {
         form.addEventListener('submit', async function (event) {
             event.preventDefault();
