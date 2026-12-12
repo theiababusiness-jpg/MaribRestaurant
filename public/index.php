@@ -1,6 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../includes/lang.php';
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 

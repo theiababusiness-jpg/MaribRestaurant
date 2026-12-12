@@ -10,25 +10,64 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Execute commands on Hostinger
+      - name: Deploy to Hostinger via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.PORT }}
+          script_stop: true
           script: |
+            set -e
             cd /home/u384149813/domains/marbrestaurant.com/laravel-app
 
-            git pull origin main
+            echo "== Sync code from GitHub (force: handles divergent / force-pushed history) =="
+            git fetch origin main
+            git reset --hard origin/main
+            git clean -fd
+            git rev-parse --short HEAD
 
+            echo "== .env guard =="
+            if [ ! -f .env ]; then
+              cp .env.example .env
+              php artisan key:generate --force
+            fi
+
+            echo "== Directories and permissions =="
+            mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs storage/app/public bootstrap/cache
+            chmod -R 775 storage bootstrap/cache
+
+            echo "== Composer =="
             composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 
+            echo "== Migrations =="
+            php artisan migrate --force
+
+            echo "== Optimize =="
             php artisan optimize:clear
             php artisan optimize
 
+            echo "== Sync public/ to public_html/ =="
             rsync -av --delete \
               --exclude=images \
               --exclude=index.php \
               --exclude=.htaccess \
+              --exclude=storage \
               public/ ../public_html/
+
+            echo "== public_html entry point =="
+            if [ ! -f ../public_html/index.php ]; then
+              echo "ERROR: ../public_html/index.php is missing!" >&2
+              exit 1
+            fi
+            head -20 ../public_html/index.php
+
+            if [ ! -e ../public_html/storage ]; then
+              ln -s ../laravel-app/storage/app/public ../public_html/storage || true
+            fi
+
+            echo "== Laravel log (last 30 lines) =="
+            tail -n 30 storage/logs/laravel.log || true
+
+            echo "Deploy complete: $(git rev-parse --short HEAD)"
