@@ -58,17 +58,11 @@ jobs:
 
             echo "== Restore product images from all server locations =="
             echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l)"
-            ls -la ../public_html/ | head -30
-            ls -la public/images/ 2>/dev/null | head -10
             mkdir -p ../public_html/images
             if [ -d ../public_html/public/images ]; then cp -rn ../public_html/public/images/. ../public_html/images/ || true; fi
             if [ -d public/images ]; then cp -rn public/images/. ../public_html/images/ || true; fi
             if [ -d images ]; then cp -rn images/. ../public_html/images/ || true; fi
             echo "IMG_COUNTS after: public_html=$(find ../public_html/images -type f | wc -l)"
-            echo "SEARCH missing samples:"
-            find /home/u384149813 \( -name "*1774804686*" -o -name "*1771357429*" -o -name "*1771357476*" -o -name "*1772799848*" -o -name "*1772799997*" \) 2>/dev/null
-            echo "STORAGE_COUNTS: laravel_storage=$(find storage/app/public -type f 2>/dev/null | wc -l) public_html_storage=$(find ../public_html/storage -type f 2>/dev/null | wc -l)"
-            ls -R ../public_html/storage 2>/dev/null | head -30
             ls ../public_html/images/ 2>/dev/null | head -20
 
             echo "== Install public_html entry point =="
