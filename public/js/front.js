@@ -30,3 +30,89 @@ let currentSlide = 0;
 
 // // كل 4 ثواني
 // setInterval(showNextSlide, 4000);
+
+/*
+  إضافة مباشرة للسلة من قوائم المنتجات (أزرار "إضافة +" للمنتجات
+  التي لا تحتوي على خيارات إجبارية) عبر AJAX دون مغادرة الصفحة.
+  عند فشل الشبكة نرجع للإرسال العادي للفورم.
+*/
+document.addEventListener('DOMContentLoaded', function () {
+    function showCartToast(message, isError) {
+        let toast = document.getElementById('flashMessage');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'flashMessage';
+            document.body.appendChild(toast);
+        }
+        toast.className = 'flash-success';
+        toast.style.background = isError ? '#e74c3c' : '';
+        toast.textContent = message;
+        toast.style.display = 'block';
+        toast.style.opacity = '1';
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function () {
+            toast.style.transition = 'opacity .4s ease';
+            toast.style.opacity = '0';
+            setTimeout(function () { toast.style.display = 'none'; }, 400);
+        }, 3000);
+    }
+
+    function updateCartBadge(count) {
+        const link = document.querySelector('.cart-link');
+        if (!link || typeof count !== 'number') return;
+        let badge = link.querySelector('.cart-badge');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'cart-badge';
+            link.appendChild(badge);
+        }
+        badge.textContent = count;
+    }
+
+    document.querySelectorAll('form.js-direct-add').forEach(function (form) {
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const button = form.querySelector('button[type="submit"]');
+            const originalHtml = button ? button.innerHTML : '';
+            if (button) {
+                button.disabled = true;
+            }
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin'
+                });
+
+                const data = await response.json().catch(function () { return {}; });
+
+                if (response.ok && data.success) {
+                    showCartToast(data.message || 'تمت الإضافة إلى السلة', false);
+                    updateCartBadge(data.cart_count);
+                    if (button) {
+                        button.innerHTML = '✓ تمت الإضافة';
+                        setTimeout(function () { button.innerHTML = originalHtml; }, 1600);
+                    }
+                } else {
+                    showCartToast(data.message || 'حدث خطأ أثناء الإضافة', true);
+                    if (button) {
+                        button.innerHTML = originalHtml;
+                    }
+                }
+            } catch (error) {
+                form.submit();
+                return;
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                }
+            }
+        });
+    });
+});

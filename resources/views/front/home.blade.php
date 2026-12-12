@@ -315,53 +315,9 @@ use Carbon\Carbon;
             {{ FrontLang::t('لا توجد منتجات مطابقة حاليا.', 'No matching products found.') }}
         </p>
     @else
-        <div class="grid" style="margin-top:12px;">
+        <div class="menu-products home-products-list">
             @foreach($products as $p)
-                <div class="card dark-card">
-                    @if(!empty($p->image_path))
-                        <img
-                            src="{{ asset($p->image_path) }}"
-                            alt="{{ $p->name }}"
-                            style="width:100%; height:160px; object-fit:cover; border-radius:14px; margin-bottom:10px;"
-                            loading="lazy"
-                        >
-                    @endif
-
-                    <h4 class="card__title dark-text" style="margin:0 0 6px 0;">
-                        {{ FrontLang::db($p->name, $p->name_en) }}
-                    </h4>
-
-                    
-
-                  <div class="card__price dark-text">
-
-                    @if($p->price > 0)
-                    
-                        {{ number_format((float)$p->price, 0) }} {{ FrontLang::t('ريال', 'SAR') }}
-                    
-                    @elseif(!$p->has_special_message && $p->optionGroups->count() && $p->optionGroups->first()->options->count())
-                    
-                        {{ number_format((float)$p->optionGroups->first()->options->first()->price_delta, 0) }}
-                        {{ FrontLang::t('ريال', 'SAR') }}
-                    
-                    @else
-                    
-                        {{ FrontLang::t('السعر عند الطلب', 'Ask cashier') }}
-                    
-                    @endif
-                    
-                </div>
-
-                    <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-                        <a class="btn btn--small dark-btn" href="{{ route('product.show', $p) }}" style="min-width:auto;">
-                            {{ FrontLang::t('عرض التفاصيل', 'View Details') }}
-                        </a>
-
-                        <a class="btn btn--small btn--ghost dark-btn-ghost" href="{{ route('menu.index') }}" style="min-width:auto;">
-                            {{ FrontLang::t('المزيد', 'More') }}
-                        </a>
-                    </div>
-                </div>
+                @include('front.partials.product-row', ['p' => $p])
             @endforeach
         </div>
     @endif

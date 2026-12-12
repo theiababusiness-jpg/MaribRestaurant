@@ -31,6 +31,18 @@ class MenuController extends Controller
             ->orderByDesc('id')
             ->get();
 
+        // صورة غلاف لكل تصنيف لعرضها في الدوائر (أول صورة منتج نشط في التصنيف)
+        $categories->each(function (Category $category) {
+            $category->cover_image = Product::query()
+                ->where('category_id', $category->id)
+                ->where('is_active', 1)
+                ->whereNotNull('image_path')
+                ->where('image_path', '!=', '')
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->value('image_path');
+        });
+
         $productsQuery = Product::query()
             ->where('is_active', 1)
             ->with(['category', 'optionGroups.options'])

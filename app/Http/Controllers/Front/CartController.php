@@ -57,20 +57,38 @@ class CartController extends Controller
             $maxSelect = $group->max_select;
 
             if ($selectedCount < $minSelect) {
+                $message = FrontLang::t(
+                    'بعض التخصيصات المطلوبة لم تُحدد بعد.',
+                    'Some required customization options are still missing.'
+                );
+
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'message' => $message,
+                        'errors' => ['options' => [$message]],
+                    ], 422);
+                }
+
                 return back()->withErrors([
-                    'options' => FrontLang::t(
-                        'بعض التخصيصات المطلوبة لم تُحدد بعد.',
-                        'Some required customization options are still missing.'
-                    ),
+                    'options' => $message,
                 ])->withInput();
             }
 
             if ($maxSelect !== null && $selectedCount > (int) $maxSelect) {
+                $message = FrontLang::t(
+                    'تم اختيار عدد خيارات أكبر من المسموح به.',
+                    'You selected more options than allowed for one of the groups.'
+                );
+
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'message' => $message,
+                        'errors' => ['options' => [$message]],
+                    ], 422);
+                }
+
                 return back()->withErrors([
-                    'options' => FrontLang::t(
-                        'تم اختيار عدد خيارات أكبر من المسموح به.',
-                        'You selected more options than allowed for one of the groups.'
-                    ),
+                    'options' => $message,
                 ])->withInput();
             }
         }
@@ -99,7 +117,17 @@ class CartController extends Controller
 
         session()->put('cart', $cart);
 
-        return back()->with('success', FrontLang::t('تمت الإضافة إلى السلة', 'Added to cart successfully.'));
+        $message = FrontLang::t('تمت الإضافة إلى السلة', 'Added to cart successfully.');
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'cart_count' => count($cart),
+            ]);
+        }
+
+        return back()->with('success', $message);
     }
 
     public function remove(int $index)
