@@ -76,6 +76,8 @@ jobs:
             fi
 
             echo "== Laravel log (last 150 lines) =="
+            ls -la storage/logs/ || true
             tail -n 150 storage/logs/laravel.log || true
+            tail -n 150 "storage/logs/laravel-$(date +%F).log" || true
 
             echo "Deploy complete: $(git rev-parse --short HEAD)"
