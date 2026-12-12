@@ -75,9 +75,6 @@ jobs:
               ln -s ../laravel-app/storage/app/public ../public_html/storage || true
             fi
 
-            echo "== DIAG product row renders =="
-            php artisan tinker --execute="require base_path('scripts/diag-products.php');" || true
-
             echo "== Laravel log (last 150 lines) =="
             ls -la storage/logs/ || true
             tail -n 150 storage/logs/laravel.log || true
