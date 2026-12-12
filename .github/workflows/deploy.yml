@@ -58,11 +58,14 @@ jobs:
 
             echo "== Restore product images from all server locations =="
             echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l)"
+            ls -la ../public_html/ | head -30
+            ls -la public/images/ 2>/dev/null | head -10
             mkdir -p ../public_html/images
-            if [ -d ../public_html/public/images ]; then rsync -a ../public_html/public/images/ ../public_html/images/ || true; fi
-            if [ -d public/images ]; then rsync -a public/images/ ../public_html/images/ || true; fi
-            if [ -d images ]; then rsync -a images/ ../public_html/images/ || true; fi
+            if [ -d ../public_html/public/images ]; then cp -rn ../public_html/public/images/. ../public_html/images/ || true; fi
+            if [ -d public/images ]; then cp -rn public/images/. ../public_html/images/ || true; fi
+            if [ -d images ]; then cp -rn images/. ../public_html/images/ || true; fi
             echo "IMG_COUNTS after: public_html=$(find ../public_html/images -type f | wc -l)"
+            ls ../public_html/images/ 2>/dev/null | head -20
 
             echo "== Install public_html entry point =="
             cp deploy/public_html/index.php ../public_html/index.php
