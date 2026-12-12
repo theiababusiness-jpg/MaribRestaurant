@@ -67,8 +67,8 @@
         <meta name="google-site-verification" content="{{ $siteSettings->search_console_verification }}">
     @endif
 
-    <link rel="stylesheet" href="{{ asset('css/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/variables.css') }}?v={{ @filemtime(public_path('css/variables.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}?v={{ @filemtime(public_path('css/main.css')) ?: 1 }}">
 
     @if($siteSettings?->ga_measurement_id)
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ $siteSettings->ga_measurement_id }}"></script>
@@ -296,7 +296,7 @@
         }
     }
 </script>
-<script src="{{ asset('js/auto-translate.js') }}" defer></script>
-<script src="{{ asset('js/front.js') }}"></script>
+<script src="{{ asset('js/auto-translate.js') }}?v={{ @filemtime(public_path('js/auto-translate.js')) ?: 1 }}" defer></script>
+<script src="{{ asset('js/front.js') }}?v={{ @filemtime(public_path('js/front.js')) ?: 1 }}"></script>
 </body>
 </html>
