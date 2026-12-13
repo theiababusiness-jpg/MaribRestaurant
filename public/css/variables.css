@@ -37,6 +37,8 @@
 }
 body.dark, html.dark-init {
   --bg: #0f0f11;
+  --background-color: #0f0f11;
+  --text-color: #f3f3f3;
   --bg-soft: #16161a;
   --card: #1c1c21;
   --text: #f3f3f3;

@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إضافة فرع</title>
-    <link rel="stylesheet" href="/css/variables.css">
-    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
+    <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
 </head>
 <body>
 <div class="container" style="margin-top:20px;">
-    <div class="card">
+    <div class="card admin-page-head">
         <h2 class="page-title" style="margin:0 0 6px;">إضافة فرع جديد</h2>
         <p class="page-subtitle" style="margin:0;">أدخل بيانات الفرع وإحداثياته لتفعيل الاستلام والتوصيل.</p>
     </div>
@@ -32,6 +32,6 @@
     </div>
 </div>
 <script src="{{ asset('js/auto-translate.js') }}"></script>
-<script src="{{ asset('js/admin-theme.js') }}"></script>
+<script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
 </body>
 </html>

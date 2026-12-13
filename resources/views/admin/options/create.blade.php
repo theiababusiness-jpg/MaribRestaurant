@@ -4,13 +4,13 @@
     <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
     <meta charset="UTF-8">
     <title>إضافة خيار - مأرب</title>
-    <link rel="stylesheet" href="/css/variables.css">
-    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
+    <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
 </head>
 <body>
 
 <div class="container" style="max-width:700px; margin-top:20px;">
-    <div class="card">
+    <div class="card admin-page-head">
         <h2 class="page-title">إضافة خيار</h2>
         <p class="page-subtitle">إضافة خيار داخل مجموعة: <strong>{{ $optionGroup->name }}
 
@@ -62,6 +62,6 @@
 </div>
 <script src="{{ asset('js/auto-translate.js') }}"></script>
 
-<script src="{{ asset('js/admin-theme.js') }}"></script>
+<script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
 </body>
 </html>

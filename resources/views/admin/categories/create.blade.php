@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إضافة تصنيف - مطعم مأرب</title>
-    <link rel="stylesheet" href="/css/variables.css">
-    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
+    <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
 </head>
 <body>
 
 <div class="container" style="max-width:780px; margin-top:20px;">
 
     <!-- عنوان الصفحة -->
-    <div class="card">
+    <div class="card admin-page-head">
         <h2 class="page-title" style="margin:0;">إضافة تصنيف</h2>
         <p class="page-subtitle" style="margin:6px 0 0;">املأ البيانات ثم احفظ.</p>
 
@@ -119,6 +119,6 @@ function previewCategoryImage(input) {
     reader.readAsDataURL(input.files[0]);
 }
 </script>
-<script src="{{ asset('js/admin-theme.js') }}"></script>
+<script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 
     function syncToggle(button) {
         const isDark = document.body.classList.contains('dark');
-        button.textContent = isDark ? '☀️' : '☾';
+        button.textContent = isDark ? '☀️ الوضع الفاتح' : '☾ الوضع الداكن';
         button.setAttribute('aria-label', isDark ? 'الوضع الفاتح' : 'الوضع الداكن');
         button.title = button.getAttribute('aria-label');
     }

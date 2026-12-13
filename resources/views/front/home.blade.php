@@ -88,7 +88,7 @@ use Carbon\Carbon;
     </div>
 
     <!-- السلايدر -->
-    <div class="slider" id="heroSlider" aria-label="{{ FrontLang::t('عروض مطعم مأرب', 'Marib Restaurant Offers') }}">
+    <div class="slider" id="heroSlider" data-autoplay-seconds="{{ (int) ($siteSettings?->slider_autoplay_seconds ?? 3) }}" data-direction="{{ ($siteSettings?->slider_direction ?? 'next') === 'prev' ? 'prev' : 'next' }}" aria-label="{{ FrontLang::t('عروض مطعم مأرب', 'Marib Restaurant Offers') }}">
          @foreach($banners as $i => $banner)
 
             @php
@@ -162,7 +162,9 @@ use Carbon\Carbon;
 
   const dotsWrap = document.getElementById('heroDots');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const AUTOPLAY_MS = 3000;
+  const autoplaySeconds = parseInt(slider.dataset.autoplaySeconds || '3', 10);
+  const AUTOPLAY_MS = Math.min(Math.max((isNaN(autoplaySeconds) ? 3 : autoplaySeconds) * 1000, 1000), 30000);
+  const autoDirection = slider.dataset.direction === 'prev' ? -1 : 1;
 
   let index = 0;
   let timer = null;
@@ -224,7 +226,10 @@ use Carbon\Carbon;
   function startAutoplay() {
     if (reducedMotion || slides.length < 2) return;
     stopAutoplay();
-    timer = setInterval(next, AUTOPLAY_MS);
+    timer = setInterval(function () {
+      index = (index + autoDirection + slides.length) % slides.length;
+      render();
+    }, AUTOPLAY_MS);
   }
   function stopAutoplay() {
     if (timer) { clearInterval(timer); timer = null; }

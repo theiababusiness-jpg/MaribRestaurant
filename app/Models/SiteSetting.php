@@ -32,6 +32,8 @@ class SiteSetting extends Model
         'ga_measurement_id',
         'search_console_verification',
         'logo_path',
+        'slider_autoplay_seconds',
+        'slider_direction',
     ];
 
     public static function defaults(): array
@@ -55,6 +57,8 @@ class SiteSetting extends Model
             'google_maps_url' => 'https://maps.app.goo.gl/Fxpy7ndtqyVQovuZ7',
             'google_maps_embed_url' => 'https://www.google.com/maps?q=26.44908077907955,50.09990773653787&z=16&output=embed',
             'canonical_base_url' => config('app.url'),
+            'slider_autoplay_seconds' => 3,
+            'slider_direction' => 'next',
         ];
     }
 }

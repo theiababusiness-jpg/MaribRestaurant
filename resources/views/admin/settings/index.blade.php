@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>إعدادات الإدارة</title>
-  <link rel="stylesheet" href="/css/variables.css">
-  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
+  <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
 </head>
 <body>
 
 <div class="container" style="margin-top:20px;">
-  <div class="card">
+  <div class="card admin-page-head">
     <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:flex-start;">
       <div>
         <h2 class="page-title" style="margin:0;">إعدادات الإدارة والموقع</h2>
@@ -144,6 +144,20 @@
         <div>
           <label class="label">رابط تضمين الخريطة</label>
           <input class="input" name="google_maps_embed_url" value="{{ old('google_maps_embed_url', $siteConfig?->google_maps_embed_url) }}">
+        </div>
+      </div>
+
+      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div>
+          <label class="label">سرعة تبديل العروض (بالثواني)</label>
+          <input class="input" type="number" name="slider_autoplay_seconds" min="1" max="30" value="{{ old('slider_autoplay_seconds', $siteConfig?->slider_autoplay_seconds ?? 3) }}">
+        </div>
+        <div>
+          <label class="label">اتجاه دوران العروض</label>
+          <select class="input" name="slider_direction">
+            <option value="next" {{ old('slider_direction', $siteConfig?->slider_direction ?? 'next') === 'next' ? 'selected' : '' }}>للأمام (العرض التالي يدخل من اليمين)</option>
+            <option value="prev" {{ old('slider_direction', $siteConfig?->slider_direction ?? 'next') === 'prev' ? 'selected' : '' }}>للخلف (العرض التالي يدخل من اليسار)</option>
+          </select>
         </div>
       </div>
 
@@ -294,6 +308,6 @@
   }
 </style>
 
-<script src="{{ asset('js/admin-theme.js') }}"></script>
+<script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
 </body>
 </html>
