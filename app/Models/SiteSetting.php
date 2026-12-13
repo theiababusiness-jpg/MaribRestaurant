@@ -40,6 +40,18 @@ class SiteSetting extends Model
         'show_x',
         'show_tiktok',
         'show_snapchat',
+        'footer_about_title',
+        'footer_about_title_en',
+        'footer_about_text',
+        'footer_about_text_en',
+        'footer_branches_title',
+        'footer_branches_title_en',
+        'footer_contact_title',
+        'footer_contact_title_en',
+        'footer_quick_links_title',
+        'footer_quick_links_title_en',
+        'footer_copyright_text',
+        'footer_copyright_text_en',
     ];
 
     public static function defaults(): array
@@ -70,6 +82,18 @@ class SiteSetting extends Model
             'show_x' => true,
             'show_tiktok' => true,
             'show_snapchat' => true,
+            'footer_about_title' => 'عن مطاعم مأرب',
+            'footer_about_title_en' => 'About Marib Restaurant',
+            'footer_about_text' => 'مطاعم مأرب تقدم الأكلات الشعبية الأصيلة بخيارات طلب مرنة تشمل الاستلام من الفرع أو التوصيل مع أكثر من وسيلة دفع.',
+            'footer_about_text_en' => 'Marib Restaurant serves authentic Yemeni dishes with flexible ordering options including branch pickup, delivery, and multiple payment methods.',
+            'footer_branches_title' => 'فروعنا',
+            'footer_branches_title_en' => 'Our Branches',
+            'footer_contact_title' => 'معلومات التواصل',
+            'footer_contact_title_en' => 'Contact Info',
+            'footer_quick_links_title' => 'روابط سريعة',
+            'footer_quick_links_title_en' => 'Quick Links',
+            'footer_copyright_text' => 'جميع الحقوق محفوظة',
+            'footer_copyright_text_en' => 'All rights reserved',
         ];
     }
 }

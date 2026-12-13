@@ -171,9 +171,9 @@
 <footer class="site-footer">
     <div class="footer-container">
         <div class="footer-col footer-about">
-            <h4>{{ FrontLang::t('عن مطاعم مأرب', 'About Marib Restaurant') }}</h4>
+            <h4>{{ FrontLang::db($siteSettings?->footer_about_title, $siteSettings?->footer_about_title_en) ?: FrontLang::t('عن مطاعم مأرب', 'About Marib Restaurant') }}</h4>
             <p>
-                {{ FrontLang::t(
+                {{ FrontLang::db($siteSettings?->footer_about_text, $siteSettings?->footer_about_text_en) ?: FrontLang::t(
                     'مطاعم مأرب تقدم الأكلات الشعبية الأصيلة بخيارات طلب مرنة تشمل الاستلام من الفرع أو التوصيل مع أكثر من وسيلة دفع.',
                     'Marib Restaurant serves authentic Yemeni dishes with flexible ordering options including branch pickup, delivery, and multiple payment methods.'
                 ) }}
@@ -181,7 +181,7 @@
         </div>
 
         <div class="footer-col footer-branches">
-            <h4>{{ FrontLang::t('فروعنا', 'Our Branches') }}</h4>
+            <h4>{{ FrontLang::db($siteSettings?->footer_branches_title, $siteSettings?->footer_branches_title_en) ?: FrontLang::t('فروعنا', 'Our Branches') }}</h4>
 
             @forelse($footerBranches as $branch)
                 <div class="branch-box">
@@ -205,7 +205,7 @@
         </div>
 
         <div class="footer-col">
-            <h4>{{ FrontLang::t('معلومات التواصل', 'Contact Info') }}</h4>
+            <h4>{{ FrontLang::db($siteSettings?->footer_contact_title, $siteSettings?->footer_contact_title_en) ?: FrontLang::t('معلومات التواصل', 'Contact Info') }}</h4>
             <ul>
                 @if($contactPhones)
                     <li>{{ $contactPhones }}</li>
@@ -220,7 +220,7 @@
         </div>
 
         <div class="footer-col">
-            <h4>{{ FrontLang::t('روابط سريعة', 'Quick Links') }}</h4>
+            <h4>{{ FrontLang::db($siteSettings?->footer_quick_links_title, $siteSettings?->footer_quick_links_title_en) ?: FrontLang::t('روابط سريعة', 'Quick Links') }}</h4>
             <ul>
                 <li><a href="{{ route('home') }}">{{ FrontLang::t('الرئيسية', 'Home') }}</a></li>
                 <li><a href="{{ route('menu.index') }}">{{ FrontLang::t('المنيو', 'Menu') }}</a></li>
@@ -254,7 +254,7 @@
         </div>
     </div>
 
-    <div class="footer-bottom">© {{ now()->year }} {{ FrontLang::t('جميع الحقوق محفوظة', 'All rights reserved') }} | {{ $siteName }}</div>
+    <div class="footer-bottom">© {{ now()->year }} {{ FrontLang::db($siteSettings?->footer_copyright_text, $siteSettings?->footer_copyright_text_en) ?: FrontLang::t('جميع الحقوق محفوظة', 'All rights reserved') }} | {{ $siteName }}</div>
 </footer>
 
 <script>

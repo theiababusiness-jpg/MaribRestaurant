@@ -130,4 +130,28 @@ class AdminSettingsController extends Controller
 
         return back()->with('success', 'تم تحديث وسائل التواصل');
     }
+
+    public function updateFooter(Request $request)
+    {
+        $data = $request->validate([
+            'footer_about_title' => ['nullable', 'string', 'max:255'],
+            'footer_about_title_en' => ['nullable', 'string', 'max:255'],
+            'footer_about_text' => ['nullable', 'string', 'max:2000'],
+            'footer_about_text_en' => ['nullable', 'string', 'max:2000'],
+            'footer_branches_title' => ['nullable', 'string', 'max:255'],
+            'footer_branches_title_en' => ['nullable', 'string', 'max:255'],
+            'footer_contact_title' => ['nullable', 'string', 'max:255'],
+            'footer_contact_title_en' => ['nullable', 'string', 'max:255'],
+            'footer_quick_links_title' => ['nullable', 'string', 'max:255'],
+            'footer_quick_links_title_en' => ['nullable', 'string', 'max:255'],
+            'footer_copyright_text' => ['nullable', 'string', 'max:255'],
+            'footer_copyright_text_en' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
+        $settings->update($data);
+        SiteSettings::forget();
+
+        return back()->with('success', 'تم تحديث نصوص التذييل');
+    }
 }
