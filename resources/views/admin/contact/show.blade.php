@@ -1,8 +1,8 @@
 {{-- resources/views/admin/contact/show.blade.php --}}
-@extends('admin.layout')
+@extends('layouts.admin')
 
 @section('content')
-<div class="card">
+<div class="card admin-page-head">
     <h2 class="page-title">تفاصيل الرسالة</h2>
 </div>
 

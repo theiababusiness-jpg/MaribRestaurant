@@ -25,6 +25,7 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a class="btn" href="{{ route('admin.options.create', $optionGroup) }}">+ إضافة خيار</a>
         <a class="btn btn--ghost" href="{{ route('admin.option_groups.index') }}">رجوع للمجموعات</a>
+        <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
       </div>
     </div>
 

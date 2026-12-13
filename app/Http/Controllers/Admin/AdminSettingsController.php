@@ -154,4 +154,19 @@ class AdminSettingsController extends Controller
 
         return back()->with('success', 'تم تحديث نصوص التذييل');
     }
+
+    public function homePage()
+    {
+        return view('admin.settings.home', ['siteConfig' => SiteSettings::current()]);
+    }
+
+    public function footerPage()
+    {
+        return view('admin.settings.footer', ['siteConfig' => SiteSettings::current()]);
+    }
+
+    public function socialsPage()
+    {
+        return view('admin.settings.socials', ['siteConfig' => SiteSettings::current()]);
+    }
 }

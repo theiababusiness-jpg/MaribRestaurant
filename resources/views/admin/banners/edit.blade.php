@@ -15,10 +15,15 @@
 
     {{-- رأس الصفحة --}}
     <div class="card admin-page-head">
-        <h2 class="page-title" style="margin:0;">تعديل عرض</h2>
-        <p class="page-subtitle" style="margin:6px 0 0;">
-            عدّل البيانات ثم احفظ.
-        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0;">تعديل عرض</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">
+                    عدّل البيانات ثم احفظ.
+                </p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
 
         @if($errors->any())
             <div class="alert alert--danger" style="margin-top:12px;">

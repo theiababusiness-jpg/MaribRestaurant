@@ -68,7 +68,10 @@
                     </span>
                 </p>
             </div>
-            <a class="btn btn--ghost" href="{{ route('admin.orders.index') }}">الرجوع للطلبات</a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+                <a class="btn btn--ghost" href="{{ route('admin.orders.index') }}">الرجوع للطلبات</a>
+            </div>
         </div>
     </div>
 
@@ -291,7 +294,7 @@
                 @method('PUT')
                 <div class="order-status-form__group order-status-form__group--current">
                     <label style="font-weight:700; color:var(--text-secondary);">الحالة الحالية:</label>
-                    <span style="font-weight:700; padding:4px 10px; border-radius:999px; background:#fff; border:1px solid var(--border);">
+                    <span style="font-weight:700; padding:4px 10px; border-radius:999px; background:var(--bg-soft); border:1px solid var(--border);">
                         {{ $statusLabels[$order->status] ?? $order->status }}
                     </span>
                 </div>

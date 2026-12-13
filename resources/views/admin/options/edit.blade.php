@@ -12,10 +12,15 @@
 
 <div class="container" style="max-width:700px; margin-top:20px;">
     <div class="card admin-page-head">
-        <h2 class="page-title">تعديل خيار</h2>
-        <p class="page-subtitle">تابع لمجموعة: <strong>{{ $option->optionGroup->name }}
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title">تعديل خيار</h2>
+                <p class="page-subtitle">تابع لمجموعة: <strong>{{ $option->optionGroup->name }}
 
-</strong></p>
+        </strong></p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
 
         @if($errors->any())
             <div class="alert alert--danger">{{ $errors->first() }}</div>

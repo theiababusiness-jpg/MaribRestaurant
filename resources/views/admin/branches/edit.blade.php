@@ -11,8 +11,13 @@
 <body>
 <div class="container" style="margin-top:20px;">
     <div class="card admin-page-head">
-        <h2 class="page-title" style="margin:0 0 6px;">تعديل الفرع</h2>
-        <p class="page-subtitle" style="margin:0;">{{ $branch->name }}</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0 0 6px;">تعديل الفرع</h2>
+                <p class="page-subtitle" style="margin:0;">{{ $branch->name }}</p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
     </div>
 
     @if($errors->any())

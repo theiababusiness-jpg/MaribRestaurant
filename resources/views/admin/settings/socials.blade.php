@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وسائل التواصل الاجتماعي - مطعم مأرب</title>
+    <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
+    <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
+</head>
+<body>
+
+<div class="container" style="max-width:780px; margin-top:20px;">
+    <div class="card admin-page-head">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0;">وسائل التواصل الاجتماعي</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">روابط الشبكات الظاهرة في تذييل الموقع ومفاتيح إظهارها.</p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
+
+        @if(session('success'))
+            <div class="alert alert--success" style="margin-top:12px;">{{ session('success') }}</div>
+        @endif
+        @if($errors->any())
+            <div class="alert alert--danger" style="margin-top:12px;">{{ $errors->first() }}</div>
+        @endif
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+        <form method="POST" action="{{ route('admin.settings.socials') }}" style="display:grid; gap:14px;">
+            @csrf
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">Facebook</label>
+                    <input class="input" name="facebook_url" value="{{ old('facebook_url', $siteConfig?->facebook_url) }}">
+                </div>
+                <div>
+                    <label class="label">Instagram</label>
+                    <input class="input" name="instagram_url" value="{{ old('instagram_url', $siteConfig?->instagram_url) }}">
+                </div>
+                <div>
+                    <label class="label">X</label>
+                    <input class="input" name="x_url" value="{{ old('x_url', $siteConfig?->x_url) }}">
+                </div>
+                <div>
+                    <label class="label">TikTok</label>
+                    <input class="input" name="tiktok_url" value="{{ old('tiktok_url', $siteConfig?->tiktok_url) }}">
+                </div>
+                <div>
+                    <label class="label">Snapchat</label>
+                    <input class="input" name="snapchat_url" value="{{ old('snapchat_url', $siteConfig?->snapchat_url) }}">
+                </div>
+            </div>
+
+            <div>
+                <label class="label">إظهار أيقونات التواصل في تذييل الموقع</label>
+                <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+                    <label style="display:flex; align-items:center; gap:8px;">
+                        <span class="toggle-switch"><input type="checkbox" name="show_facebook" value="1" {{ old('show_facebook', $siteConfig?->show_facebook ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                        <span>فيسبوك</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px;">
+                        <span class="toggle-switch"><input type="checkbox" name="show_instagram" value="1" {{ old('show_instagram', $siteConfig?->show_instagram ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                        <span>إنستغرام</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px;">
+                        <span class="toggle-switch"><input type="checkbox" name="show_x" value="1" {{ old('show_x', $siteConfig?->show_x ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                        <span>X</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px;">
+                        <span class="toggle-switch"><input type="checkbox" name="show_tiktok" value="1" {{ old('show_tiktok', $siteConfig?->show_tiktok ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                        <span>تيك توك</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px;">
+                        <span class="toggle-switch"><input type="checkbox" name="show_snapchat" value="1" {{ old('show_snapchat', $siteConfig?->show_snapchat ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                        <span>سناب شات</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">حفظ وسائل التواصل</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
+</body>
+</html>

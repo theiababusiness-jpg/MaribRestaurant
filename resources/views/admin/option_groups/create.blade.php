@@ -12,8 +12,13 @@
 
 <div class="container" style="max-width:780px; margin-top:20px;">
     <div class="card admin-page-head">
-        <h2 class="page-title" style="margin:0;">إضافة مجموعة تخصيص</h2>
-        <p class="page-subtitle" style="margin:6px 0 0;">مثال: نوع الأرز، إضافات...</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0;">إضافة مجموعة تخصيص</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">مثال: نوع الأرز، إضافات...</p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
 
         @if($errors->any())
             <div class="alert alert--danger" style="margin-top:12px;">

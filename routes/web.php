@@ -92,6 +92,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/settings/site', [AdminSettingsController::class, 'updateSite'])->name('settings.site');
         Route::post('/settings/socials', [AdminSettingsController::class, 'updateSocials'])->name('settings.socials');
         Route::post('/settings/footer', [AdminSettingsController::class, 'updateFooter'])->name('settings.footer');
+        Route::get('/settings/home', [AdminSettingsController::class, 'homePage'])->name('settings.home-page');
+        Route::get('/settings/footer-page', [AdminSettingsController::class, 'footerPage'])->name('settings.footer-page');
+        Route::get('/settings/socials-page', [AdminSettingsController::class, 'socialsPage'])->name('settings.socials-page');
         Route::delete('/settings/admins/{admin}', [AdminSettingsController::class, 'destroyAdmin'])->name('settings.admins.destroy');
 
         Route::get('/branches', [BranchController::class, 'index'])->name('branches.index');

@@ -14,8 +14,13 @@
 
     <!-- عنوان الصفحة -->
     <div class="card admin-page-head">
-        <h2 class="page-title" style="margin:0;">إضافة تصنيف</h2>
-        <p class="page-subtitle" style="margin:6px 0 0;">املأ البيانات ثم احفظ.</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0;">إضافة تصنيف</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">املأ البيانات ثم احفظ.</p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
+        </div>
 
         <!-- عرض أول خطأ -->
         @if($errors->any())
