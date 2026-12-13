@@ -60,18 +60,11 @@
         </a>
 
         <a class="card dashboard-card admin-card" href="{{ route('admin.settings.home-page') }}">
-            <div class="stat-title">بيانات الصفحة الرئيسية</div>
-            <div class="stat-value">🏠</div>
-        </a>
-
-        <a class="card dashboard-card admin-card" href="{{ route('admin.settings.footer-page') }}">
-            <div class="stat-title">نصوص التذييل</div>
-            <div class="stat-value">📄</div>
+            <div class="stat-title">بيانات الصفحة الرئيسية والفوتر</div>
         </a>
 
         <a class="card dashboard-card admin-card" href="{{ route('admin.settings.socials-page') }}">
             <div class="stat-title">وسائل التواصل الاجتماعي</div>
-            <div class="stat-value">🔗</div>
         </a>
     </div>
 

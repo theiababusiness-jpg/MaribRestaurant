@@ -14,8 +14,8 @@
     <div class="card admin-page-head">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
             <div>
-                <h2 class="page-title" style="margin:0;">بيانات الصفحة الرئيسية</h2>
-                <p class="page-subtitle" style="margin:6px 0 0;">عنوان ووصف الصفحة الرئيسية في محركات البحث والمشاركة.</p>
+                <h2 class="page-title" style="margin:0;">بيانات الصفحة الرئيسية والفوتر</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">عنوان ووصف الصفحة الرئيسية في محركات البحث والمشاركة، ونصوص تذييل الموقع بالأسفل.</p>
             </div>
             <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">لوحة التحكم</a>
         </div>
@@ -56,6 +56,85 @@
 
             <div class="form-actions">
                 <button class="btn" type="submit">حفظ بيانات الصفحة الرئيسية</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+        <h3 class="card__title" style="margin:0 0 10px;">نصوص التذييل (Footer)</h3>
+        <p class="page-subtitle" style="margin:0 0 12px;">كل نصوص أسفل الموقع. الحقول المرتبطة (أرقام التواصل، العنوان، ساعات العمل، رابط الخريطة، اسم الموقع، الفروع) تُدار من إعدادات الموقع وصفحة الفروع.</p>
+
+        <form method="POST" action="{{ route('admin.settings.footer') }}" style="display:grid; gap:14px;">
+            @csrf
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">عنوان قسم «عن المطعم» بالعربي</label>
+                    <input class="input" name="footer_about_title" value="{{ old('footer_about_title', $siteConfig?->footer_about_title) }}">
+                </div>
+                <div>
+                    <label class="label">عنوان قسم «عن المطعم» بالإنجليزي</label>
+                    <input class="input" name="footer_about_title_en" value="{{ old('footer_about_title_en', $siteConfig?->footer_about_title_en) }}">
+                </div>
+            </div>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">نص «عن المطعم» بالعربي</label>
+                    <textarea class="input" name="footer_about_text" rows="3">{{ old('footer_about_text', $siteConfig?->footer_about_text) }}</textarea>
+                </div>
+                <div>
+                    <label class="label">نص «عن المطعم» بالإنجليزي</label>
+                    <textarea class="input" name="footer_about_text_en" rows="3">{{ old('footer_about_text_en', $siteConfig?->footer_about_text_en) }}</textarea>
+                </div>
+            </div>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">عنوان «فروعنا» بالعربي</label>
+                    <input class="input" name="footer_branches_title" value="{{ old('footer_branches_title', $siteConfig?->footer_branches_title) }}">
+                </div>
+                <div>
+                    <label class="label">عنوان «فروعنا» بالإنجليزي</label>
+                    <input class="input" name="footer_branches_title_en" value="{{ old('footer_branches_title_en', $siteConfig?->footer_branches_title_en) }}">
+                </div>
+            </div>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">عنوان «معلومات التواصل» بالعربي</label>
+                    <input class="input" name="footer_contact_title" value="{{ old('footer_contact_title', $siteConfig?->footer_contact_title) }}">
+                </div>
+                <div>
+                    <label class="label">عنوان «معلومات التواصل» بالإنجليزي</label>
+                    <input class="input" name="footer_contact_title_en" value="{{ old('footer_contact_title_en', $siteConfig?->footer_contact_title_en) }}">
+                </div>
+            </div>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">عنوان «روابط سريعة» بالعربي</label>
+                    <input class="input" name="footer_quick_links_title" value="{{ old('footer_quick_links_title', $siteConfig?->footer_quick_links_title) }}">
+                </div>
+                <div>
+                    <label class="label">عنوان «روابط سريعة» بالإنجليزي</label>
+                    <input class="input" name="footer_quick_links_title_en" value="{{ old('footer_quick_links_title_en', $siteConfig?->footer_quick_links_title_en) }}">
+                </div>
+            </div>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">نص حقوق النشر بالعربي</label>
+                    <input class="input" name="footer_copyright_text" value="{{ old('footer_copyright_text', $siteConfig?->footer_copyright_text) }}">
+                </div>
+                <div>
+                    <label class="label">نص حقوق النشر بالإنجليزي</label>
+                    <input class="input" name="footer_copyright_text_en" value="{{ old('footer_copyright_text_en', $siteConfig?->footer_copyright_text_en) }}">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">حفظ نصوص التذييل</button>
             </div>
         </form>
     </div>

@@ -160,11 +160,6 @@ class AdminSettingsController extends Controller
         return view('admin.settings.home', ['siteConfig' => SiteSettings::current()]);
     }
 
-    public function footerPage()
-    {
-        return view('admin.settings.footer', ['siteConfig' => SiteSettings::current()]);
-    }
-
     public function socialsPage()
     {
         return view('admin.settings.socials', ['siteConfig' => SiteSettings::current()]);
