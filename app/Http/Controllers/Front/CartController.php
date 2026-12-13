@@ -7,6 +7,7 @@ use App\Models\Option;
 use App\Models\Product;
 use App\Support\FrontLang;
 use App\Support\SeoData;
+use App\Support\SiteSettings;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -31,6 +32,21 @@ class CartController extends Controller
 
     public function add(Request $request)
     {
+        $siteConfig = SiteSettings::current();
+
+        if ($siteConfig && !($siteConfig->enable_online_ordering ?? true)) {
+            $message = FrontLang::t('الطلب أونلاين متوقف حاليًا، تواصل معنا مباشرة.', 'Online ordering is currently unavailable. Please contact us directly.');
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'message' => $message,
+                    'errors' => ['options' => [$message]],
+                ], 422);
+            }
+
+            return back()->withErrors(['options' => $message]);
+        }
+
         $product = Product::query()
             ->with(['optionGroups.options'])
             ->findOrFail($request->input('product_id'));

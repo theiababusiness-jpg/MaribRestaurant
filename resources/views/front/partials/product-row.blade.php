@@ -3,7 +3,9 @@
 
     // المنتج يحتاج صفحة التفاصيل إذا: رسالة خاصة، أو أي مجموعة خيارات إجبارية
     // (is_required أو min_select أكبر من صفر) — وإلا يمكن إضافته مباشرة للسلة.
-    $requiresDetails = !empty($p->has_special_message)
+    $orderingEnabled = $siteSettings?->enable_online_ordering ?? true;
+
+    $requiresDetails = !$orderingEnabled || !empty($p->has_special_message)
         || $p->optionGroups->contains(
             fn ($group) => $group->is_required || (int) ($group->min_select ?? 0) > 0
         );

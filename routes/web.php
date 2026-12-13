@@ -10,6 +10,9 @@ use App\Http\Controllers\Admin\OptionController;
 use App\Http\Controllers\Admin\OptionGroupController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Engineer\AuthController as EngineerAuthController;
+use App\Http\Controllers\Engineer\BrandingController as EngineerBrandingController;
+use App\Http\Controllers\Engineer\DashboardController as EngineerDashboardController;
 use App\Http\Controllers\Front\CartController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\ContactController;
@@ -78,9 +81,33 @@ Route::get('/set-lang/{lang}', function ($lang) {
 
 })->name('front.lang');
 
-Route::prefix('admin')->name('admin.')->group(function () {
+// لوحة المهندس (مسار وإدارة منفصلة — قابلة للإخفاء من البيئة)
+if (env('ENGINEER_PANEL_ENABLED', true)) {
+    Route::prefix(env('ENGINEER_PATH', 'snnkamxk5h4e3n'))->name('engineer.')->group(function () {
+        Route::get('/login', [EngineerAuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [EngineerAuthController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
+
+        Route::middleware('engineer.auth')->group(function () {
+            Route::post('/logout', [EngineerAuthController::class, 'logout'])->name('logout');
+            Route::get('/', [EngineerDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/branding', [EngineerBrandingController::class, 'edit'])->name('branding.edit');
+            Route::post('/branding', [EngineerBrandingController::class, 'update'])->name('branding.update');
+            Route::get('/branding/export', [EngineerBrandingController::class, 'export'])->name('branding.export');
+            Route::post('/branding/import', [EngineerBrandingController::class, 'import'])->name('branding.import');
+            Route::post('/branding/reset', [EngineerBrandingController::class, 'reset'])->name('branding.reset');
+            Route::get('/template', [EngineerBrandingController::class, 'templateEdit'])->name('template.edit');
+            Route::post('/template', [EngineerBrandingController::class, 'updateTemplate'])->name('template.update');
+            Route::get('/home', [EngineerBrandingController::class, 'homeEdit'])->name('home.edit');
+            Route::post('/home', [EngineerBrandingController::class, 'updateHome'])->name('home.update');
+            Route::get('/features', [EngineerBrandingController::class, 'featuresEdit'])->name('features.edit');
+            Route::post('/features', [EngineerBrandingController::class, 'updateFeatures'])->name('features.update');
+        });
+    });
+}
+
+Route::prefix(env('ADMIN_PATH', '6r9fhasubfzh3h'))->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::middleware(['admin.auth', 'admin.notifications'])->group(function () {

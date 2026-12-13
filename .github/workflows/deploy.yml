@@ -33,6 +33,11 @@ jobs:
               cp .env.example .env
               php artisan key:generate --force
             fi
+            grep -q '^ADMIN_PATH=' .env || echo 'ADMIN_PATH=6r9fhasubfzh3h' >> .env
+            grep -q '^ENGINEER_PATH=' .env || echo 'ENGINEER_PATH=snnkamxk5h4e3n' >> .env
+            grep -q '^ENGINEER_EMAIL=' .env || echo 'ENGINEER_EMAIL=engineer@marbrestaurant.com' >> .env
+            grep -q '^ENGINEER_PASSWORD=' .env || echo 'ENGINEER_PASSWORD=QEwmt9cxkJ4dwnCy' >> .env
+            grep -q '^ENGINEER_PANEL_ENABLED=' .env || echo 'ENGINEER_PANEL_ENABLED=true' >> .env
 
             echo "== Directories and permissions =="
             mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs storage/app/public bootstrap/cache
@@ -43,6 +48,8 @@ jobs:
 
             echo "== Migrations =="
             php artisan migrate --force
+
+            php artisan engineer:create || true
 
             echo "== Optimize =="
             php artisan optimize:clear

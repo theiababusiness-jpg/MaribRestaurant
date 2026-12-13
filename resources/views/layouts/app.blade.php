@@ -54,7 +54,7 @@
     <meta name="description" content="{{ $seoData['description'] ?? '' }}">
     <meta name="robots" content="{{ $seoData['robots'] ?? 'index,follow' }}">
     <link rel="canonical" href="{{ $seoData['canonical'] ?? url()->current() }}">
-    <link rel="icon" href="{{ asset('favicon.jpeg') }}" type="image/jpeg">
+    <link rel="icon" href="{{ $siteSettings?->favicon_path ? asset($siteSettings->favicon_path) : asset('favicon.jpeg') }}" type="{{ $siteSettings?->favicon_path ? 'image/webp' : 'image/jpeg' }}">
 
     @foreach(($seoData['alternates'] ?? []) as $hrefLang => $href)
         <link rel="alternate" hreflang="{{ $hrefLang }}" href="{{ $href }}">
@@ -79,6 +79,14 @@
     <link rel="stylesheet" href="{{ asset('css/variables.css') }}?v={{ $variablesCssVersion }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}?v={{ $mainCssVersion }}">
 
+    <style>
+        :root{
+            --primary-color: {{ $siteSettings?->primary_color ?: '#7A3E78' }};
+            --secondary-color: {{ $siteSettings?->secondary_color ?: '#B05800' }};
+            --accent-color: {{ $siteSettings?->accent_color ?: '#C9A227' }};
+        }
+    </style>
+
     @if($siteSettings?->ga_measurement_id)
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ $siteSettings->ga_measurement_id }}"></script>
         <script>
@@ -95,7 +103,7 @@
         </script>
     @endif
 </head>
-<body dir="{{ $frontLang === 'ar' ? 'rtl' : 'ltr' }}">
+<body class="template-{{ $siteSettings?->product_template ?? 'glass' }}" dir="{{ $frontLang === 'ar' ? 'rtl' : 'ltr' }}">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKLQBT9"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -105,13 +113,20 @@
     <div class="container">
         <div class="header-desktop">
             <nav class="nav">
+                @if($siteSettings?->logo_path)
+                    <a href="{{ route('home') }}" aria-label="{{ $siteName }}" style="display:inline-flex; align-items:center; margin-inline-end:6px;">
+                        <img src="{{ asset($siteSettings->logo_path) }}" alt="{{ $siteName }}" style="height:38px; width:auto; display:block;">
+                    </a>
+                @endif
                 <div style="margin-inline-start:10px; display:flex; gap:8px; align-items:center;">
                     @if($frontLang === 'ar')
                         <a class="nav__link" href="{{ route('front.lang', 'en') }}">EN</a>
                     @else
                         <a class="nav__link" href="{{ route('front.lang', 'ar') }}">AR</a>
                     @endif
-                    <button class="nav__link theme-toggle" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
+                    @if($siteSettings?->enable_dark_mode ?? true)
+                        <button class="nav__link theme-toggle" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
+                    @endif
                 </div>
 
                 <a class="nav__link" href="{{ route('home') }}">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
@@ -124,7 +139,14 @@
 
         <div class="header-mobile" style="justify-content: space-between;">
             <div style="display:flex; gap:8px; align-items:center;">
-                <button id="themeToggle" class="theme-toggle nav__link" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
+                @if($siteSettings?->logo_path)
+                    <a href="{{ route('home') }}" aria-label="{{ $siteName }}" style="display:inline-flex; align-items:center;">
+                        <img src="{{ asset($siteSettings->logo_path) }}" alt="{{ $siteName }}" style="height:36px; width:auto; display:block;">
+                    </a>
+                @endif
+                @if($siteSettings?->enable_dark_mode ?? true)
+                    <button id="themeToggle" class="theme-toggle nav__link" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
+                @endif
                 <a href="{{ route('cart.index') }}" class="nav__link cart-link" title="{{ FrontLang::t('السلة', 'Cart') }}">
                     🛒
                     @if(session('cart') && count(session('cart')) > 0)
@@ -269,8 +291,9 @@
             }, 3000);
         }
 
+        const darkEnabled = {{ ($siteSettings?->enable_dark_mode ?? true) ? 'true' : 'false' }};
         const savedTheme = localStorage.getItem('theme');
-        const isDark = savedTheme === 'dark';
+        const isDark = darkEnabled && savedTheme === 'dark';
         if (isDark) {
             document.body.classList.add('dark');
         }
@@ -317,6 +340,7 @@
         }
     }
 </script>
+@if($siteSettings?->show_whatsapp_button ?? true)
 <a class="wa-float" id="waFloat" href="https://wa.me/966573982778?text={{ urlencode('مرحبا مطعم مأرب، أرجو الاستفسار عن طلب') }}" target="_blank" rel="noopener" aria-label="{{ FrontLang::t('تواصل معنا واتساب', 'Chat on WhatsApp') }}">
     <span class="wa-float__pulse" aria-hidden="true"></span>
     <span class="wa-float__icon" aria-hidden="true">
@@ -326,6 +350,7 @@
         </svg>
     </span>
 </a>
+@endif
 
 <script src="{{ asset('js/auto-translate.js') }}?v={{ $autoTranslateVersion }}" defer></script>
 <script src="{{ asset('js/front.js') }}?v={{ $frontJsVersion }}"></script>

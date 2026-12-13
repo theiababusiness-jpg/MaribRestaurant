@@ -10,21 +10,21 @@ use Carbon\Carbon;
 
 <!-- =========================
      HERO (خلفية + ترحيب + بحث)
-     ========================= --><section class="hero dark-section">
+     ========================= --><section class="hero dark-section" @if($siteSettings?->hero_image_path) style="background-image:url('{{ asset($siteSettings->hero_image_path) }}'); background-size:cover; background-position:center;" @endif>
     <div class="hero__overlay"></div>
 
     <div class="hero__content">
 
         <p class="hero__badge">
-            {{ FrontLang::t('مطعم مأرب • حي السلام • الدمام', 'Marib Restaurant • Al Salam • Dammam') }}
+            {{ FrontLang::db($siteSettings?->hero_badge, $siteSettings?->hero_badge_en) ?: FrontLang::t('مطعم مأرب • حي السلام • الدمام', 'Marib Restaurant • Al Salam • Dammam') }}
         </p>
 
         <h1 class="hero__title">
-            {{ FrontLang::t('أكلات يمنية بطابع أصيل', 'Authentic Yemeni Cuisine') }}
+            {{ FrontLang::db($siteSettings?->hero_title, $siteSettings?->hero_title_en) ?: FrontLang::t('أكلات يمنية بطابع أصيل', 'Authentic Yemeni Cuisine') }}
         </h1>
 
         <p class="hero__subtitle">
-            {{ FrontLang::t(
+            {{ FrontLang::db($siteSettings?->hero_subtitle, $siteSettings?->hero_subtitle_en) ?: FrontLang::t(
                 'من المندي إلى الفحسة والسلتة، يقدّم مطعم مأرب تجربة يمنية شعبية واضحة وسهلة تساعدك تصل لطلبك بسرعة.',
                 'From mandi to fahsa and saltah, Marib Restaurant offers a simple Yemeni dining experience designed to help you reach your order quickly.'
             ) }}
@@ -88,7 +88,7 @@ use Carbon\Carbon;
     </div>
 
     <!-- السلايدر -->
-    <div class="slider" id="heroSlider" data-autoplay-seconds="{{ (int) ($siteSettings?->slider_autoplay_seconds ?? 3) }}" data-direction="{{ ($siteSettings?->slider_direction ?? 'next') === 'prev' ? 'prev' : 'next' }}" aria-label="{{ FrontLang::t('عروض مطعم مأرب', 'Marib Restaurant Offers') }}">
+    <div class="slider" id="heroSlider" data-autoplay-seconds="{{ (int) ($siteSettings?->slider_autoplay_seconds ?? 3) }}" data-direction="{{ ($siteSettings?->slider_direction ?? 'next') === 'prev' ? 'prev' : 'next' }}" data-autoplay-enabled="{{ ($siteSettings?->slider_autoplay_enabled ?? true) ? '1' : '0' }}" aria-label="{{ FrontLang::t('عروض مطعم مأرب', 'Marib Restaurant Offers') }}">
          @foreach($banners as $i => $banner)
 
             @php
@@ -165,6 +165,7 @@ use Carbon\Carbon;
   const autoplaySeconds = parseInt(slider.dataset.autoplaySeconds || '3', 10);
   const AUTOPLAY_MS = Math.min(Math.max((isNaN(autoplaySeconds) ? 3 : autoplaySeconds) * 1000, 1000), 30000);
   const autoDirection = slider.dataset.direction === 'prev' ? -1 : 1;
+  const autoplayEnabled = slider.dataset.autoplayEnabled !== '0';
 
   let index = 0;
   let timer = null;
@@ -224,7 +225,7 @@ use Carbon\Carbon;
   function goTo(i) { index = ((i % slides.length) + slides.length) % slides.length; render(); }
 
   function startAutoplay() {
-    if (reducedMotion || slides.length < 2) return;
+    if (reducedMotion || !autoplayEnabled || slides.length < 2) return;
     stopAutoplay();
     timer = setInterval(function () {
       index = (index + autoDirection + slides.length) % slides.length;

@@ -1,6 +1,7 @@
 :root{
   --primary-color:#7A3E78;
   --secondary-color:#b05800;
+  --accent-color:#c9a227;
   --background-color:#FFFFFF;
   --text-color:#333333;
 
@@ -17,9 +18,9 @@
   --container:1100px;
 
    /* اللون الأساسي من الشعار */
-  --brand: #7A3E78;          /* بنفسجي مأرب */
-  --brand-soft: #9B5C98;
-  --brand-dark: #5A2A57;
+  --brand: var(--primary-color); /* اللون الأساسي من إعدادات المهندس */
+  --brand-soft: color-mix(in srgb, var(--primary-color) 78%, white);
+  --brand-dark: color-mix(in srgb, var(--primary-color) 82%, black);
 
   /* Light Mode */
   --bg: #ffffff;

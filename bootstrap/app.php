@@ -39,12 +39,15 @@ return Application::configure(basePath: dirname(__DIR__))
     $middleware->alias([
         'admin.auth' => \App\Http\Middleware\AdminAuth::class,
         'admin.notifications' => \App\Http\Middleware\InjectAdminOrderNotifications::class,
+        'engineer.auth' => \App\Http\Middleware\EngineerAuth::class,
     ]);
 
     // أضف هذا السطر هنا لمنع خطأ 419 في صفحة الدخول
     $middleware->validateCsrfTokens(except: [
-        'login', 
+        'login',
         'admin/login', // أضف هذا إذا كان رابط الدخول يبدأ بـ admin
+        env('ADMIN_PATH', 'admin') . '/login',
+        env('ENGINEER_PATH', 'engineer') . '/login',
     ]);
 })
     /*

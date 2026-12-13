@@ -19,8 +19,8 @@
 
     <!-- Admin navigation -->
     <nav class="container" style="margin-top: 1rem;">
-        <a href="/admin">{{ __('messages.dashboard') }}</a> |
-        <a href="/admin/products">{{ __('messages.products') }}</a>
+        <a href="{{ route('admin.dashboard') }}">{{ __('messages.dashboard') }}</a> |
+        <a href="{{ route('admin.products.index') }}">{{ __('messages.products') }}</a>
     </nav>
 
     <!-- Main admin content -->
