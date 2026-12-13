@@ -16,6 +16,14 @@ return new class extends Migration
             );
 
             if ($column && stripos((string) $column->EXTRA, 'auto_increment') === false) {
+                $keyCount = DB::selectOne(
+                    "SELECT COUNT(*) AS c FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'id'"
+                );
+
+                if (! $keyCount || (int) $keyCount->c === 0) {
+                    DB::statement('ALTER TABLE users ADD PRIMARY KEY (id)');
+                }
+
                 DB::statement('ALTER TABLE users MODIFY id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT');
             }
         }
