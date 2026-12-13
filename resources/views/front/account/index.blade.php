@@ -188,6 +188,20 @@
         @endif
     </div>
 </div>
+    <div class="card dark-card" style="border-color:rgba(176,0,32,.4);">
+        <h3 class="card__title dark-text" style="margin:0 0 8px;">{{ FrontLang::t('حذف الحساب', 'Delete Account') }}</h3>
+        <p class="page-subtitle dark-text" style="margin:0 0 12px;">{{ FrontLang::t('حذف حسابك وعناوينك ومفضلتك نهائيًّا. ستبقى طلباتك السابقة في النظام دون ربط بحسابك.', 'Permanently delete your account, addresses and favorites. Your previous orders will remain without an account link.') }}</p>
+        <form method="POST" action="{{ route('customer.account.delete') }}" onsubmit="return confirm('{{ FrontLang::t('تأكيد حذف الحساب نهائيًّا؟', 'Permanently delete your account?') }}')" style="display:grid; gap:10px; max-width:420px;">
+            @csrf
+            <div>
+                <label class="label dark-text">{{ FrontLang::t('كلمة المرور للتأكيد', 'Password to confirm') }} *</label>
+                <input class="input dark-input" type="password" name="password" required autocomplete="current-password">
+            </div>
+            <div><button class="btn" type="submit" style="background:#b00020; color:#fff;">{{ FrontLang::t('حذف حسابي نهائيًّا', 'Delete my account permanently') }}</button></div>
+        </form>
+    </div>
+</div>
+
 <script>
 document.getElementById('accountMyLocationBtn')?.addEventListener('click', function (event) {
     const form = event.currentTarget.closest('form');

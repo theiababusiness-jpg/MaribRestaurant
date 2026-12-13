@@ -38,6 +38,7 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::get('/cart/sheet', [CartController::class, 'sheet'])->name('cart.sheet');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{index}', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/inc/{index}', [CartController::class, 'inc'])->name('cart.inc');
@@ -115,6 +116,7 @@ Route::middleware('customer.accounts')->group(function () {
         Route::delete('/account/addresses/{address}', [AccountController::class, 'destroyAddress'])->name('customer.addresses.destroy');
         Route::post('/account/favorites/{product}', [AccountController::class, 'toggleFavorite'])->name('customer.favorites.toggle');
         Route::post('/account/reorder/{order}', [AccountController::class, 'reorder'])->name('customer.reorder');
+        Route::post('/account/delete', [AccountController::class, 'destroyAccount'])->name('customer.account.delete');
     });
 });
 
@@ -175,6 +177,7 @@ Route::prefix(env('ADMIN_PATH', '6r9fhasubfzh3h'))->name('admin.')->group(functi
         Route::get('/customers/{user}', [\App\Http\Controllers\Admin\CustomerController::class, 'show'])->name('customers.show');
         Route::put('/customers/{user}', [\App\Http\Controllers\Admin\CustomerController::class, 'update'])->name('customers.update');
         Route::post('/customers/{user}/toggle-active', [\App\Http\Controllers\Admin\CustomerController::class, 'toggleActive'])->name('customers.toggle-active');
+        Route::delete('/customers/{user}', [\App\Http\Controllers\Admin\CustomerController::class, 'destroy'])->name('customers.destroy');
 
         Route::get('/coupons', [AdminCouponController::class, 'index'])->name('coupons.index');
         Route::get('/coupons/create', [AdminCouponController::class, 'create'])->name('coupons.create');

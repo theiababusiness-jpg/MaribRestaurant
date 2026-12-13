@@ -12,7 +12,7 @@ class CustomerAccountsEnabled
     {
         $settings = SiteSettings::current();
 
-        if ($settings && !($settings->enable_customer_accounts ?? false)) {
+        if ($settings && (($settings->ordering_mode ?? 'full') === 'whatsapp_only' || !($settings->enable_customer_accounts ?? false))) {
             return redirect()->route('home');
         }
 

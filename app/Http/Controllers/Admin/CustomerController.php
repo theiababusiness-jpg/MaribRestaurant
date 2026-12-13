@@ -51,6 +51,16 @@ class CustomerController extends Controller
         return back()->with('success', 'تم تحديث بيانات العميل');
     }
 
+    public function destroy(User $user)
+    {
+        \App\Models\Order::query()->where('user_id', $user->id)->update(['user_id' => null]);
+        $user->addresses()->delete();
+        $user->favorites()->delete();
+        $user->delete();
+
+        return back()->with('success', 'تم حذف حساب العميل نهائيًّا.');
+    }
+
     public function toggleActive(User $user)
     {
         $user->update(['is_active' => !($user->is_active ?? true)]);

@@ -178,8 +178,10 @@
 
                 <a class="nav__link" href="{{ route('home') }}">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
                 <a class="nav__link" href="{{ route('menu.index') }}">{{ FrontLang::t('المنيو', 'Menu') }}</a>
-                <a class="nav__link" href="{{ route('cart.index') }}">{{ FrontLang::t('السلة', 'Cart') }}</a>
-                @if($siteSettings?->enable_customer_accounts)
+                @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
+                    <a class="nav__link" href="{{ route('cart.index') }}">{{ FrontLang::t('السلة', 'Cart') }}</a>
+                @endif
+                @if(($siteSettings?->enable_customer_accounts) && (($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only'))
                     <a class="nav__link" href="{{ auth()->check() ? route('customer.account') : route('customer.login') }}">{{ auth()->check() ? FrontLang::t('حسابي', 'Account') : FrontLang::t('دخول', 'Login') }}</a>
                 @endif
                 <a class="nav__link" href="{{ route('contact') }}">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a>
@@ -197,12 +199,14 @@
                 @if($siteSettings?->enable_dark_mode ?? true)
                     <button id="themeToggle" class="theme-toggle nav__link" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
                 @endif
-                <a href="{{ route('cart.index') }}" class="nav__link cart-link" title="{{ FrontLang::t('السلة', 'Cart') }}">
-                    🛒
-                    @if(session('cart') && count(session('cart')) > 0)
-                        <span class="cart-badge">{{ count(session('cart')) }}</span>
-                    @endif
-                </a>
+                @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
+                    <a href="{{ route('cart.index') }}" class="nav__link cart-link" title="{{ FrontLang::t('السلة', 'Cart') }}">
+                        🛒
+                        @if(session('cart') && count(session('cart')) > 0)
+                            <span class="cart-badge">{{ count(session('cart')) }}</span>
+                        @endif
+                    </a>
+                @endif
             </div>
             <div>
                 <button class="header-burger" type="button" onclick="toggleMobileMenu()" aria-label="menu">☰</button>
@@ -223,8 +227,10 @@
             <a class="mobile-link" href="{{ route('front.lang', 'en') }}">EN</a>
             <a class="mobile-link" href="{{ route('home') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
             <a class="mobile-link" href="{{ route('menu.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('المنيو', 'Menu') }}</a>
-            <a class="mobile-link" href="{{ route('cart.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('السلة', 'Cart') }}</a>
-            @if($siteSettings?->enable_customer_accounts)
+            @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
+                <a class="mobile-link" href="{{ route('cart.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('السلة', 'Cart') }}</a>
+            @endif
+            @if(($siteSettings?->enable_customer_accounts) && (($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only'))
                 <a class="mobile-link" href="{{ auth()->check() ? route('customer.account') : route('customer.login') }}" onclick="toggleMobileMenu()">{{ auth()->check() ? FrontLang::t('حسابي', 'Account') : FrontLang::t('دخول', 'Login') }}</a>
             @endif
             <a class="mobile-link" href="{{ route('contact') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a>
@@ -396,7 +402,48 @@
         }
     }
 </script>
-@if($siteSettings?->show_whatsapp_button ?? true)
+@if(($siteSettings?->ordering_mode ?? 'full') === 'whatsapp_only')
+@php
+    $waCartItems = session('cart', []);
+    $waCartCount = count($waCartItems);
+    $waCartTotal = collect($waCartItems)->sum(fn ($item) => (float) ($item['final_price'] ?? 0));
+    $waLines = [FrontLang::t('طلب جديد عبر الموقع', 'New order via website')];
+    foreach ($waCartItems as $waItem) {
+        $waLine = '• '.FrontLang::db($waItem['name'] ?? '', $waItem['name_en'] ?? null).' × '.(int) ($waItem['qty'] ?? 1).' — '.number_format((float) ($waItem['final_price'] ?? 0), 2).' '.$currencyLabel;
+        $waOptions = collect($waItem['options'] ?? [])->map(fn ($option) => FrontLang::db($option['name'] ?? '', $option['name_en'] ?? null))->filter()->implode('، ');
+        if ($waOptions !== '') {
+            $waLine .= ' ('.$waOptions.')';
+        }
+        $waLines[] = $waLine;
+    }
+    $waLines[] = FrontLang::t('الإجمالي', 'Total').': '.number_format($waCartTotal, 2).' '.$currencyLabel;
+    $waOrderUrl = 'https://wa.me/'.\App\Support\ContactInfo::whatsappDigits().'?text='.rawurlencode(implode("\n", $waLines));
+@endphp
+<div id="waCartBar" class="wa-cart-bar" @if($waCartCount === 0) style="display:none;" @endif>
+    <button type="button" id="waCartOpen" class="wa-cart-bar__btn">
+        <span>{{ FrontLang::t('عرض الطلبات', 'View Order') }}</span>
+        <span class="wa-cart-bar__count" id="waCartBarCount">{{ $waCartCount }}</span>
+        <span class="wa-cart-bar__total" id="waCartBarTotal">{{ number_format($waCartTotal, 2) }} {{ $currencyLabel }}</span>
+    </button>
+</div>
+<div id="waCartSheet" class="wa-cart-sheet" hidden>
+    <div class="wa-cart-sheet__overlay" data-wa-close></div>
+    <div class="wa-cart-sheet__panel">
+        <div class="wa-cart-sheet__head">
+            <strong>{{ FrontLang::t('سلة الطلبات', 'Order Cart') }} (<span id="waCartSheetCount">{{ $waCartCount }}</span>)</strong>
+            <button type="button" class="wa-cart-sheet__close" data-wa-close aria-label="Close">✕</button>
+        </div>
+        <div id="waCartSheetBody"></div>
+        <div class="wa-cart-sheet__foot">
+            <span>{{ FrontLang::t('الإجمالي الكلي', 'Grand Total') }}</span>
+            <strong id="waCartSheetTotal">{{ number_format($waCartTotal, 2) }} {{ $currencyLabel }}</strong>
+        </div>
+        <a id="waOrderSend" class="wa-cart-send" href="{{ $waOrderUrl }}" target="_blank" rel="noopener">{{ FrontLang::t('إرسال الطلب عبر واتساب', 'Send Order via WhatsApp') }}</a>
+    </div>
+</div>
+@endif
+
+@if(($siteSettings?->show_whatsapp_button ?? true) && (($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only'))
 <a class="wa-float" id="waFloat" href="https://wa.me/{{ \App\Support\ContactInfo::whatsappDigits() }}?text={{ urlencode('مرحبا مطعم مأرب، أرجو الاستفسار عن طلب') }}" target="_blank" rel="noopener" aria-label="{{ FrontLang::t('تواصل معنا واتساب', 'Chat on WhatsApp') }}">
     <span class="wa-float__pulse" aria-hidden="true"></span>
     <span class="wa-float__icon" aria-hidden="true">

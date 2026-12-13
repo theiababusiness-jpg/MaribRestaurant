@@ -36,6 +36,10 @@ class CheckoutController extends Controller
             return redirect()->guest(route('customer.login'));
         }
 
+        if (($siteConfig?->ordering_mode ?? 'full') === 'whatsapp_only') {
+            return redirect()->route('menu.index');
+        }
+
         $cart = session()->get('cart', []);
 
         if (empty($cart)) {
@@ -192,6 +196,10 @@ class CheckoutController extends Controller
 
         if (($orderingSettings?->require_account_for_checkout ?? false) && !auth()->check()) {
             return redirect()->guest(route('customer.login'));
+        }
+
+        if (($orderingSettings?->ordering_mode ?? 'full') === 'whatsapp_only') {
+            return redirect()->route('menu.index');
         }
 
         if (! $this->checkoutSchemaReady()) {

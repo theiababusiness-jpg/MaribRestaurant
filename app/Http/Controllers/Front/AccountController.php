@@ -62,6 +62,31 @@ class AccountController extends Controller
         return back()->with('success', FrontLang::t('تم تغيير كلمة المرور.', 'Password changed.'));
     }
 
+    public function destroyAccount(Request $request)
+    {
+        $data = $request->validate([
+            'password' => ['required', 'string', 'current_password'],
+        ], [
+            'password.required' => 'أدخل كلمة المرور للتأكيد.',
+            'password.current_password' => 'كلمة المرور غير صحيحة.',
+        ]);
+
+        $user = $request->user();
+
+        \App\Models\Order::query()->where('user_id', $user->id)->update(['user_id' => null]);
+        $user->addresses()->delete();
+        $user->favorites()->delete();
+
+        auth()->logout();
+        $user->delete();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home')
+            ->with('success', FrontLang::t('تم حذف حسابك نهائيًّا.', 'Your account has been permanently deleted.'));
+    }
+
     public function index()
     {
         $user = auth()->user();

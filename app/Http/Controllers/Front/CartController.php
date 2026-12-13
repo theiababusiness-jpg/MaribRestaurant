@@ -16,6 +16,12 @@ class CartController extends Controller
 {
     public function index(CouponService $coupons)
     {
+        $siteConfig = SiteSettings::current();
+
+        if (($siteConfig?->ordering_mode ?? 'full') === 'whatsapp_only') {
+            return redirect()->route('menu.index');
+        }
+
         $cart = session()->get('cart', []);
         if (empty($cart)) {
             return redirect()->route('home');
@@ -160,6 +166,8 @@ class CartController extends Controller
                 'success' => true,
                 'message' => $message,
                 'cart_count' => count($cart),
+                'cart_total' => $this->cartTotal($cart),
+                'cart_total_label' => $this->cartTotalLabel($cart),
             ]);
         }
 
@@ -223,7 +231,66 @@ class CartController extends Controller
         })->all();
     }
 
-    public function remove(int $index)
+    public function sheet()
+    {
+        $cart = session()->get('cart', []);
+        $total = $this->cartTotal($cart);
+
+        return response()->json([
+            'html' => view('front.partials.cart-sheet-items', ['cart' => $cart])->render(),
+            'count' => count($cart),
+            'total' => $total,
+            'total_label' => $this->cartTotalLabel($cart),
+            'send_url' => $this->composeWhatsAppUrl($cart, $total),
+        ]);
+    }
+
+    protected function cartTotal(array $cart): float
+    {
+        return round((float) collect($cart)->sum(fn ($item) => (float) ($item['final_price'] ?? 0)), 2);
+    }
+
+    protected function currencyLabel(): string
+    {
+        $settings = SiteSettings::current();
+
+        return FrontLang::db($settings?->currency_symbol_ar, $settings?->currency_symbol_en)
+            ?: (FrontLang::get() === 'en' ? ($settings?->currency_code ?: 'SAR') : 'ريال');
+    }
+
+    protected function cartTotalLabel(array $cart): string
+    {
+        return number_format($this->cartTotal($cart), 2).' '.$this->currencyLabel();
+    }
+
+    protected function composeWhatsAppUrl(array $cart, float $total): string
+    {
+        $lines = [FrontLang::t('طلب جديد عبر الموقع', 'New order via website')];
+        $currency = $this->currencyLabel();
+
+        foreach ($cart as $item) {
+            $line = '• '.FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null)
+                .' × '.(int) ($item['qty'] ?? 1)
+                .' — '.number_format((float) ($item['final_price'] ?? 0), 2).' '.$currency;
+
+            $options = collect($item['options'] ?? [])
+                ->map(fn ($option) => FrontLang::db($option['name'] ?? '', $option['name_en'] ?? null))
+                ->filter()
+                ->implode('، ');
+
+            if ($options !== '') {
+                $line .= ' ('.$options.')';
+            }
+
+            $lines[] = $line;
+        }
+
+        $lines[] = FrontLang::t('الإجمالي', 'Total').': '.number_format($total, 2).' '.$currency;
+
+        return 'https://wa.me/'.\App\Support\ContactInfo::whatsappDigits().'?text='.rawurlencode(implode("\n", $lines));
+    }
+
+    public function remove(Request $request, int $index)
     {
         $cart = session()->get('cart', []);
 
@@ -236,10 +303,21 @@ class CartController extends Controller
             }
         }
 
+        if ($request->ajax() || $request->wantsJson()) {
+            $cart = session()->get('cart', []);
+
+            return response()->json([
+                'success' => true,
+                'cart_count' => count($cart),
+                'cart_total' => $this->cartTotal($cart),
+                'cart_total_label' => $this->cartTotalLabel($cart),
+            ]);
+        }
+
         return back()->with('success', FrontLang::t('تم حذف العنصر من السلة', 'Item removed from cart.'));
     }
 
-    public function inc(int $index)
+    public function inc(Request $request, int $index)
     {
         $cart = session()->get('cart', []);
 
@@ -249,10 +327,21 @@ class CartController extends Controller
             session()->put('cart', $cart);
         }
 
+        if ($request->ajax() || $request->wantsJson()) {
+            $cart = session()->get('cart', []);
+
+            return response()->json([
+                'success' => true,
+                'cart_count' => count($cart),
+                'cart_total' => $this->cartTotal($cart),
+                'cart_total_label' => $this->cartTotalLabel($cart),
+            ]);
+        }
+
         return back();
     }
 
-    public function dec(int $index)
+    public function dec(Request $request, int $index)
     {
         $cart = session()->get('cart', []);
 
@@ -272,6 +361,17 @@ class CartController extends Controller
         $cart[$index]['qty'] = $currentQty - 1;
         $cart[$index]['final_price'] = $this->getUnitPrice($cart[$index]) * $cart[$index]['qty'];
         session()->put('cart', $cart);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            $cart = session()->get('cart', []);
+
+            return response()->json([
+                'success' => true,
+                'cart_count' => count($cart),
+                'cart_total' => $this->cartTotal($cart),
+                'cart_total_label' => $this->cartTotalLabel($cart),
+            ]);
+        }
 
         return back();
     }

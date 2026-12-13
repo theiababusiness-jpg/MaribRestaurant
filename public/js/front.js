@@ -218,6 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (response.ok && data.success) {
                     showCartToast(data.message || 'تمت الإضافة إلى السلة', false);
                     updateCartBadge(data.cart_count);
+                    window.dispatchEvent(new CustomEvent('marib:cart-updated', { detail: { count: data.cart_count, totalLabel: data.cart_total_label } }));
                     if (button) {
                         button.innerHTML = '✓ تمت الإضافة';
                         setTimeout(function () { button.innerHTML = originalHtml; }, 1600);
@@ -237,5 +238,74 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         });
+    });
+});
+
+/*
+  وضع «واتساب فقط»: شريط سلة عائم زجاجي يظهر عند اختيار أول منتج،
+  وورقة طلبات (Sheet) بالمنتجات المختارة وزر إرسال الطلب عبر واتساب مباشرة.
+*/
+document.addEventListener('DOMContentLoaded', function () {
+    const bar = document.getElementById('waCartBar');
+    const sheet = document.getElementById('waCartSheet');
+    if (!bar || !sheet) return;
+
+    const sheetBody = document.getElementById('waCartSheetBody');
+    const sendBtn = document.getElementById('waOrderSend');
+    const sheetTotal = document.getElementById('waCartSheetTotal');
+    const sheetCount = document.getElementById('waCartSheetCount');
+
+    function updateBar(count, totalLabel) {
+        const countEl = document.getElementById('waCartBarCount');
+        const totalEl = document.getElementById('waCartBarTotal');
+        if (countEl) countEl.textContent = count;
+        if (totalEl && totalLabel) totalEl.textContent = totalLabel;
+        bar.style.display = Number(count) > 0 ? '' : 'none';
+    }
+
+    function refreshSheet() {
+        return fetch('/cart/sheet', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d) return;
+                if (sheetBody) sheetBody.innerHTML = d.html;
+                if (sendBtn) sendBtn.href = d.send_url;
+                if (sheetTotal) sheetTotal.textContent = d.total_label;
+                if (sheetCount) sheetCount.textContent = d.count;
+                updateBar(d.count, d.total_label);
+            })
+            .catch(function () {});
+    }
+
+    const openBtn = document.getElementById('waCartOpen');
+    if (openBtn) {
+        openBtn.addEventListener('click', function () {
+            sheet.hidden = false;
+            document.body.classList.add('no-scroll');
+            refreshSheet();
+        });
+    }
+
+    sheet.querySelectorAll('[data-wa-close]').forEach(function (el) {
+        el.addEventListener('click', function () {
+            sheet.hidden = true;
+            document.body.classList.remove('no-scroll');
+        });
+    });
+
+    if (sheetBody) {
+        sheetBody.addEventListener('submit', function (event) {
+            const form = event.target.closest('form.js-cart-action');
+            if (!form) return;
+            event.preventDefault();
+            fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+                .then(function () { return refreshSheet(); })
+                .catch(function () { window.location.reload(); });
+        });
+    }
+
+    window.addEventListener('marib:cart-updated', function (event) {
+        const detail = event.detail || {};
+        updateBar(detail.count, detail.totalLabel);
     });
 });

@@ -22,6 +22,15 @@
         <form method="POST" action="{{ route('engineer.features.update') }}" style="display:grid; gap:16px;">
             @csrf
 
+            <div>
+                <label class="label">نمط الطلب</label>
+                <select class="input" name="ordering_mode" style="max-width:420px;">
+                    <option value="full" {{ old('ordering_mode', $siteConfig?->ordering_mode ?? 'full') === 'full' ? 'selected' : '' }}>نظام الطلب الكامل (سلة + دفع + حسابات اختيارية)</option>
+                    <option value="whatsapp_only" {{ old('ordering_mode', $siteConfig?->ordering_mode ?? 'full') === 'whatsapp_only' ? 'selected' : '' }}>واتساب فقط (اختيار وجبات وإرسال الطلب واتساب مباشرة دون تعبئة بيانات)</option>
+                </select>
+                <small style="opacity:.7;">في وضع «واتساب فقط» تظهر سلة زجاجية عائمة عند اختيار أول منتج، وتتعطل صفحات السلة والدفع وحسابات العملاء تلقائيًّا (بياناتها محفوظة).</small>
+            </div>
+
             <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span class="toggle-switch"><input type="checkbox" name="enable_online_ordering" value="1" {{ old('enable_online_ordering', $siteConfig?->enable_online_ordering ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
                 <span><strong>الطلب أونلاين</strong> — إيقافه يخفي أزرار الإضافة للسلة ويُظهر أزرار التواصل والاتصال بدلًا منها في البطاقات وصفحة المنتج.</span>

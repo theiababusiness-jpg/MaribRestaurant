@@ -80,6 +80,7 @@ class SiteSetting extends Model
         'payment_moyasar_label', 'payment_moyasar_label_en',
         'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
         'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout',
+        'ordering_mode',
     ];
 
     public static function defaults(): array
@@ -154,6 +155,7 @@ class SiteSetting extends Model
             'payment_cash_enabled' => true,
             'payment_moyasar_enabled' => true,
             'payment_myfatoorah_enabled' => false,
+            'ordering_mode' => 'full',
         ];
     }
 }

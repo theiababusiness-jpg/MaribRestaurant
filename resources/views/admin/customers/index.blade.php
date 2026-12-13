@@ -74,6 +74,11 @@
                                             @csrf
                                             <button class="btn btn--small" type="submit" style="background:var(--secondary-color);">{{ ($customer->is_active ?? true) ? 'إيقاف' : 'تفعيل' }}</button>
                                         </form>
+                                        <form method="POST" action="{{ route('admin.customers.destroy', $customer) }}" onsubmit="return confirm('حذف حساب العميل نهائيًّا؟ ستبقى طلباته السابقة دون ربط بالحساب.');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn--small" type="submit" style="background:#b00020;">حذف</button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

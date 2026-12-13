@@ -32,6 +32,7 @@ class BrandingController extends Controller
         'payment_moyasar_label', 'payment_moyasar_label_en',
         'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
         'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout',
+        'ordering_mode',
     ];
 
     private const COLOR_RULE = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
@@ -182,6 +183,7 @@ class BrandingController extends Controller
     public function updateFeatures(Request $request)
     {
         $data = $request->validate([
+            'ordering_mode' => ['nullable', 'string', 'in:full,whatsapp_only'],
             'enable_online_ordering' => ['nullable', 'boolean'],
             'show_whatsapp_button' => ['nullable', 'boolean'],
             'enable_dark_mode' => ['nullable', 'boolean'],
@@ -246,6 +248,13 @@ class BrandingController extends Controller
 
             if (in_array($key, ['primary_color', 'secondary_color', 'accent_color'], true)) {
                 if (is_string($value) && preg_match('/^#[0-9a-fA-F]{6}$/', $value)) {
+                    $data[$key] = $value;
+                }
+                continue;
+            }
+
+            if ($key === 'ordering_mode') {
+                if (in_array($value, ['full', 'whatsapp_only'], true)) {
                     $data[$key] = $value;
                 }
                 continue;
