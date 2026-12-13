@@ -410,5 +410,6 @@
 
 <script src="{{ asset('js/auto-translate.js') }}?v={{ $autoTranslateVersion }}" defer></script>
 <script src="{{ asset('js/front.js') }}?v={{ $frontJsVersion }}"></script>
+<script src="{{ asset('js/csrf-refresh.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/csrf-refresh.js')) }}"></script>
 </body>
 </html>

@@ -127,6 +127,7 @@ function previewCategoryImage(input) {
     reader.readAsDataURL(input.files[0]);
 }
 </script>
+<script src="{{ asset('js/csrf-refresh.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/csrf-refresh.js')) }}"></script>
 <script src="{{ asset('js/admin-theme.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/admin-theme.js')) }}"></script>
 </body>
 </html>

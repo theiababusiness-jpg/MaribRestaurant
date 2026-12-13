@@ -58,6 +58,12 @@ Route::post('/payments/webhook/moyasar', [PaymentController::class, 'webhook'])-
 Route::post('/payments/webhook/myfatoorah', [PaymentController::class, 'webhookMyfatoorah'])->name('payments.webhook.legacy');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
+Route::get('/csrf-token', function () {
+    return response()->json([
+        'token' => session()->token(),
+    ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('csrf.refresh');
+
 Route::get('/set-lang/{lang}', function ($lang) {
 
     abort_unless(in_array($lang, ['ar', 'en'], true), 404);
