@@ -34,6 +34,12 @@ class SiteSetting extends Model
         'logo_path',
         'slider_autoplay_seconds',
         'slider_direction',
+        'snapchat_url',
+        'show_facebook',
+        'show_instagram',
+        'show_x',
+        'show_tiktok',
+        'show_snapchat',
     ];
 
     public static function defaults(): array
@@ -59,6 +65,11 @@ class SiteSetting extends Model
             'canonical_base_url' => config('app.url'),
             'slider_autoplay_seconds' => 3,
             'slider_direction' => 'next',
+            'show_facebook' => true,
+            'show_instagram' => true,
+            'show_x' => true,
+            'show_tiktok' => true,
+            'show_snapchat' => true,
         ];
     }
 }

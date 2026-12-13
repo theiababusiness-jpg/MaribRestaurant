@@ -14,12 +14,17 @@
         $siteSettings?->support_phone,
         $siteSettings?->secondary_phone,
     ]));
-    $socialLinks = array_values(array_filter([
-        ['label' => 'Instagram', 'url' => $siteSettings?->instagram_url],
-        ['label' => 'Facebook', 'url' => $siteSettings?->facebook_url],
-        ['label' => 'X', 'url' => $siteSettings?->x_url],
-        ['label' => 'TikTok', 'url' => $siteSettings?->tiktok_url],
-    ], fn ($item) => filled($item['url'] ?? null)));
+    $socialDefinitions = [
+        ['label' => 'Instagram', 'url' => $siteSettings?->instagram_url, 'visible' => $siteSettings?->show_instagram ?? true],
+        ['label' => 'Facebook', 'url' => $siteSettings?->facebook_url, 'visible' => $siteSettings?->show_facebook ?? true],
+        ['label' => 'X', 'url' => $siteSettings?->x_url, 'visible' => $siteSettings?->show_x ?? true],
+        ['label' => 'TikTok', 'url' => $siteSettings?->tiktok_url, 'visible' => $siteSettings?->show_tiktok ?? true],
+        ['label' => 'Snapchat', 'url' => $siteSettings?->snapchat_url, 'visible' => $siteSettings?->show_snapchat ?? true],
+    ];
+    $socialLinks = array_values(array_filter(
+        $socialDefinitions,
+        fn ($item) => filled($item['url'] ?? null) && ($item['visible'] ?? true)
+    ));
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $frontLang }}" dir="{{ $frontLang === 'ar' ? 'rtl' : 'ltr' }}">
@@ -238,7 +243,9 @@
                             @elseif($social['label'] === 'X')
                                 <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.9L17.6 3H21l-6.6 8.2L21.3 21h-4.6l-4.5-6.4L6.7 21H3.3l7-8.7L4 3z"/></svg>
                             @elseif($social['label'] === 'TikTok')
-                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg>
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M15 3v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15 3c.7 2.9 3 4.9 6 5.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="17.5" r="3.8" fill="currentColor"/></svg>
+                            @elseif($social['label'] === 'Snapchat')
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3c3.2 0 5.8 2.6 5.8 5.9 0 1.9.5 3.2 1.4 4.4.3.4.2 1-.3 1.2-1 .5-2 .8-3 1.1.4.6.3 1.2-.2 1.7-.3.4-.9.4-1.3.1-.7-.5-1.5-.7-2.4-.7s-1.7.2-2.4.7c-.4.3-1 .3-1.3-.1-.5-.5-.6-1.1-.2-1.7-1-.3-2-.6-3-1.1-.5-.2-.6-.8-.3-1.2.9-1.2 1.4-2.5 1.4-4.4C6.2 5.6 8.8 3 12 3z"/><circle cx="9.2" cy="10.2" r="1.15" fill="currentColor"/><circle cx="14.8" cy="10.2" r="1.15" fill="currentColor"/></svg>
                             @endif
                         </a>
                     @endforeach

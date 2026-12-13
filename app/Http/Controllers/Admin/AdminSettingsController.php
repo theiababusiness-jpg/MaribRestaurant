@@ -96,7 +96,17 @@ class AdminSettingsController extends Controller
             'canonical_base_url' => ['nullable', 'url'],
             'ga_measurement_id' => ['nullable', 'string', 'max:100'],
             'search_console_verification' => ['nullable', 'string', 'max:255'],
+            'snapchat_url' => ['nullable', 'url'],
+            'show_facebook' => ['nullable', 'boolean'],
+            'show_instagram' => ['nullable', 'boolean'],
+            'show_x' => ['nullable', 'boolean'],
+            'show_tiktok' => ['nullable', 'boolean'],
+            'show_snapchat' => ['nullable', 'boolean'],
         ]);
+
+        foreach (['show_facebook', 'show_instagram', 'show_x', 'show_tiktok', 'show_snapchat'] as $toggle) {
+            $data[$toggle] = $request->has($toggle) ? 1 : 0;
+        }
 
         $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
         $settings->update($data);

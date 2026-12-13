@@ -180,6 +180,36 @@
           <label class="label">TikTok</label>
           <input class="input" name="tiktok_url" value="{{ old('tiktok_url', $siteConfig?->tiktok_url) }}">
         </div>
+        <div>
+          <label class="label">Snapchat</label>
+          <input class="input" name="snapchat_url" value="{{ old('snapchat_url', $siteConfig?->snapchat_url) }}">
+        </div>
+      </div>
+
+      <div>
+        <label class="label">إظهار أيقونات التواصل في تذييل الموقع</label>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span class="toggle-switch"><input type="checkbox" name="show_facebook" value="1" {{ old('show_facebook', $siteConfig?->show_facebook ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+            <span>فيسبوك</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span class="toggle-switch"><input type="checkbox" name="show_instagram" value="1" {{ old('show_instagram', $siteConfig?->show_instagram ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+            <span>إنستغرام</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span class="toggle-switch"><input type="checkbox" name="show_x" value="1" {{ old('show_x', $siteConfig?->show_x ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+            <span>X</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span class="toggle-switch"><input type="checkbox" name="show_tiktok" value="1" {{ old('show_tiktok', $siteConfig?->show_tiktok ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+            <span>تيك توك</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px;">
+            <span class="toggle-switch"><input type="checkbox" name="show_snapchat" value="1" {{ old('show_snapchat', $siteConfig?->show_snapchat ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+            <span>سناب شات</span>
+          </label>
+        </div>
       </div>
 
       <div>

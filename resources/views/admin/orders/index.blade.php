@@ -156,7 +156,7 @@
                     </thead>
                     <tbody>
                         @foreach($orders as $order)
-                            <tr style="{{ !$order->is_seen ? 'background:#fff7e6;' : '' }}">
+                            <tr class="{{ !$order->is_seen ? 'order-unseen' : '' }}">
                                 <td>{{ $order->id }}</td>
                                 <td>{{ $order->code }}</td>
                                 <td>
