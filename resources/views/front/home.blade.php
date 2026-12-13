@@ -286,11 +286,6 @@ use Carbon\Carbon;
 {{-- شريط التصنيفات: دوائر كالمنيو داخل شريط زجاجي ثابت يظهر ما خلفه عند السحب --}}
 <div class="home-cats-wrap">
     <div class="home-cats">
-        <a class="menu-cat {{ ($catSlug === '' && empty($q)) ? 'is-active' : '' }}" href="{{ route('menu.index') }}">
-            <span class="menu-cat__img">🧾</span>
-            <span class="menu-cat__name">{{ FrontLang::t('المنيو', 'Menu') }}</span>
-        </a>
-
         @foreach($categories as $cat)
             <a
                 class="menu-cat {{ ($catSlug === $cat->slug) ? 'is-active' : '' }}"

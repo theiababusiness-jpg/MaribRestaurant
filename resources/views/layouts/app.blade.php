@@ -228,9 +228,19 @@
             </ul>
 
             @if(! empty($socialLinks))
-                <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                <div class="footer-socials">
                     @foreach($socialLinks as $social)
-                        <a class="btn btn--ghost" href="{{ $social['url'] }}" target="_blank" rel="noopener">{{ $social['label'] }}</a>
+                        <a class="footer-social" href="{{ $social['url'] }}" target="_blank" rel="noopener" aria-label="{{ $social['label'] }}" title="{{ $social['label'] }}">
+                            @if($social['label'] === 'Facebook')
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7h2.8l.4-3.4h-3.2V8.1c0-1 .3-1.6 1.7-1.6h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.8v7h3.3z"/></svg>
+                            @elseif($social['label'] === 'Instagram')
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/></svg>
+                            @elseif($social['label'] === 'X')
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.9L17.6 3H21l-6.6 8.2L21.3 21h-4.6l-4.5-6.4L6.7 21H3.3l7-8.7L4 3z"/></svg>
+                            @elseif($social['label'] === 'TikTok')
+                                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg>
+                            @endif
+                        </a>
                     @endforeach
                 </div>
             @endif

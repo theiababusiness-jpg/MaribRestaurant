@@ -43,6 +43,19 @@ class HomeController extends Controller
                 ->value('image_path');
         });
 
+        // التركيز الافتراضي في الصفحة الرئيسية على قسم «الأكثر مبيعاً» إن وُجد
+        if ($catSlug === '' && $q === '') {
+            $bestSellingCategory = $categories->first(function (Category $category) {
+                return $category->name === 'الأكثر مبيعاً'
+                    || str_contains($category->slug ?? '', 'مبيعاً')
+                    || stripos($category->name_en ?? '', 'best') !== false;
+            });
+
+            if ($bestSellingCategory) {
+                $catSlug = $bestSellingCategory->slug;
+            }
+        }
+
         $productsQuery = Product::query()
             ->where('is_active', 1)
             ->with(['category', 'optionGroups.options'])
