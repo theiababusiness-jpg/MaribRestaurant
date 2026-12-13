@@ -57,6 +57,21 @@
             </label>
 
             <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="customer_registration_enabled" value="1" {{ old('customer_registration_enabled', $siteConfig?->customer_registration_enabled ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>فتح التسجيل</strong> — إيقافه يمنع إنشاء حسابات جديدة ويبقي دخول العملاء الحاليين (عند تفعيل الحسابات).</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="customer_phone_required" value="1" {{ old('customer_phone_required', $siteConfig?->customer_phone_required ?? false) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>رقم الجوال مطلوب عند التسجيل</strong> — عند الإيقاف يكون الرقم اختياريًّا في نموذج التسجيل (يبقى مطلوبًا دائمًا في إتمام الطلب للتواصل).</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="require_account_for_checkout" value="1" {{ old('require_account_for_checkout', $siteConfig?->require_account_for_checkout ?? false) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>طلب حساب قبل إتمام الطلب</strong> — عند التفعيل يُحوَّل الزائر غير المسجّل لتسجيل الدخول قبل الدفع.</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span class="toggle-switch"><input type="checkbox" name="payment_cash_enabled" value="1" {{ old('payment_cash_enabled', $siteConfig?->payment_cash_enabled ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
                 <span><strong>الدفع كاش عند الاستلام</strong></span>
             </label>

@@ -62,6 +62,11 @@
             <div class="stat-value">{{ $branchesCount ?? 0 }}</div>
         </a>
 
+        <a class="card dashboard-card admin-card" href="{{ route('admin.customers.index') }}">
+            <div class="stat-title">العملاء</div>
+            <div class="stat-value">{{ $customersCount ?? 0 }}</div>
+        </a>
+
         <a class="card dashboard-card admin-card" href="{{ route('admin.reports.index') }}">
             <div class="stat-title">تقارير المبيعات</div>
             <div class="stat-value">{{ number_format((float) ($todayRevenue ?? 0), 0) }}</div>

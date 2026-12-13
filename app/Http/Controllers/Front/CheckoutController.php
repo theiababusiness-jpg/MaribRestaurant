@@ -32,6 +32,10 @@ class CheckoutController extends Controller
             return redirect()->route('home');
         }
 
+        if (($siteConfig?->require_account_for_checkout ?? false) && !auth()->check()) {
+            return redirect()->guest(route('customer.login'));
+        }
+
         $cart = session()->get('cart', []);
 
         if (empty($cart)) {
@@ -184,6 +188,10 @@ class CheckoutController extends Controller
             return back()->withErrors([
                 'checkout' => FrontLang::t('الطلب أونلاين متوقف حاليًا، تواصل معنا مباشرة.', 'Online ordering is currently unavailable. Please contact us directly.'),
             ])->withInput();
+        }
+
+        if (($orderingSettings?->require_account_for_checkout ?? false) && !auth()->check()) {
+            return redirect()->guest(route('customer.login'));
         }
 
         if (! $this->checkoutSchemaReady()) {

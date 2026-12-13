@@ -31,6 +31,7 @@ class BrandingController extends Controller
         'payment_cash_label', 'payment_cash_label_en',
         'payment_moyasar_label', 'payment_moyasar_label_en',
         'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
+        'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout',
     ];
 
     private const COLOR_RULE = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
@@ -187,6 +188,9 @@ class BrandingController extends Controller
             'slider_autoplay_enabled' => ['nullable', 'boolean'],
             'enable_coupons' => ['nullable', 'boolean'],
             'enable_customer_accounts' => ['nullable', 'boolean'],
+            'customer_registration_enabled' => ['nullable', 'boolean'],
+            'customer_phone_required' => ['nullable', 'boolean'],
+            'require_account_for_checkout' => ['nullable', 'boolean'],
             'payment_cash_enabled' => ['nullable', 'boolean'],
             'payment_moyasar_enabled' => ['nullable', 'boolean'],
             'payment_myfatoorah_enabled' => ['nullable', 'boolean'],
@@ -198,7 +202,7 @@ class BrandingController extends Controller
             'payment_myfatoorah_label_en' => ['nullable', 'string', 'max:100'],
         ]);
 
-        foreach (['enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'] as $key) {
+        foreach (['enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'] as $key) {
             $data[$key] = $request->has($key) ? 1 : 0;
         }
 
@@ -254,7 +258,7 @@ class BrandingController extends Controller
                 continue;
             }
 
-            if (str_starts_with($key, 'show_') || in_array($key, ['enable_online_ordering', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'], true)) {
+            if (str_starts_with($key, 'show_') || in_array($key, ['enable_online_ordering', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'], true)) {
                 $data[$key] = $value ? 1 : 0;
                 continue;
             }

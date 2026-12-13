@@ -25,9 +25,11 @@
         <button class="btn dark-btn" type="submit">{{ FrontLang::t('دخول', 'Login') }}</button>
     </form>
 
-    <p class="dark-text" style="margin-top:14px; opacity:.85;">
-        {{ FrontLang::t('ليس لديك حساب؟', "Don't have an account?") }}
-        <a href="{{ route('customer.register') }}">{{ FrontLang::t('إنشاء حساب جديد', 'Create an account') }}</a>
-    </p>
+    @if($siteSettings?->customer_registration_enabled ?? true)
+        <p class="dark-text" style="margin-top:14px; opacity:.85;">
+            {{ FrontLang::t('ليس لديك حساب؟', "Don't have an account?") }}
+            <a href="{{ route('customer.register') }}">{{ FrontLang::t('إنشاء حساب جديد', 'Create an account') }}</a>
+        </p>
+    @endif
 </div>
 @endsection

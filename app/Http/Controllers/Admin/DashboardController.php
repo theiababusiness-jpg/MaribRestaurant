@@ -10,6 +10,7 @@ use App\Models\ContactMessage;
 use App\Models\OptionGroup;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -24,6 +25,7 @@ class DashboardController extends Controller
             'branchesCount' => Branch::count(),
             'latestOrders' => Order::with('branch')->orderByDesc('id')->limit(5)->get(),
             'unreadMessagesCount' => ContactMessage::where('is_read', false)->count(),
+            'customersCount' => User::count(),
             'todayRevenue' => Order::query()
                 ->whereDate('created_at', today())
                 ->whereNotIn('status', ['cancelled', 'failed_payment'])

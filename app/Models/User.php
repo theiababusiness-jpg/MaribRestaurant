@@ -24,6 +24,11 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function orders()

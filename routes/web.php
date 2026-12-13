@@ -168,6 +168,11 @@ Route::prefix(env('ADMIN_PATH', '6r9fhasubfzh3h'))->name('admin.')->group(functi
         Route::put('/branches/{branch}', [BranchController::class, 'update'])->name('branches.update');
         Route::delete('/branches/{branch}', [BranchController::class, 'destroy'])->name('branches.destroy');
 
+        Route::get('/customers', [\App\Http\Controllers\Admin\CustomerController::class, 'index'])->name('customers.index');
+        Route::get('/customers/{user}', [\App\Http\Controllers\Admin\CustomerController::class, 'show'])->name('customers.show');
+        Route::put('/customers/{user}', [\App\Http\Controllers\Admin\CustomerController::class, 'update'])->name('customers.update');
+        Route::post('/customers/{user}/toggle-active', [\App\Http\Controllers\Admin\CustomerController::class, 'toggleActive'])->name('customers.toggle-active');
+
         Route::get('/coupons', [AdminCouponController::class, 'index'])->name('coupons.index');
         Route::get('/coupons/create', [AdminCouponController::class, 'create'])->name('coupons.create');
         Route::post('/coupons', [AdminCouponController::class, 'store'])->name('coupons.store');

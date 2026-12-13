@@ -79,6 +79,7 @@ class SiteSetting extends Model
         'payment_cash_label', 'payment_cash_label_en',
         'payment_moyasar_label', 'payment_moyasar_label_en',
         'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
+        'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout',
     ];
 
     public static function defaults(): array

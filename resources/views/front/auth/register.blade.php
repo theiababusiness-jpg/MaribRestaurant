@@ -29,8 +29,8 @@
             <input class="input dark-input" type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
         </div>
         <div>
-            <label class="label dark-text">{{ FrontLang::t('رقم الجوال', 'Phone') }}</label>
-            <input class="input dark-input" type="tel" name="phone" value="{{ old('phone') }}">
+            <label class="label dark-text">{{ FrontLang::t('رقم الجوال', 'Phone') }}{{ ($siteSettings?->customer_phone_required ?? false) ? ' *' : '' }}</label>
+            <input class="input dark-input" type="tel" name="phone" value="{{ old('phone') }}" {{ ($siteSettings?->customer_phone_required ?? false) ? 'required' : '' }}>
         </div>
         <div>
             <label class="label dark-text">{{ FrontLang::t('كلمة المرور', 'Password') }} *</label>
