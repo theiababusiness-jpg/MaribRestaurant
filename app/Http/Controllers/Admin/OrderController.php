@@ -12,7 +12,7 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $branches = Branch::query()->active()->orderBy('sort_order')->orderBy('id')->get();
+        $branches = Branch::query()->orderBy('sort_order')->orderBy('id')->get();
         $query = Order::query()->with('branch')->orderByDesc('id');
 
         if ($request->filled('q')) {

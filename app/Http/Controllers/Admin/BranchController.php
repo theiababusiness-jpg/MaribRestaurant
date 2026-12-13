@@ -65,9 +65,9 @@ class BranchController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $data['is_active'] = $request->boolean('is_active', true);
-        $data['pickup_enabled'] = $request->boolean('pickup_enabled', true);
-        $data['delivery_enabled'] = $request->boolean('delivery_enabled');
+        $data['is_active'] = $request->has('is_active') ? 1 : 0;
+        $data['pickup_enabled'] = $request->has('pickup_enabled') ? 1 : 0;
+        $data['delivery_enabled'] = $request->has('delivery_enabled') ? 1 : 0;
         $data['sort_order'] = $data['sort_order'] ?? 0;
         $data['lat'] = null;
         $data['lng'] = null;

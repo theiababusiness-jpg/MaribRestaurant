@@ -91,7 +91,7 @@
                     <option value="">كل الفروع</option>
                     @foreach($branches as $branch)
                         <option value="{{ $branch->id }}" @selected((string) request('branch_id') === (string) $branch->id)>
-                            {{ $branch->name }}
+                            {{ $branch->name }}{{ $branch->is_active ? '' : ' (غير مفعّل)' }}
                         </option>
                     @endforeach
                 </select>

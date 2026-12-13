@@ -26,6 +26,12 @@ class CheckoutController extends Controller
 {
     public function index(MoyasarGateway $gateway, MyFatoorahGateway $myfatoorahGateway, CouponService $coupons)
     {
+        $siteConfig = SiteSettings::current();
+
+        if ($siteConfig && !($siteConfig->enable_online_ordering ?? true)) {
+            return redirect()->route('home');
+        }
+
         $cart = session()->get('cart', []);
 
         if (empty($cart)) {
@@ -172,6 +178,14 @@ class CheckoutController extends Controller
 
     public function store(Request $request, MoyasarGateway $gateway, MyFatoorahGateway $myfatoorahGateway, DeliveryQuoteService $deliveryQuoteService, CouponService $coupons)
     {
+        $orderingSettings = SiteSettings::current();
+
+        if ($orderingSettings && !($orderingSettings->enable_online_ordering ?? true)) {
+            return back()->withErrors([
+                'checkout' => FrontLang::t('الطلب أونلاين متوقف حاليًا، تواصل معنا مباشرة.', 'Online ordering is currently unavailable. Please contact us directly.'),
+            ])->withInput();
+        }
+
         if (! $this->checkoutSchemaReady()) {
             return redirect()->route('cart.index')->withErrors([
                 'checkout' => FrontLang::t(

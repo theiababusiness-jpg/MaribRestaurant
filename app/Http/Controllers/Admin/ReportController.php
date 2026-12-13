@@ -33,7 +33,9 @@ class ReportController extends Controller
             ->orderBy('day')
             ->get();
 
-        $branchStats = (clone $revenueBase)
+        $branchStats = Order::query()
+            ->whereBetween('orders.created_at', [$start, $end])
+            ->whereNotIn('orders.status', ['cancelled', 'failed_payment'])
             ->leftJoin('branches', 'branches.id', '=', 'orders.branch_id')
             ->selectRaw('COALESCE(branches.name, orders.branch_id) as label, COUNT(*) as orders_count, COALESCE(SUM(orders.total),0) as revenue')
             ->groupBy('label')
