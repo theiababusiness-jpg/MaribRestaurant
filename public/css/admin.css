@@ -6,6 +6,7 @@
 html, body{
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* body: إعدادات عامة للصفحة */
@@ -410,6 +411,60 @@ body.dark .admin-theme-toggle{
   background: var(--card);
   color: var(--text);
   border-color: var(--border);
+}
+
+/* وضوح أعلى في الوضع الداكن: رؤوس الجداول وصفحة المنتجات وتنبيهات الطلبات */
+body.dark .table th{
+  background: var(--bg-soft);
+  color: var(--text);
+  font-weight: 800;
+}
+body.dark .table td{
+  color: var(--text);
+}
+
+body.dark .products-table-wrapper thead th{
+  background: var(--bg-soft) !important;
+  color: var(--text) !important;
+}
+body.dark .products-filter-bar input,
+body.dark .products-filter-bar select{
+  background: var(--bg-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark .admin-order-toast{
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* زر رسالة غير مقروءة: لون مميز واضح في الوضعين */
+.btn-unread{
+  background: #b7791f;
+  color: #fff;
+}
+.btn-unread:hover{
+  background: #96650f;
+}
+body.dark .btn-unread{
+  background: #b7791f;
+  color: #fff;
+}
+
+/* كروت لوحة التحكم: زجاجية عائمة */
+.dashboard-wrap .card{
+  background: linear-gradient(135deg, rgba(155,92,152,.16), rgba(255,255,255,.48));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(122,62,120,.22);
+  box-shadow: 0 12px 32px rgba(90,42,87,.12), inset 0 1px 0 rgba(255,255,255,.65);
+}
+body.dark .dashboard-wrap .card{
+  background: linear-gradient(135deg, rgba(155,92,152,.20), rgba(255,255,255,.06));
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
 }
 
 /* =========================================

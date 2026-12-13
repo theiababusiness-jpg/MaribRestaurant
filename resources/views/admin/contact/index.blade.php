@@ -55,7 +55,7 @@
                                     <form method="POST" action="{{ route('admin.contact.read', $m) }}">
                                         @csrf
                                         @method('PUT')
-                                        <button class="btn btn--small">غير مقروءة</button>
+                                        <button class="btn btn--small btn-unread">غير مقروءة</button>
                                     </form>
                                 @else
                                     <span class="badge badge--ok">مقروءة</span>

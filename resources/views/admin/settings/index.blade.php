@@ -149,20 +149,6 @@
 
       <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div>
-          <label class="label">سرعة تبديل العروض (بالثواني)</label>
-          <input class="input" type="number" name="slider_autoplay_seconds" min="1" max="30" value="{{ old('slider_autoplay_seconds', $siteConfig?->slider_autoplay_seconds ?? 3) }}">
-        </div>
-        <div>
-          <label class="label">اتجاه دوران العروض</label>
-          <select class="input" name="slider_direction">
-            <option value="next" {{ old('slider_direction', $siteConfig?->slider_direction ?? 'next') === 'next' ? 'selected' : '' }}>للأمام (العرض التالي يدخل من اليمين)</option>
-            <option value="prev" {{ old('slider_direction', $siteConfig?->slider_direction ?? 'next') === 'prev' ? 'selected' : '' }}>للخلف (العرض التالي يدخل من اليسار)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-        <div>
           <label class="label">Canonical Base URL</label>
           <input class="input" name="canonical_base_url" value="{{ old('canonical_base_url', $siteConfig?->canonical_base_url) }}">
         </div>

@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use App\Services\Images\ImageProcessingService;
+use App\Support\SiteSettings;
 use Illuminate\Http\Request;
 
 class BannerController extends Controller
@@ -13,8 +15,23 @@ class BannerController extends Controller
     public function index()
     {
         $banners = Banner::orderBy('sort_order')->get();
+        $sliderSettings = SiteSettings::current();
 
-        return view('admin.banners.index', compact('banners'));
+        return view('admin.banners.index', compact('banners', 'sliderSettings'));
+    }
+
+    public function updateSliderSettings(Request $request)
+    {
+        $data = $request->validate([
+            'slider_autoplay_seconds' => ['required', 'integer', 'min:1', 'max:30'],
+            'slider_direction' => ['required', 'string', 'in:next,prev'],
+        ]);
+
+        $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
+        $settings->update($data);
+        SiteSettings::forget();
+
+        return back()->with('success', 'تم تحديث إعدادات العروض');
     }
 
     public function create()

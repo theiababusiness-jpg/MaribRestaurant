@@ -37,6 +37,26 @@
         @endif
     </div>
 
+    <!-- إعدادات تشغيل السلايدر -->
+    <div class="card" style="margin-top:14px;">
+        <h3 class="card__title" style="margin:0 0 10px;">إعدادات العروض المتحركة</h3>
+        <form method="POST" action="{{ route('admin.banners.slider-settings') }}" style="display:flex; gap:12px; flex-wrap:wrap; align-items:end;">
+            @csrf
+            <div style="flex:1; min-width:200px;">
+                <label class="label">سرعة التبديل (بالثواني)</label>
+                <input class="input" type="number" name="slider_autoplay_seconds" min="1" max="30" value="{{ old('slider_autoplay_seconds', $sliderSettings?->slider_autoplay_seconds ?? 3) }}">
+            </div>
+            <div style="flex:1; min-width:220px;">
+                <label class="label">اتجاه الدوران</label>
+                <select class="input" name="slider_direction">
+                    <option value="next" {{ old('slider_direction', $sliderSettings?->slider_direction ?? 'next') === 'next' ? 'selected' : '' }}>للأمام (التالي يدخل من اليمين)</option>
+                    <option value="prev" {{ old('slider_direction', $sliderSettings?->slider_direction ?? 'next') === 'prev' ? 'selected' : '' }}>للخلف (التالي يدخل من اليسار)</option>
+                </select>
+            </div>
+            <button class="btn" type="submit">حفظ الإعدادات</button>
+        </form>
+    </div>
+
     <!-- جدول العروض -->
     <div class="card" style="margin-top:14px;">
 
