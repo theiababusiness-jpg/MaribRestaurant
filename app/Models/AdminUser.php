@@ -8,7 +8,11 @@ class AdminUser extends Authenticatable
 {
     protected $table = 'admin_users';
 
-    protected $fillable = ['name', 'email', 'password'];
+    protected $fillable = ['name', 'email', 'password', 'is_engineer'];
 
     protected $hidden = ['password'];
+
+    protected $casts = [
+        'is_engineer' => 'boolean',
+    ];
 }
