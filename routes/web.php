@@ -10,6 +10,10 @@ use App\Http\Controllers\Admin\OptionController;
 use App\Http\Controllers\Admin\OptionGroupController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
+use App\Http\Controllers\Admin\PageController as AdminContentPageController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Engineer\BackupController as EngineerBackupController;
 use App\Http\Controllers\Engineer\AuthController as EngineerAuthController;
 use App\Http\Controllers\Engineer\BrandingController as EngineerBrandingController;
 use App\Http\Controllers\Engineer\DashboardController as EngineerDashboardController;
@@ -23,6 +27,8 @@ use App\Http\Controllers\Front\PageController;
 use App\Http\Controllers\Front\PaymentController;
 use App\Http\Controllers\Front\ProductController;
 use App\Http\Controllers\Front\SitemapController;
+use App\Http\Controllers\Front\CustomerAuthController;
+use App\Http\Controllers\Front\AccountController;
 use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
@@ -36,6 +42,9 @@ Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{index}', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/inc/{index}', [CartController::class, 'inc'])->name('cart.inc');
 Route::post('/cart/dec/{index}', [CartController::class, 'dec'])->name('cart.dec');
+Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->name('cart.coupon.apply');
+Route::post('/cart/coupon/remove', [CartController::class, 'removeCoupon'])->name('cart.coupon.remove');
+Route::get('/page/{page:slug}', [PageController::class, 'show'])->name('page.show');
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::get('/checkout/csrf-token', [CheckoutController::class, 'refreshCsrfToken'])->name('checkout.csrf_token');
 Route::post('/checkout/delivery-quote', [CheckoutController::class, 'quoteDelivery'])->name('checkout.delivery_quote');
@@ -46,7 +55,7 @@ Route::get('/payments/{payment}/error', [PaymentController::class, 'error'])->na
 Route::get('/payments/{payment}/result', [PaymentController::class, 'result'])->name('payments.result');
 Route::post('/payments/{payment}/retry', [PaymentController::class, 'retry'])->name('payments.retry');
 Route::post('/payments/webhook/moyasar', [PaymentController::class, 'webhook'])->name('payments.webhook');
-Route::post('/payments/webhook/myfatoorah', [PaymentController::class, 'webhook'])->name('payments.webhook.legacy');
+Route::post('/payments/webhook/myfatoorah', [PaymentController::class, 'webhookMyfatoorah'])->name('payments.webhook.legacy');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/set-lang/{lang}', function ($lang) {
@@ -81,6 +90,25 @@ Route::get('/set-lang/{lang}', function ($lang) {
 
 })->name('front.lang');
 
+Route::middleware('customer.accounts')->group(function () {
+    Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('customer.login');
+    Route::post('/login', [CustomerAuthController::class, 'login'])->name('customer.login.post')->middleware('throttle:5,1');
+    Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('customer.register');
+    Route::post('/register', [CustomerAuthController::class, 'register'])->name('customer.register.post')->middleware('throttle:5,1');
+    Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('customer.logout');
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/account', [AccountController::class, 'index'])->name('customer.account');
+        Route::get('/account/orders', [AccountController::class, 'orders'])->name('customer.orders');
+        Route::get('/account/orders/{order}', [AccountController::class, 'orderShow'])->name('customer.orders.show');
+        Route::post('/account/addresses', [AccountController::class, 'storeAddress'])->name('customer.addresses.store');
+        Route::post('/account/addresses/{address}/default', [AccountController::class, 'defaultAddress'])->name('customer.addresses.default');
+        Route::delete('/account/addresses/{address}', [AccountController::class, 'destroyAddress'])->name('customer.addresses.destroy');
+        Route::post('/account/favorites/{product}', [AccountController::class, 'toggleFavorite'])->name('customer.favorites.toggle');
+        Route::post('/account/reorder/{order}', [AccountController::class, 'reorder'])->name('customer.reorder');
+    });
+});
+
 // لوحة المهندس (مسار وإدارة منفصلة — قابلة للإخفاء من البيئة)
 if (env('ENGINEER_PANEL_ENABLED', true)) {
     Route::prefix(env('ENGINEER_PATH', 'snnkamxk5h4e3n'))->name('engineer.')->group(function () {
@@ -101,6 +129,10 @@ if (env('ENGINEER_PANEL_ENABLED', true)) {
             Route::post('/home', [EngineerBrandingController::class, 'updateHome'])->name('home.update');
             Route::get('/features', [EngineerBrandingController::class, 'featuresEdit'])->name('features.edit');
             Route::post('/features', [EngineerBrandingController::class, 'updateFeatures'])->name('features.update');
+            Route::get('/backup', [EngineerBackupController::class, 'index'])->name('backup.index');
+            Route::post('/backup', [EngineerBackupController::class, 'create'])->name('backup.create');
+            Route::get('/backup/{filename}/download', [EngineerBackupController::class, 'download'])->name('backup.download');
+            Route::post('/backup/{filename}/delete', [EngineerBackupController::class, 'destroy'])->name('backup.destroy');
         });
     });
 }
@@ -129,6 +161,23 @@ Route::prefix(env('ADMIN_PATH', '6r9fhasubfzh3h'))->name('admin.')->group(functi
         Route::get('/branches/{branch}/edit', [BranchController::class, 'edit'])->name('branches.edit');
         Route::put('/branches/{branch}', [BranchController::class, 'update'])->name('branches.update');
         Route::delete('/branches/{branch}', [BranchController::class, 'destroy'])->name('branches.destroy');
+
+        Route::get('/coupons', [AdminCouponController::class, 'index'])->name('coupons.index');
+        Route::get('/coupons/create', [AdminCouponController::class, 'create'])->name('coupons.create');
+        Route::post('/coupons', [AdminCouponController::class, 'store'])->name('coupons.store');
+        Route::get('/coupons/{coupon}/edit', [AdminCouponController::class, 'edit'])->name('coupons.edit');
+        Route::put('/coupons/{coupon}', [AdminCouponController::class, 'update'])->name('coupons.update');
+        Route::delete('/coupons/{coupon}', [AdminCouponController::class, 'destroy'])->name('coupons.destroy');
+
+        Route::get('/pages', [AdminContentPageController::class, 'index'])->name('pages.index');
+        Route::get('/pages/create', [AdminContentPageController::class, 'create'])->name('pages.create');
+        Route::post('/pages', [AdminContentPageController::class, 'store'])->name('pages.store');
+        Route::get('/pages/{page}/edit', [AdminContentPageController::class, 'edit'])->name('pages.edit');
+        Route::put('/pages/{page}', [AdminContentPageController::class, 'update'])->name('pages.update');
+        Route::delete('/pages/{page}', [AdminContentPageController::class, 'destroy'])->name('pages.destroy');
+
+        Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export', [AdminReportController::class, 'export'])->name('reports.export');
 
         Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
         Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');

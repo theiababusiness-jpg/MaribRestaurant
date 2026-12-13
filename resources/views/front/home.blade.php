@@ -8,9 +8,11 @@ use Carbon\Carbon;
 @endphp
 
 
+<div class="home-sections">
+@if(in_array('hero', $homeSections))
 <!-- =========================
      HERO (خلفية + ترحيب + بحث)
-     ========================= --><section class="hero dark-section" @if($siteSettings?->hero_image_path) style="background-image:url('{{ asset($siteSettings->hero_image_path) }}'); background-size:cover; background-position:center;" @endif>
+     ========================= --><section class="hero dark-section" style="order:{{ $homeSectionOrder['hero'] ?? 1 }}; @if($siteSettings?->hero_image_path) background-image:url('{{ asset($siteSettings->hero_image_path) }}'); background-size:cover; background-position:center; @endif">
     <div class="hero__overlay"></div>
 
     <div class="hero__content">
@@ -52,7 +54,10 @@ use Carbon\Carbon;
 
     </div>
 </section>
-<div class="section-head value-card">
+@endif
+
+@if(in_array('intro', $homeSections))
+<div class="section-head value-card" style="order:{{ $homeSectionOrder['intro'] ?? 2 }}">
 
     <h2 class="section-title dark-text">
         {{ FrontLang::t('نكهات يمنية بطابع معروف', 'Yemeni flavors with an authentic touch') }}
@@ -67,6 +72,8 @@ use Carbon\Carbon;
 
 </div>
 
+@endif
+
 {{-- ==================================
     SLIDER (عروض ديناميكية من لوحة المدير)
 ================================== --}}
@@ -78,8 +85,8 @@ use Carbon\Carbon;
 @endphp
 
 
-@if($banners->count() > 0)
-<section style="margin-top:16px;" class="dark-section">
+@if($banners->count() > 0 && in_array('offers', $homeSections))
+<section style="margin-top:16px; order:{{ $homeSectionOrder['offers'] ?? 3 }};" class="dark-section">
 
     <div class="section-head">
         <h2 class="section-title dark-text">
@@ -270,7 +277,8 @@ use Carbon\Carbon;
 </script>
 
 
-<div class="section-head">
+@if(in_array('categories', $homeSections))
+<div class="section-head" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
 
     <h2 class="section-title dark-text">
         {{ FrontLang::t('ابدأ من القسم الأقرب لذوقك', 'Start with the category that matches your taste') }}
@@ -285,7 +293,7 @@ use Carbon\Carbon;
 
 </div>
 {{-- شريط التصنيفات: دوائر كالمنيو داخل شريط زجاجي ثابت يظهر ما خلفه عند السحب --}}
-<div class="home-cats-wrap">
+<div class="home-cats-wrap" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
     <div class="home-cats">
         @foreach($categories as $cat)
             <a
@@ -305,8 +313,11 @@ use Carbon\Carbon;
     </div>
 </div>
 
+@endif
+
 {{-- منتجات --}}
-<div id="home-products" style="margin-top:14px;" class="dark-section">
+@if(in_array('products', $homeSections))
+<div id="home-products" style="margin-top:14px; order:{{ $homeSectionOrder['products'] ?? 5 }};" class="dark-section">
     <h2 class="page-title dark-text" style="margin-bottom:6px;">
         {{ FrontLang::t('أشهر الأطباق', 'Popular Dishes') }}
     </h2>
@@ -334,6 +345,9 @@ use Carbon\Carbon;
     @endif
 </div>
 
+
+@endif
+    </div>
 
 @endsection
 

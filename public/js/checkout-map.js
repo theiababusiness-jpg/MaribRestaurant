@@ -161,7 +161,7 @@
     function syncTotals() {
         const fee = method() === "delivery" && state.quote ? Number(state.quote.delivery_fee) : 0;
         el.deliveryFee.textContent = money(fee);
-        el.total.textContent = money(c.itemsSubtotal + fee);
+        el.total.textContent = money(Math.max(c.itemsSubtotal + fee - (c.discountAmount || 0), 0));
         el.metaDeliveryFee.textContent = money(fee || c.deliveryFee);
     }
 

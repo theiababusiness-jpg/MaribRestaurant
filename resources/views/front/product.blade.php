@@ -34,10 +34,21 @@
             <div class="card__price dark-text">
                 {{ FrontLang::t('السعر', 'Price') }}:
                 <span id="totalPrice">{{ $product->price }}</span>
-                {{ FrontLang::t('ريال', 'SAR') }}
+                {{ $currencyLabel }}
             </div>
 
         @endif
+
+            @if($siteSettings?->enable_customer_accounts)
+                @auth
+                    <form method="POST" action="{{ route('customer.favorites.toggle', $product) }}" style="margin:0;">
+                        @csrf
+                        <button class="btn btn--ghost dark-btn-ghost" type="submit">{{ auth()->user()->favorites->contains('product_id', $product->id) ? FrontLang::t('♥ في المفضلة', '♥ Favorited') : FrontLang::t('♡ أضف للمفضلة', '♡ Add to favorites') }}</button>
+                    </form>
+                @else
+                    <a class="btn btn--ghost dark-btn-ghost" href="{{ route('customer.login') }}">{{ FrontLang::t('♡ المفضلة', '♡ Favorites') }}</a>
+                @endauth
+            @endif
     </div>
 
     @if(!empty($product->description))
@@ -70,13 +81,13 @@
 
 <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
 
-<a href="https://wa.me/966558111372?text={{ urlencode('مرحبا اريد طلب سمك بالكيلو من مطعم مأرب') }}"
+<a href="https://wa.me/{{ \App\Support\ContactInfo::whatsappDigits() }}?text={{ urlencode('مرحبا اريد طلب سمك بالكيلو من مطعم مأرب') }}"
 class="btn btn-success">
 {{ FrontLang::t('تواصل واتساب', 'WhatsApp') }}
 </a>
     <!-- اتصال -->
         <a 
-        href="tel:+966138092388"
+        href="tel:{{ \App\Support\ContactInfo::telHref() }}"
         class="btn dark-btn">
         {{ FrontLang::t('اتصال', 'Call') }}
         </a>
@@ -104,14 +115,14 @@ class="btn btn-success">
 
         <!-- واتساب -->
         <a 
-        href="https://wa.me/966530226751?text={{ urlencode(FrontLang::t('مرحبا اريد الاستفسار عن وجبة', 'Hello I want to ask about meal')) }} {{ $product->name }}"
+        href="https://wa.me/{{ \App\Support\ContactInfo::whatsappDigits() }}?text={{ urlencode(FrontLang::t('مرحبا اريد الاستفسار عن وجبة', 'Hello I want to ask about meal')) }} {{ $product->name }}"
         class="btn dark-btn">
         {{ FrontLang::t('تواصل واتساب', 'WhatsApp') }}
         </a>
 
         <!-- اتصال -->
         <a 
-        href="tel:+966138092388"
+        href="tel:{{ \App\Support\ContactInfo::telHref() }}"
         class="btn dark-btn">
         {{ FrontLang::t('اتصال', 'Call') }}
         </a>
@@ -188,7 +199,7 @@ class="btn btn-success">
 
                                     <strong style="color:var(--primary-color);">
                                         {{ $opt->price_delta }}
-                                        {{ FrontLang::t('ريال', 'SAR') }}
+                                        {{ $currencyLabel }}
                                     </strong>
                                 </label>
                             @endforeach

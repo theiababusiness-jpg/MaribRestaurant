@@ -8,6 +8,7 @@
     <title>لوحة المهندس - مطعم مأرب</title>
     <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
     <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
+    <style>:root{--primary-color:{{ \App\Support\SiteSettings::current()?->primary_color ?: '#7A3E78' }};--secondary-color:{{ \App\Support\SiteSettings::current()?->secondary_color ?: '#B05800' }};--accent-color:{{ \App\Support\SiteSettings::current()?->accent_color ?: '#C9A227' }};--font-sans:{{ match(\App\Support\SiteSettings::current()?->font_family) { 'cairo' => "'Cairo', sans-serif", 'tajawal' => "'Tajawal', sans-serif", 'plex' => "'IBM Plex Sans Arabic', sans-serif", 'rubik' => "'Rubik', sans-serif", default => "system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" } }};--card-radius:{{ match(\App\Support\SiteSettings::current()?->border_radius_preset) { 'sharp' => '6px', 'round' => '28px', 'classic' => '12px', default => '18px' } }};--card-shadow:{{ match(\App\Support\SiteSettings::current()?->shadow_preset) { 'strong' => '0 18px 44px rgba(0,0,0,.18)', 'flat' => 'none', default => '0 10px 30px rgba(0,0,0,.08)' } }};}body.dark{--bg:{{ \App\Support\SiteSettings::current()?->dark_background_color ?: '#0f0f11' }};--background-color:{{ \App\Support\SiteSettings::current()?->dark_background_color ?: '#0f0f11' }};--card:{{ \App\Support\SiteSettings::current()?->dark_surface_color ?: '#1c1c21' }};}</style>
     <style>
         .engineer-nav{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
         .engineer-nav a{ color:#fff; text-decoration:none; font-weight:700; opacity:.85; }
@@ -30,6 +31,7 @@
             <a href="{{ route('engineer.template.edit') }}">قالب المنتجات</a>
             <a href="{{ route('engineer.home.edit') }}">الصفحة الرئيسية</a>
             <a href="{{ route('engineer.features.edit') }}">المميزات</a>
+            <a href="{{ route('engineer.backup.index') }}">النسخ الاحتياطي</a>
         </nav>
         <form method="POST" action="{{ route('engineer.logout') }}">
             @csrf

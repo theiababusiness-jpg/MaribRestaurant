@@ -92,21 +92,14 @@ use App\Support\FrontLang;
                 <div class="info-row__label dark-text">
                     {{ FrontLang::t('الهاتف', 'Phone') }}
                 </div>
-                <div class="info-row__value dark-text">0138092388-0138092420</div>
+                <div class="info-row__value dark-text">{{ \App\Support\ContactInfo::supportPhone() }}{{ $siteSettings?->secondary_phone ? '-' . $siteSettings->secondary_phone : '' }}</div>
             </div>
 
             <div class="info-row">
                 <div class="info-row__label dark-text">
-                    {{ FrontLang::t('التواصل', 'communicaction') }}
-                </div>
-                <div class="info-row__value dark-text">0567510757-0530226751</div>
-            </div>
-                    
-            <div class="info-row">
-                <div class="info-row__label dark-text">
                     {{ FrontLang::t('واتساب', 'WhatsApp') }}
                 </div>
-                <div class="info-row__value dark-text">558111372</div>
+                <div class="info-row__value dark-text">{{ $siteSettings?->whatsapp_number ?: \App\Support\ContactInfo::whatsappDigits() }}</div>
             </div>
 
             <div class="info-row">
@@ -114,12 +107,12 @@ use App\Support\FrontLang;
                     {{ FrontLang::t('العنوان', 'Address') }}
                 </div>
                 <div class="info-row__value dark-text">
-                    {{ FrontLang::t('الدمام حي السلام', 'Dammam, Al Salam district') }}
+                    {{ FrontLang::db($siteSettings?->primary_address, $siteSettings?->primary_address_en) ?: FrontLang::t('الدمام حي السلام', 'Dammam, Al Salam district') }}
                 </div>
             </div>
 
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-                <a class="btn dark-btn" href="https://wa.me/966558111372" target="_blank">
+                <a class="btn dark-btn" href="https://wa.me/{{ \App\Support\ContactInfo::whatsappDigits() }}" target="_blank">
                     {{ FrontLang::t('واتساب', 'WhatsApp') }}
                 </a>
                 <a class="btn btn--ghost dark-btn-ghost" href="/menu">

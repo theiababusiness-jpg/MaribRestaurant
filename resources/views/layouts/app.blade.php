@@ -79,11 +79,58 @@
     <link rel="stylesheet" href="{{ asset('css/variables.css') }}?v={{ $variablesCssVersion }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}?v={{ $mainCssVersion }}">
 
+    @php
+        $fontFamilyKey = $siteSettings?->font_family ?? 'system';
+        $fontStacks = [
+            'cairo' => "'Cairo', sans-serif",
+            'tajawal' => "'Tajawal', sans-serif",
+            'plex' => "'IBM Plex Sans Arabic', sans-serif",
+            'rubik' => "'Rubik', sans-serif",
+        ];
+        $fontStack = $fontStacks[$fontFamilyKey] ?? "system-ui, -apple-system, 'Segoe UI', Arial, sans-serif";
+        $googleFont = match ($fontFamilyKey) {
+            'cairo' => 'Cairo:wght@400;700;900',
+            'tajawal' => 'Tajawal:wght@400;700;900',
+            'plex' => 'IBM+Plex+Sans+Arabic:wght@400;600;700',
+            'rubik' => 'Rubik:wght@400;600;800',
+            default => null,
+        };
+        $cardRadius = match ($siteSettings?->border_radius_preset ?? 'soft') {
+            'sharp' => '6px',
+            'round' => '28px',
+            'classic' => '12px',
+            default => '18px',
+        };
+        $cardShadow = match ($siteSettings?->shadow_preset ?? 'soft') {
+            'strong' => '0 18px 44px rgba(0,0,0,.18)',
+            'flat' => 'none',
+            default => '0 10px 30px rgba(0,0,0,.08)',
+        };
+        $headerStyle = in_array($siteSettings?->header_style ?? 'classic', ['classic', 'glass', 'transparent', 'minimal'], true)
+            ? $siteSettings->header_style : 'classic';
+        $footerStyle = in_array($siteSettings?->footer_style ?? 'columns', ['columns', 'compact', 'minimal'], true)
+            ? $siteSettings->footer_style : 'columns';
+    @endphp
+
+    @if($googleFont)
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family={{ $googleFont }}&display=swap" rel="stylesheet">
+    @endif
+
     <style>
         :root{
             --primary-color: {{ $siteSettings?->primary_color ?: '#7A3E78' }};
             --secondary-color: {{ $siteSettings?->secondary_color ?: '#B05800' }};
             --accent-color: {{ $siteSettings?->accent_color ?: '#C9A227' }};
+            --font-sans: {{ $fontStack }};
+            --card-radius: {{ $cardRadius }};
+            --card-shadow: {{ $cardShadow }};
+        }
+        body.dark{
+            --bg: {{ $siteSettings?->dark_background_color ?: '#0f0f11' }};
+            --background-color: {{ $siteSettings?->dark_background_color ?: '#0f0f11' }};
+            --card: {{ $siteSettings?->dark_surface_color ?: '#1c1c21' }};
         }
     </style>
 
@@ -103,7 +150,7 @@
         </script>
     @endif
 </head>
-<body class="template-{{ $siteSettings?->product_template ?? 'glass' }}" dir="{{ $frontLang === 'ar' ? 'rtl' : 'ltr' }}">
+<body class="template-{{ $siteSettings?->product_template ?? 'glass' }} header-{{ $headerStyle }} footer-{{ $footerStyle }}" dir="{{ $frontLang === 'ar' ? 'rtl' : 'ltr' }}">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVKLQBT9"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -132,6 +179,9 @@
                 <a class="nav__link" href="{{ route('home') }}">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
                 <a class="nav__link" href="{{ route('menu.index') }}">{{ FrontLang::t('المنيو', 'Menu') }}</a>
                 <a class="nav__link" href="{{ route('cart.index') }}">{{ FrontLang::t('السلة', 'Cart') }}</a>
+                @if($siteSettings?->enable_customer_accounts)
+                    <a class="nav__link" href="{{ auth()->check() ? route('customer.account') : route('customer.login') }}">{{ auth()->check() ? FrontLang::t('حسابي', 'Account') : FrontLang::t('دخول', 'Login') }}</a>
+                @endif
                 <a class="nav__link" href="{{ route('contact') }}">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a>
                 <a class="nav__link" href="{{ route('about') }}">{{ FrontLang::t('من نحن', 'About Us') }}</a>
             </nav>
@@ -174,6 +224,9 @@
             <a class="mobile-link" href="{{ route('home') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
             <a class="mobile-link" href="{{ route('menu.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('المنيو', 'Menu') }}</a>
             <a class="mobile-link" href="{{ route('cart.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('السلة', 'Cart') }}</a>
+            @if($siteSettings?->enable_customer_accounts)
+                <a class="mobile-link" href="{{ auth()->check() ? route('customer.account') : route('customer.login') }}" onclick="toggleMobileMenu()">{{ auth()->check() ? FrontLang::t('حسابي', 'Account') : FrontLang::t('دخول', 'Login') }}</a>
+            @endif
             <a class="mobile-link" href="{{ route('contact') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a>
             <a class="mobile-link" href="{{ route('about') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('من نحن', 'About Us') }}</a>
         </div>
@@ -249,6 +302,9 @@
                 <li><a href="{{ route('about') }}">{{ FrontLang::t('من نحن', 'About Us') }}</a></li>
                 <li><a href="{{ route('contact') }}">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a></li>
                 <li><a href="{{ route('sitemap') }}">Sitemap</a></li>
+                @foreach($footerPages ?? [] as $footerPage)
+                    <li><a href="{{ route('page.show', $footerPage) }}">{{ FrontLang::db($footerPage->title_ar, $footerPage->title_en) }}</a></li>
+                @endforeach
                 @if($siteSettings?->google_maps_url)
                     <li><a href="{{ $siteSettings->google_maps_url }}" target="_blank" rel="noopener">{{ FrontLang::t('الموقع على الخريطة', 'Open in Maps') }}</a></li>
                 @endif
@@ -341,7 +397,7 @@
     }
 </script>
 @if($siteSettings?->show_whatsapp_button ?? true)
-<a class="wa-float" id="waFloat" href="https://wa.me/966573982778?text={{ urlencode('مرحبا مطعم مأرب، أرجو الاستفسار عن طلب') }}" target="_blank" rel="noopener" aria-label="{{ FrontLang::t('تواصل معنا واتساب', 'Chat on WhatsApp') }}">
+<a class="wa-float" id="waFloat" href="https://wa.me/{{ \App\Support\ContactInfo::whatsappDigits() }}?text={{ urlencode('مرحبا مطعم مأرب، أرجو الاستفسار عن طلب') }}" target="_blank" rel="noopener" aria-label="{{ FrontLang::t('تواصل معنا واتساب', 'Chat on WhatsApp') }}">
     <span class="wa-float__pulse" aria-hidden="true"></span>
     <span class="wa-float__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">

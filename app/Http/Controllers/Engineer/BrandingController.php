@@ -21,6 +21,16 @@ class BrandingController extends Controller
         'show_facebook', 'show_instagram', 'show_x', 'show_tiktok', 'show_snapchat',
         'enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled',
         'slider_autoplay_seconds', 'slider_direction',
+        'currency_code', 'currency_symbol_ar', 'currency_symbol_en',
+        'city_name', 'city_name_en', 'region_name', 'region_name_en', 'country_code',
+        'font_family', 'border_radius_preset', 'shadow_preset',
+        'dark_background_color', 'dark_surface_color',
+        'header_style', 'footer_style', 'home_sections',
+        'enable_coupons', 'enable_customer_accounts',
+        'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled',
+        'payment_cash_label', 'payment_cash_label_en',
+        'payment_moyasar_label', 'payment_moyasar_label_en',
+        'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
     ];
 
     private const COLOR_RULE = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
@@ -41,6 +51,8 @@ class BrandingController extends Controller
             'primary_color' => self::COLOR_RULE,
             'secondary_color' => self::COLOR_RULE,
             'accent_color' => self::COLOR_RULE,
+            'dark_background_color' => self::COLOR_RULE,
+            'dark_surface_color' => self::COLOR_RULE,
             'logo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'favicon' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
@@ -80,6 +92,11 @@ class BrandingController extends Controller
     {
         $data = $request->validate([
             'product_template' => ['required', 'string', 'in:glass,classic,compact,grid'],
+            'font_family' => ['nullable', 'string', 'in:system,cairo,tajawal,plex,rubik'],
+            'border_radius_preset' => ['nullable', 'string', 'in:soft,classic,sharp,round'],
+            'shadow_preset' => ['nullable', 'string', 'in:soft,strong,flat'],
+            'header_style' => ['nullable', 'string', 'in:classic,glass,transparent,minimal'],
+            'footer_style' => ['nullable', 'string', 'in:columns,compact,minimal'],
         ]);
 
         $this->settings()->update($data);
@@ -90,7 +107,24 @@ class BrandingController extends Controller
 
     public function homeEdit()
     {
-        return view('engineer.home', ['siteConfig' => SiteSettings::current()]);
+        $settings = SiteSettings::current();
+        $known = ['hero', 'intro', 'offers', 'categories', 'products'];
+        $decoded = json_decode((string) ($settings?->home_sections ?? ''), true);
+        $visible = is_array($decoded) ? $decoded : $known;
+
+        $sectionStates = [];
+        foreach ($known as $index => $key) {
+            $position = array_search($key, $visible, true);
+            $sectionStates[$key] = [
+                'enabled' => $position !== false,
+                'order' => $position !== false ? $position + 1 : $index + 1,
+            ];
+        }
+
+        return view('engineer.home', [
+            'siteConfig' => $settings,
+            'sectionStates' => $sectionStates,
+        ]);
     }
 
     public function updateHome(Request $request, ImageProcessingService $images)
@@ -103,6 +137,9 @@ class BrandingController extends Controller
             'hero_subtitle' => ['nullable', 'string', 'max:2000'],
             'hero_subtitle_en' => ['nullable', 'string', 'max:2000'],
             'hero_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+            'sections' => ['nullable', 'array'],
+            'sections.*.enabled' => ['nullable', 'boolean'],
+            'sections.*.order' => ['nullable', 'integer', 'min:0', 'max:50'],
         ]);
 
         $settings = $this->settings();
@@ -113,6 +150,19 @@ class BrandingController extends Controller
         }
 
         unset($data['hero_image']);
+
+        $knownSections = ['hero', 'intro', 'offers', 'categories', 'products'];
+        $submittedSections = $data['sections'] ?? [];
+        unset($data['sections']);
+
+        $visible = collect($knownSections)
+            ->filter(fn ($key) => !empty($submittedSections[$key]['enabled']))
+            ->sortBy(fn ($key) => (int) ($submittedSections[$key]['order'] ?? 99))
+            ->values()
+            ->all();
+
+        $data['home_sections'] = json_encode($visible !== [] ? $visible : $knownSections);
+
         $settings->update($data);
         SiteSettings::forget();
 
@@ -130,15 +180,25 @@ class BrandingController extends Controller
 
     public function updateFeatures(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'enable_online_ordering' => ['nullable', 'boolean'],
             'show_whatsapp_button' => ['nullable', 'boolean'],
             'enable_dark_mode' => ['nullable', 'boolean'],
             'slider_autoplay_enabled' => ['nullable', 'boolean'],
+            'enable_coupons' => ['nullable', 'boolean'],
+            'enable_customer_accounts' => ['nullable', 'boolean'],
+            'payment_cash_enabled' => ['nullable', 'boolean'],
+            'payment_moyasar_enabled' => ['nullable', 'boolean'],
+            'payment_myfatoorah_enabled' => ['nullable', 'boolean'],
+            'payment_cash_label' => ['nullable', 'string', 'max:100'],
+            'payment_cash_label_en' => ['nullable', 'string', 'max:100'],
+            'payment_moyasar_label' => ['nullable', 'string', 'max:100'],
+            'payment_moyasar_label_en' => ['nullable', 'string', 'max:100'],
+            'payment_myfatoorah_label' => ['nullable', 'string', 'max:100'],
+            'payment_myfatoorah_label_en' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $data = [];
-        foreach (['enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled'] as $key) {
+        foreach (['enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'] as $key) {
             $data[$key] = $request->has($key) ? 1 : 0;
         }
 
@@ -194,8 +254,33 @@ class BrandingController extends Controller
                 continue;
             }
 
-            if (str_starts_with($key, 'show_') || in_array($key, ['enable_online_ordering', 'enable_dark_mode', 'slider_autoplay_enabled'], true)) {
+            if (str_starts_with($key, 'show_') || in_array($key, ['enable_online_ordering', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'], true)) {
                 $data[$key] = $value ? 1 : 0;
+                continue;
+            }
+
+            $enumRules = [
+                'font_family' => ['system', 'cairo', 'tajawal', 'plex', 'rubik'],
+                'border_radius_preset' => ['soft', 'classic', 'sharp', 'round'],
+                'shadow_preset' => ['soft', 'strong', 'flat'],
+                'header_style' => ['classic', 'glass', 'transparent', 'minimal'],
+                'footer_style' => ['columns', 'compact', 'minimal'],
+            ];
+
+            if (isset($enumRules[$key])) {
+                if (in_array($value, $enumRules[$key], true)) {
+                    $data[$key] = $value;
+                }
+                continue;
+            }
+
+            if ($key === 'currency_code' && is_string($value) && preg_match('/^[A-Z]{3}$/', strtoupper($value))) {
+                $data[$key] = strtoupper($value);
+                continue;
+            }
+
+            if ($key === 'country_code' && is_string($value) && preg_match('/^[A-Z]{2}$/', strtoupper($value))) {
+                $data[$key] = strtoupper($value);
                 continue;
             }
 

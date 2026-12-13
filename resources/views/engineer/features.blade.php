@@ -42,6 +42,62 @@
                 <span><strong>التشغيل التلقائي لسلايدر العروض</strong> — يستمر التنقل اليدوي (سحب/نقاط) عند الإيقاف.</span>
             </label>
 
+            <hr style="margin:4px 0; border:0; border-top:1px solid rgba(127,127,127,.25);">
+
+            <h3 class="card__title" style="margin:0;">الدفع والكوبونات والحسابات</h3>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="enable_coupons" value="1" {{ old('enable_coupons', $siteConfig?->enable_coupons ?? false) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>الكوبونات</strong> — تُدار من لوحة المطعم (الكوبونات). إيقافها يُخفي حقل الكوبون من السلة والدفع كليًّا.</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="enable_customer_accounts" value="1" {{ old('enable_customer_accounts', $siteConfig?->enable_customer_accounts ?? false) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>حسابات العملاء</strong> — التسجيل والعناوين والطلبات والمفضلة. إيقافها يُخفي روابط الحساب ويُبقي الشراء كضيف.</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="payment_cash_enabled" value="1" {{ old('payment_cash_enabled', $siteConfig?->payment_cash_enabled ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>الدفع كاش عند الاستلام</strong></span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="payment_moyasar_enabled" value="1" {{ old('payment_moyasar_enabled', $siteConfig?->payment_moyasar_enabled ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>بوابة Moyasar</strong> — تظهر فقط إن كانت مفاتيحها مضبوطة في `.env` وعند التفعيل هنا.</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span class="toggle-switch"><input type="checkbox" name="payment_myfatoorah_enabled" value="1" {{ old('payment_myfatoorah_enabled', $siteConfig?->payment_myfatoorah_enabled ?? false) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
+                <span><strong>بوابة MyFatoorah</strong> — تظهر فقط إن كانت مفاتيحها مضبوطة في `.env` وعند التفعيل هنا.</span>
+            </label>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">اسم خيار الكاش بالعربي</label>
+                    <input class="input" name="payment_cash_label" value="{{ old('payment_cash_label', $siteConfig?->payment_cash_label) }}">
+                </div>
+                <div>
+                    <label class="label">اسم خيار الكاش بالإنجليزي</label>
+                    <input class="input" name="payment_cash_label_en" value="{{ old('payment_cash_label_en', $siteConfig?->payment_cash_label_en) }}">
+                </div>
+                <div>
+                    <label class="label">اسم خيار Moyasar بالعربي</label>
+                    <input class="input" name="payment_moyasar_label" value="{{ old('payment_moyasar_label', $siteConfig?->payment_moyasar_label) }}">
+                </div>
+                <div>
+                    <label class="label">اسم خيار Moyasar بالإنجليزي</label>
+                    <input class="input" name="payment_moyasar_label_en" value="{{ old('payment_moyasar_label_en', $siteConfig?->payment_moyasar_label_en) }}">
+                </div>
+                <div>
+                    <label class="label">اسم خيار MyFatoorah بالعربي</label>
+                    <input class="input" name="payment_myfatoorah_label" value="{{ old('payment_myfatoorah_label', $siteConfig?->payment_myfatoorah_label) }}">
+                </div>
+                <div>
+                    <label class="label">اسم خيار MyFatoorah بالإنجليزي</label>
+                    <input class="input" name="payment_myfatoorah_label_en" value="{{ old('payment_myfatoorah_label_en', $siteConfig?->payment_myfatoorah_label_en) }}">
+                </div>
+            </div>
+
             <div class="form-actions">
                 <button class="btn" type="submit">حفظ المميزات</button>
             </div>

@@ -42,4 +42,12 @@ return [
         'currency' => env('MOYASAR_CURRENCY', 'SAR'),
     ],
 
+    'myfatoorah' => [
+        'base_url' => env('MYFATOORAH_BASE_URL', 'https://apitest.myfatoorah.com'),
+        'api_key' => env('MYFATOORAH_API_KEY'),
+        'payment_method_id' => env('MYFATOORAH_PAYMENT_METHOD_ID'),
+        'currency' => env('MYFATOORAH_CURRENCY', 'SAR'),
+        'mobile_country_code' => env('MYFATOORAH_MOBILE_COUNTRY_CODE', '+966'),
+    ],
+
 ];

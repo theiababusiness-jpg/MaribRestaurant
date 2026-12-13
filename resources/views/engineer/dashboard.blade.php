@@ -80,6 +80,7 @@
             <a class="btn btn--ghost" href="{{ route('engineer.template.edit') }}">قالب المنتجات</a>
             <a class="btn btn--ghost" href="{{ route('engineer.home.edit') }}">الصفحة الرئيسية</a>
             <a class="btn btn--ghost" href="{{ route('engineer.features.edit') }}">المميزات</a>
+            <a class="btn btn--ghost" href="{{ route('engineer.backup.index') }}">النسخ الاحتياطي</a>
         </div>
     </div>
 @endsection

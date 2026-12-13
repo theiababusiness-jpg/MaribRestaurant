@@ -70,7 +70,7 @@ class ProductController extends Controller
                 'category' => FrontLang::db($product->category?->name, $product->category?->name_en),
                 'offers' => [
                     '@type' => 'Offer',
-                    'priceCurrency' => 'SAR',
+                    'priceCurrency' => \App\Support\SiteSettings::current()?->currency_code ?: 'SAR',
                     'price' => (float) $product->price,
                     'availability' => $product->is_active
                         ? 'https://schema.org/InStock'

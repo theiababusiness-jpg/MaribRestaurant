@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use App\Models\Payment;
 use App\Services\Payments\MoyasarGateway;
+use App\Services\Payments\MyFatoorahGateway;
 use App\Support\FrontLang;
 use App\Support\SeoData;
 use Illuminate\Http\Request;
@@ -15,10 +16,10 @@ use Throwable;
 
 class PaymentController extends Controller
 {
-    public function callback(Request $request, Payment $payment, MoyasarGateway $gateway)
+    public function callback(Request $request, Payment $payment)
     {
         try {
-            $this->refreshPayment($payment, $gateway, $request->all());
+            $this->refreshPayment($payment, $this->gatewayFor($payment), $request->all());
         } catch (Throwable $exception) {
             // Keep the redirect flowing even if the remote status lookup briefly fails.
         }
@@ -26,10 +27,10 @@ class PaymentController extends Controller
         return redirect()->route('payments.result', $payment);
     }
 
-    public function error(Request $request, Payment $payment, MoyasarGateway $gateway)
+    public function error(Request $request, Payment $payment)
     {
         try {
-            $this->refreshPayment($payment, $gateway, $request->all());
+            $this->refreshPayment($payment, $this->gatewayFor($payment), $request->all());
         } catch (Throwable $exception) {
             $payment->update([
                 'status' => 'cancelled',
@@ -46,11 +47,11 @@ class PaymentController extends Controller
         return redirect()->route('payments.result', $payment);
     }
 
-    public function result(Payment $payment, MoyasarGateway $gateway)
+    public function result(Payment $payment)
     {
         if (in_array($payment->status, ['initiated', 'processing'], true)) {
             try {
-                $this->refreshPayment($payment, $gateway);
+                $this->refreshPayment($payment, $this->gatewayFor($payment));
             } catch (Throwable $exception) {
                 // If the gateway is temporarily unreachable, the page still renders the last known state.
             }
@@ -67,8 +68,9 @@ class PaymentController extends Controller
         return view('front.payment_result', compact('payment', 'seo'));
     }
 
-    public function retry(Payment $payment, MoyasarGateway $gateway)
+    public function retry(Payment $payment)
     {
+        $gateway = $this->gatewayFor($payment);
         $payment->load('order.items');
 
         if ($payment->status === 'paid') {
@@ -149,7 +151,46 @@ class PaymentController extends Controller
         return response()->json(['message' => 'ok']);
     }
 
-    protected function refreshPayment(Payment $payment, MoyasarGateway $gateway, array $payload = []): void
+    public function webhookMyfatoorah(Request $request, MyFatoorahGateway $gateway)
+    {
+        $payload = $request->all();
+        $paymentId = Arr::get($payload, 'PaymentId') ?? Arr::get($payload, 'Data.PaymentId');
+        $invoiceId = Arr::get($payload, 'InvoiceId') ?? Arr::get($payload, 'Data.InvoiceId');
+        $orderCode = Arr::get($payload, 'CustomerReference') ?? Arr::get($payload, 'Data.CustomerReference');
+
+        $payment = Payment::query()
+            ->where(function ($query) use ($paymentId, $invoiceId, $orderCode) {
+                if ($paymentId) {
+                    $query->where('remote_payment_id', $paymentId);
+                }
+                if ($invoiceId) {
+                    $query->orWhere('remote_invoice_id', $invoiceId);
+                }
+                if ($orderCode) {
+                    $query->orWhereIn('order_id', \App\Models\Order::where('code', $orderCode)->select('id'));
+                }
+            })
+            ->where('provider', 'myfatoorah')
+            ->latest('id')
+            ->first();
+
+        if (! $payment) {
+            return response()->json(['message' => 'Payment not found.'], 404);
+        }
+
+        $this->refreshPayment($payment, $gateway, $payload);
+
+        return response()->json(['message' => 'ok']);
+    }
+
+    protected function gatewayFor(Payment $payment): MoyasarGateway|MyFatoorahGateway
+    {
+        return $payment->provider === 'myfatoorah'
+            ? app(MyFatoorahGateway::class)
+            : app(MoyasarGateway::class);
+    }
+
+    protected function refreshPayment(Payment $payment, MoyasarGateway|MyFatoorahGateway $gateway, array $payload = []): void
     {
         $gatewayKey = $gateway->resolveRemoteKey($payload, $payment);
         $response = $gateway->fetchPaymentStatus($gatewayKey['key'], $gatewayKey['type']);

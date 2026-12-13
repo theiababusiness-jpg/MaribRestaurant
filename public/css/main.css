@@ -10,7 +10,7 @@ html { height: 100%; }
 
 body{
   min-height: 100%;
-  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
   background: var(--background-color);
   color: var(--text-color);
   margin: 0;
@@ -92,7 +92,7 @@ body{
   display: block;
   border: 1px solid rgba(0,0,0,.08);
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--card-radius, 16px);
   padding: 14px;
   text-decoration: none;
   color: inherit;
@@ -1076,9 +1076,9 @@ body.dark .menu-cats{
   -webkit-backdrop-filter:blur(14px) saturate(1.4);
   backdrop-filter:blur(14px) saturate(1.4);
   border:1px solid rgba(122,62,120,.22);
-  border-radius:18px;
+  border-radius:var(--card-radius, 18px);
   padding:14px;
-  box-shadow:0 10px 30px rgba(90,42,87,.12), inset 0 1px 0 rgba(255,255,255,.65);
+  box-shadow:var(--card-shadow, 0 10px 30px rgba(90,42,87,.12)), inset 0 1px 0 rgba(255,255,255,.65);
   transition: box-shadow .15s ease, transform .15s ease;
 }
 .product-row:hover{
@@ -1392,6 +1392,85 @@ body.dark .mobile-link:hover{
 body.dark .mobile-drawer__close{
   background: rgba(255,255,255,.08);
   color: var(--text);
+}
+
+/* =========================================================
+   أقسام الصفحة الرئيسية الديناميكية (ترتيب/إخفاء من لوحة المهندس)
+========================================================= */
+.home-sections{
+  display: flex;
+  flex-direction: column;
+}
+.home-sections .home-cats-wrap{
+  align-self: flex-start;
+  width: 100%;
+}
+
+/* =========================================================
+   أنماط الهيدر (header-*)
+========================================================= */
+body.header-glass .site-header{
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 62%, transparent), color-mix(in srgb, var(--primary-color) 38%, transparent));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+body.header-transparent .site-header{
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-color) 58%, transparent), transparent);
+  box-shadow: none;
+}
+body.header-minimal .site-header{
+  background: var(--card);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+body.header-minimal .nav__link{
+  color: var(--text);
+  background: var(--bg-soft);
+}
+body.header-minimal .nav__link:hover{
+  background: var(--border);
+}
+body.header-minimal .header-burger{
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+/* =========================================================
+   أنماط الفوتر (footer-*)
+========================================================= */
+body.footer-compact .site-footer{
+  padding: 28px 16px 16px;
+}
+body.footer-compact .footer-container{
+  gap: 18px;
+}
+body.footer-compact .footer-col h4{
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+body.footer-compact .footer-col p,
+body.footer-compact .footer-col ul{
+  font-size: 13px;
+  line-height: 1.6;
+}
+body.footer-compact .branch-box{
+  margin-bottom: 10px;
+}
+body.footer-compact .footer-bottom{
+  margin-top: 24px;
+}
+body.footer-minimal .footer-container{
+  grid-template-columns: 1fr;
+  gap: 14px;
+  text-align: center;
+}
+body.footer-minimal .footer-col h4{
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 6px;
+}
+body.footer-minimal .footer-socials{
+  justify-content: center;
 }
 
 /* =========================================================

@@ -8,7 +8,10 @@
         ?? $branches->first();
     $selectedBranchId = old('branch_id', $selectedBranch?->id);
     $selectedFulfillmentMethod = old('fulfillment_method', $defaultFulfillmentMethod);
-    $selectedPaymentMethod = old('payment_method', 'cash');
+    $selectedPaymentMethod = old('payment_method', collect($paymentOptions)->contains('value', 'cash') ? 'cash' : (collect($paymentOptions)->first()['value'] ?? 'cash'));
+    if (!collect($paymentOptions)->contains('value', $selectedPaymentMethod)) {
+        $selectedPaymentMethod = collect($paymentOptions)->first()['value'] ?? 'cash';
+    }
 
     $branchMapData = $branches->map(fn ($branch) => [
         'id' => $branch->id,
@@ -22,7 +25,7 @@
     ])->values();
 
     $texts = [
-        'currency' => FrontLang::t('ريال', 'SAR'),
+        'currency' => $currencyLabel,
         'km' => FrontLang::t('كم', 'km'),
         'na' => FrontLang::t('غير متوفر', 'Not available'),
         'select_branch' => FrontLang::t('اختر الفرع أولًا.', 'Choose a branch first.'),
@@ -104,11 +107,14 @@
                         <div>
                             <label class="checkout-label">{{ FrontLang::t('طريقة الدفع', 'Payment') }}</label>
                             <div class="checkout-choice-row">
-                                <label class="checkout-choice"><input type="radio" name="payment_method" value="cash" {{ $selectedPaymentMethod === 'cash' ? 'checked' : '' }}> {{ FrontLang::t('كاش', 'Cash') }}</label>
-                                <label class="checkout-choice {{ $onlinePaymentAvailable ? '' : 'checkout-disabled' }}"><input type="radio" name="payment_method" value="online" {{ $selectedPaymentMethod === 'online' ? 'checked' : '' }} {{ $onlinePaymentAvailable ? '' : 'disabled' }}> {{ FrontLang::t('دفع إلكتروني', 'Online') }}</label>
+                                @forelse($paymentOptions as $option)
+                                    <label class="checkout-choice"><input type="radio" name="payment_method" value="{{ $option['value'] }}" {{ $selectedPaymentMethod === $option['value'] ? 'checked' : '' }}> {{ $option['label'] }}</label>
+                                @empty
+                                    <span class="checkout-note">{{ FrontLang::t('لا توجد طرق دفع متاحة حاليًا.', 'No payment methods are available right now.') }}</span>
+                                @endforelse
                             </div>
                             @if($onlinePaymentAvailable)
-                                <div class="checkout-note" style="margin-top:8px;">{{ FrontLang::t('عند اختيار الدفع الإلكتروني سيتم تحويلك إلى صفحة مويسر لإتمام العملية بشكل آمن.', 'When you choose online payment, you will be redirected to Moyasar to finish the transaction securely.') }}</div>
+                                <div class="checkout-note" style="margin-top:8px;">{{ FrontLang::t('عند اختيار الدفع الإلكتروني سيتم تحويلك إلى صفحة بوابة الدفع لإتمام العملية بشكل آمن.', 'When you choose online payment, you will be redirected to the payment gateway to finish the transaction securely.') }}</div>
                             @endif
                         </div>
                     </div>
@@ -116,18 +122,32 @@
                     <div class="checkout-two" style="margin-top:12px;">
                         <div>
                             <label class="checkout-label">{{ FrontLang::t('الاسم الكامل', 'Full name') }}</label>
-                            <input class="input" name="full_name" value="{{ old('full_name') }}" required>
+                            <input class="input" name="full_name" value="{{ old('full_name', auth()->user()?->name) }}" required>
                         </div>
                         <div>
                             <label class="checkout-label">{{ FrontLang::t('رقم الجوال', 'Phone number') }}</label>
-                            <input class="input" name="phone" value="{{ old('phone') }}" required>
+                            <input class="input" name="phone" value="{{ old('phone', auth()->user()?->phone) }}" required>
                         </div>
                     </div>
 
                     <div style="margin-top:12px;">
                         <label class="checkout-label">{{ FrontLang::t('تفاصيل إضافية للعنوان', 'Additional address details') }}</label>
-                        <input class="input" name="address" value="{{ old('address') }}" placeholder="{{ FrontLang::t('مثال: رقم الشقة، اسم المبنى، أقرب معلم...', 'Example: apartment number, building name, nearby landmark...') }}">
+                        <input class="input" name="address" value="{{ old('address', auth()->user()?->addresses->firstWhere('is_default', true)?->address) }}" placeholder="{{ FrontLang::t('مثال: رقم الشقة، اسم المبنى، أقرب معلم...', 'Example: apartment number, building name, nearby landmark...') }}">
                     </div>
+
+                    @if($siteSettings?->enable_customer_accounts && !auth()->check())
+                        <p class="checkout-note" style="margin-top:10px;">
+                            {{ FrontLang::t('لديك حساب؟', 'Have an account?') }}
+                            <a href="{{ route('customer.login') }}">{{ FrontLang::t('سجّل الدخول لتعبئة بياناتك تلقائيًّا', 'Login to autofill your details') }}</a>
+                        </p>
+                    @endif
+                    @auth
+                        @if($siteSettings?->enable_customer_accounts)
+                            <label class="checkout-label" style="display:flex; gap:8px; align-items:center; margin-top:10px;">
+                                <input type="checkbox" name="save_address" value="1"> {{ FrontLang::t('حفظ هذا العنوان في حسابي', 'Save this address to my account') }}
+                            </label>
+                        @endif
+                    @endauth
 
                     <div style="margin-top:12px;">
                         <label class="checkout-label">{{ FrontLang::t('ملاحظات الطلب', 'Order notes') }}</label>
@@ -172,10 +192,20 @@
                         @endforeach
                     </div>
 
+                    @if($siteSettings?->enable_coupons && !empty($couponCode))
+                        <div class="checkout-note" style="margin-top:10px;">
+                            {{ FrontLang::t('كوبون مطبق:', 'Applied coupon:') }} <strong dir="ltr">{{ $couponCode }}</strong>
+                            <form method="POST" action="{{ route('cart.coupon.remove') }}" style="display:inline;">@csrf<button type="submit" style="background:none;border:0;color:var(--primary-color);cursor:pointer;font-weight:700;">{{ FrontLang::t('إزالة', 'Remove') }}</button></form>
+                        </div>
+                    @endif
+
                     <div class="checkout-total">
                         <div><span>{{ FrontLang::t('المجموع الفرعي', 'Subtotal') }}</span><strong>{{ number_format((float) $itemsSubtotal, 2) }} {{ $texts['currency'] }}</strong></div>
+                        @if(($couponDiscount ?? 0) > 0)
+                            <div><span>{{ FrontLang::t('خصم الكوبون', 'Coupon discount') }}</span><strong>-{{ number_format((float) $couponDiscount, 2) }} {{ $texts['currency'] }}</strong></div>
+                        @endif
                         <div><span>{{ FrontLang::t('رسوم التوصيل', 'Delivery fee') }}</span><strong id="deliveryFeeValue">0.00 {{ $texts['currency'] }}</strong></div>
-                        <div class="checkout-total-grand"><span>{{ FrontLang::t('الإجمالي', 'Total') }}</span><strong id="grandTotalValue">{{ number_format((float) $itemsSubtotal, 2) }} {{ $texts['currency'] }}</strong></div>
+                        <div class="checkout-total-grand"><span>{{ FrontLang::t('الإجمالي', 'Total') }}</span><strong id="grandTotalValue">{{ number_format(max((float) $itemsSubtotal - (float) ($couponDiscount ?? 0), 0), 2) }} {{ $texts['currency'] }}</strong></div>
                     </div>
 
                     <button id="checkoutSubmit" type="submit" class="btn" style="width:100%; margin-top:12px;">{{ FrontLang::t('تأكيد الطلب', 'Confirm order') }}</button>
@@ -201,6 +231,7 @@ window.checkoutConfig = {
     deliveryFee: Number(@json((float) $deliveryRules['fee'])),
     maxDistanceKm: Number(@json((float) $deliveryRules['max_distance_km'])),
     itemsSubtotal: Number(@json((float) $itemsSubtotal)),
+    discountAmount: Number(@json((float) ($couponDiscount ?? 0))),
     checkoutReady: @json((bool) $checkoutSetupReady),
     initialBranchId: @json($selectedBranchId ? (string) $selectedBranchId : ''),
     oldLocation: { lat: @json(old('lat')), lng: @json(old('lng')), mapAddress: @json(old('map_address')) },

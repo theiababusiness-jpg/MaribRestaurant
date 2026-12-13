@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Page;
 use App\Models\Product;
+use Illuminate\Support\Facades\Schema;
 
 class SitemapController extends Controller
 {
@@ -142,9 +144,23 @@ class SitemapController extends Controller
                 ];
             });
 
+        $pageUrls = Schema::hasTable('pages')
+            ? Page::query()->published()->get()->map(function ($page) {
+                return [
+                    'loc' => route('page.show', [$page, 'lang' => 'ar']),
+                    'alternate_ar' => route('page.show', [$page, 'lang' => 'ar']),
+                    'alternate_en' => route('page.show', [$page, 'lang' => 'en']),
+                    'lastmod' => optional($page->updated_at)->toAtomString() ?? now()->toAtomString(),
+                    'changefreq' => 'monthly',
+                    'priority' => '0.5',
+                ];
+            })
+            : collect();
+
         $urls = $urls
             ->concat($categoryUrls)
-            ->concat($productUrls);
+            ->concat($productUrls)
+            ->concat($pageUrls);
 
         return response(
             view()->file(resource_path('views/sitemap.xml.blade.php'), compact('urls'))->render()

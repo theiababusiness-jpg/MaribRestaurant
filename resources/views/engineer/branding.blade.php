@@ -64,6 +64,23 @@
                 </div>
             </div>
 
+            <div>
+                <label class="label">خلفية الوضع الداكن</label>
+                <div class="color-row" style="display:flex; gap:8px; align-items:center;">
+                    <input type="color" name="dark_background_color" value="{{ old('dark_background_color', $siteConfig?->dark_background_color ?? '#0f0f11') }}" oninput="syncColor(this)">
+                    <input class="input color-hex" type="text" dir="ltr" style="max-width:140px;" value="{{ old('dark_background_color', $siteConfig?->dark_background_color ?? '#0f0f11') }}" oninput="syncColorText(this)">
+                </div>
+            </div>
+
+            <div>
+                <label class="label">سطح بطاقات الوضع الداكن</label>
+                <div class="color-row" style="display:flex; gap:8px; align-items:center;">
+                    <input type="color" name="dark_surface_color" value="{{ old('dark_surface_color', $siteConfig?->dark_surface_color ?? '#1c1c21') }}" oninput="syncColor(this)">
+                    <input class="input color-hex" type="text" dir="ltr" style="max-width:140px;" value="{{ old('dark_surface_color', $siteConfig?->dark_surface_color ?? '#1c1c21') }}" oninput="syncColorText(this)">
+                </div>
+                <small style="opacity:.7;">اتركهما كما هما للحصول على الوضع الداكن الافتراضي.</small>
+            </div>
+
             <div class="form-actions">
                 <button class="btn" type="submit">حفظ الهوية البصرية</button>
             </div>

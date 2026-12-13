@@ -69,8 +69,55 @@
                 </label>
             </div>
 
+            <hr style="margin:18px 0; border:0; border-top:1px solid rgba(127,127,127,.25);">
+
+            <h3 class="card__title" style="margin:0 0 12px;">التصميم والتخطيط</h3>
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">خط الموقع</label>
+                    <select class="input" name="font_family">
+                        @foreach(['system' => 'النظام الافتراضي', 'cairo' => 'Cairo', 'tajawal' => 'Tajawal', 'plex' => 'IBM Plex Sans Arabic', 'rubik' => 'Rubik'] as $fontValue => $fontLabel)
+                            <option value="{{ $fontValue }}" {{ old('font_family', $siteConfig?->font_family ?? 'system') === $fontValue ? 'selected' : '' }}>{{ $fontLabel }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">انحناء الحواف (البطاقات)</label>
+                    <select class="input" name="border_radius_preset">
+                        @foreach(['soft' => 'ناعم (18px)', 'classic' => 'كلاسيكي (12px)', 'sharp' => 'حاد (6px)', 'round' => 'دائري (28px)'] as $radiusValue => $radiusLabel)
+                            <option value="{{ $radiusValue }}" {{ old('border_radius_preset', $siteConfig?->border_radius_preset ?? 'soft') === $radiusValue ? 'selected' : '' }}>{{ $radiusLabel }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">عمق الظلال</label>
+                    <select class="input" name="shadow_preset">
+                        @foreach(['soft' => 'ناعم', 'strong' => 'قوي', 'flat' => 'بدون ظل'] as $shadowValue => $shadowLabel)
+                            <option value="{{ $shadowValue }}" {{ old('shadow_preset', $siteConfig?->shadow_preset ?? 'soft') === $shadowValue ? 'selected' : '' }}>{{ $shadowLabel }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">نمط الهيدر</label>
+                    <select class="input" name="header_style">
+                        @foreach(['classic' => 'كلاسيكي (مصمت)', 'glass' => 'زجاجي', 'transparent' => 'شفاف متدرّج', 'minimal' => 'بسيط فاتح'] as $headerValue => $headerLabel)
+                            <option value="{{ $headerValue }}" {{ old('header_style', $siteConfig?->header_style ?? 'classic') === $headerValue ? 'selected' : '' }}>{{ $headerLabel }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="label">نمط الفوتر</label>
+                    <select class="input" name="footer_style">
+                        @foreach(['columns' => 'أعمدة كاملة', 'compact' => 'مضغوط', 'minimal' => 'بسيط متمركز'] as $footerValue => $footerLabel)
+                            <option value="{{ $footerValue }}" {{ old('footer_style', $siteConfig?->footer_style ?? 'columns') === $footerValue ? 'selected' : '' }}>{{ $footerLabel }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
             <div class="form-actions" style="margin-top:14px;">
-                <button class="btn" type="submit">حفظ القالب</button>
+                <button class="btn" type="submit">حفظ القالب والتصميم</button>
             </div>
         </form>
     </div>

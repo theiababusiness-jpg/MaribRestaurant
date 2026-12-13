@@ -23,7 +23,28 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
     ];
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class)->orderByDesc('is_default')->orderByDesc('id');
+    }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favoriteProducts()
+    {
+        return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();
+    }
 
     /**
      * الأعمدة المخفية عند الإرجاع

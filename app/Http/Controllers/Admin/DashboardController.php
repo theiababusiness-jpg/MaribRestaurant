@@ -24,6 +24,10 @@ class DashboardController extends Controller
             'branchesCount' => Branch::count(),
             'latestOrders' => Order::with('branch')->orderByDesc('id')->limit(5)->get(),
             'unreadMessagesCount' => ContactMessage::where('is_read', false)->count(),
+            'todayRevenue' => Order::query()
+                ->whereDate('created_at', today())
+                ->whereNotIn('status', ['cancelled', 'failed_payment'])
+                ->sum('total'),
         ]);
     }
 }

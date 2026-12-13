@@ -3,13 +3,18 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Address;
 use App\Models\Branch;
+use App\Models\CouponUsage;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Services\Orders\CouponService;
 use App\Services\Orders\DeliveryQuoteService;
 use App\Services\Payments\MoyasarGateway;
+use App\Services\Payments\MyFatoorahGateway;
 use App\Support\FrontLang;
 use App\Support\SeoData;
+use App\Support\SiteSettings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -19,7 +24,7 @@ use Throwable;
 
 class CheckoutController extends Controller
 {
-    public function index(MoyasarGateway $gateway)
+    public function index(MoyasarGateway $gateway, MyFatoorahGateway $myfatoorahGateway, CouponService $coupons)
     {
         $cart = session()->get('cart', []);
 
@@ -41,6 +46,50 @@ class CheckoutController extends Controller
             ? 'delivery'
             : 'pickup';
 
+        $siteConfig = SiteSettings::current();
+        $paymentOptions = [];
+
+        if ($siteConfig?->payment_cash_enabled ?? true) {
+            $paymentOptions[] = [
+                'value' => 'cash',
+                'label' => FrontLang::db($siteConfig?->payment_cash_label, $siteConfig?->payment_cash_label_en) ?: FrontLang::t('كاش', 'Cash'),
+            ];
+        }
+
+        if (($siteConfig?->payment_moyasar_enabled ?? true) && $gateway->isConfigured()) {
+            $paymentOptions[] = [
+                'value' => 'moyasar',
+                'label' => FrontLang::db($siteConfig?->payment_moyasar_label, $siteConfig?->payment_moyasar_label_en) ?: FrontLang::t('دفع إلكتروني', 'Online'),
+            ];
+        }
+
+        if (($siteConfig?->payment_myfatoorah_enabled ?? false) && $myfatoorahGateway->isConfigured()) {
+            $paymentOptions[] = [
+                'value' => 'myfatoorah',
+                'label' => FrontLang::db($siteConfig?->payment_myfatoorah_label, $siteConfig?->payment_myfatoorah_label_en) ?: FrontLang::t('دفع إلكتروني', 'Online'),
+            ];
+        }
+
+        $onlinePaymentAvailable = collect($paymentOptions)->contains(fn ($option) => $option['value'] !== 'cash');
+
+        $couponCode = session('coupon_code');
+        $couponDiscount = 0.0;
+
+        if ($couponCode) {
+            try {
+                [, $couponDiscount] = $coupons->resolve(
+                    $couponCode,
+                    (float) $itemsSubtotal,
+                    $this->normalizeCart($cart),
+                    null,
+                    auth()->id(),
+                    null
+                );
+            } catch (ValidationException) {
+                $couponDiscount = 0.0;
+            }
+        }
+
         $seo = SeoData::make([
             'title' => FrontLang::t('إتمام الطلب | مطاعم مأرب', 'Checkout | Marib Restaurant'),
             'description' => FrontLang::t('أكمل بيانات طلبك وحدد طريقة الدفع والاستلام المناسبة.', 'Complete your order details and choose your preferred payment and fulfillment methods.'),
@@ -53,7 +102,10 @@ class CheckoutController extends Controller
             'branches' => $branches,
             'itemsSubtotal' => $itemsSubtotal,
             'defaultFulfillmentMethod' => $defaultFulfillmentMethod,
-            'onlinePaymentAvailable' => $gateway->isConfigured(),
+            'onlinePaymentAvailable' => $onlinePaymentAvailable,
+            'paymentOptions' => $paymentOptions,
+            'couponCode' => $couponCode,
+            'couponDiscount' => $couponDiscount,
             'checkoutSetupReady' => $this->checkoutSchemaReady(),
             'deliveryRules' => [
                 'max_distance_km' => DeliveryQuoteService::MAX_DISTANCE_KM,
@@ -118,7 +170,7 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function store(Request $request, MoyasarGateway $gateway, DeliveryQuoteService $deliveryQuoteService)
+    public function store(Request $request, MoyasarGateway $gateway, MyFatoorahGateway $myfatoorahGateway, DeliveryQuoteService $deliveryQuoteService, CouponService $coupons)
     {
         if (! $this->checkoutSchemaReady()) {
             return redirect()->route('cart.index')->withErrors([
@@ -134,7 +186,8 @@ class CheckoutController extends Controller
             'phone' => ['required', 'string', 'max:30'],
             'branch_id' => ['required', 'exists:branches,id'],
             'fulfillment_method' => ['required', 'in:pickup,delivery'],
-            'payment_method' => ['required', 'in:cash,online'],
+            'payment_method' => ['required', 'in:cash,online,moyasar,myfatoorah'],
+            'save_address' => ['nullable', 'boolean'],
             'address' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'lat' => ['nullable', 'numeric'],
@@ -179,7 +232,27 @@ class CheckoutController extends Controller
             }
         }
 
-        if ($data['payment_method'] === 'online' && ! $gateway->isConfigured()) {
+        $siteConfig = SiteSettings::current();
+        $provider = match ($data['payment_method']) {
+            'myfatoorah' => 'myfatoorah',
+            'cash' => null,
+            default => 'moyasar',
+        };
+        $storedPaymentMethod = $provider ? 'online' : 'cash';
+
+        if ($provider === null && !($siteConfig?->payment_cash_enabled ?? true)) {
+            throw ValidationException::withMessages([
+                'payment_method' => FrontLang::t('الدفع كاش غير متاح حاليًا.', 'Cash payment is not available right now.'),
+            ]);
+        }
+
+        if ($provider === 'moyasar' && (!($siteConfig?->payment_moyasar_enabled ?? true) || ! $gateway->isConfigured())) {
+            throw ValidationException::withMessages([
+                'payment_method' => FrontLang::t('الدفع الإلكتروني غير مهيأ حاليًا. استخدم الكاش مؤقتًا.', 'Online payment is not configured yet. Please use cash for now.'),
+            ]);
+        }
+
+        if ($provider === 'myfatoorah' && (!($siteConfig?->payment_myfatoorah_enabled ?? false) || ! $myfatoorahGateway->isConfigured())) {
             throw ValidationException::withMessages([
                 'payment_method' => FrontLang::t('الدفع الإلكتروني غير مهيأ حاليًا. استخدم الكاش مؤقتًا.', 'Online payment is not configured yet. Please use cash for now.'),
             ]);
@@ -217,7 +290,22 @@ class CheckoutController extends Controller
             $mapAddress = null;
         }
 
-        $total = round((float) $itemsSubtotal + $deliveryFee, 2);
+        $coupon = null;
+        $discountAmount = 0.0;
+        $couponCode = session('coupon_code');
+
+        if ($couponCode && ($siteConfig?->enable_coupons ?? false)) {
+            [$coupon, $discountAmount] = $coupons->resolve(
+                $couponCode,
+                (float) $itemsSubtotal,
+                $normalizedCart,
+                $branch->id,
+                auth()->id(),
+                $data['phone']
+            );
+        }
+
+        $total = round(max((float) $itemsSubtotal + $deliveryFee - $discountAmount, 0), 2);
         $payment = null;
 
         DB::beginTransaction();
@@ -239,9 +327,13 @@ class CheckoutController extends Controller
                 'lng' => $lng,
                 'map_address' => $mapAddress,
                 'fulfillment_method' => $data['fulfillment_method'],
-                'payment_method' => $data['payment_method'],
-                'payment_provider' => $data['payment_method'] === 'online' ? 'moyasar' : null,
-                'payment_status' => $data['payment_method'] === 'online' ? 'pending' : 'unpaid',
+                'payment_method' => $storedPaymentMethod,
+                'payment_provider' => $provider,
+                'payment_status' => $provider ? 'pending' : 'unpaid',
+                'user_id' => auth()->id(),
+                'coupon_id' => $coupon?->id,
+                'coupon_code' => $coupon?->code,
+                'discount_amount' => $discountAmount,
             ]);
 
             $orderItemRows = collect($normalizedCart)->map(function (array $item) use ($order) {
@@ -277,13 +369,37 @@ class CheckoutController extends Controller
 
             DB::table('order_items')->insert($orderItemRows);
 
-            if ($data['payment_method'] === 'online') {
+            if ($coupon) {
+                CouponUsage::create([
+                    'coupon_id' => $coupon->id,
+                    'user_id' => auth()->id(),
+                    'phone' => $data['phone'],
+                    'order_id' => $order->id,
+                    'discount_amount' => $discountAmount,
+                ]);
+                $coupon->increment('used_count');
+            }
+
+            if (auth()->check() && ($siteConfig?->enable_customer_accounts ?? false) && $request->has('save_address')) {
+                $user = $request->user();
+                Address::create([
+                    'user_id' => $user->id,
+                    'label' => null,
+                    'address' => $customerAddress,
+                    'map_address' => $mapAddress,
+                    'lat' => $lat,
+                    'lng' => $lng,
+                    'is_default' => ! $user->addresses()->exists(),
+                ]);
+            }
+
+            if ($provider) {
                 $paymentReference = (string) Str::ulid();
 
                 $payment = Payment::create([
                     'order_id' => $order->id,
                     'reference' => $paymentReference,
-                    'provider' => 'moyasar',
+                    'provider' => $provider,
                     'method' => 'online',
                     'status' => 'initiated',
                     'amount' => $total,
@@ -307,6 +423,7 @@ class CheckoutController extends Controller
 
         if ($data['payment_method'] === 'cash') {
             session()->forget('cart');
+            session()->forget('coupon_code');
             session()->put('success_order_code', $order->code);
 
             return redirect()->route('order.success', $order->code);
@@ -314,8 +431,10 @@ class CheckoutController extends Controller
 
         $order->load('items');
 
+        $activeGateway = $provider === 'myfatoorah' ? $myfatoorahGateway : $gateway;
+
         try {
-            $result = $gateway->createPayment($order, $payment);
+            $result = $activeGateway->createPayment($order, $payment);
 
             $payment->update([
                 'status' => 'processing',
@@ -325,6 +444,7 @@ class CheckoutController extends Controller
             ]);
 
             session()->forget('cart');
+            session()->forget('coupon_code');
 
             return redirect()->away($result['payment_url']);
         } catch (Throwable $exception) {
@@ -392,6 +512,10 @@ class CheckoutController extends Controller
             && Schema::hasColumn('orders', 'paid_at')
             && Schema::hasColumn('orders', 'lat')
             && Schema::hasColumn('orders', 'lng')
-            && Schema::hasColumn('orders', 'map_address');
+            && Schema::hasColumn('orders', 'map_address')
+            && Schema::hasColumn('orders', 'user_id')
+            && Schema::hasColumn('orders', 'coupon_id')
+            && Schema::hasColumn('orders', 'coupon_code')
+            && Schema::hasColumn('orders', 'discount_amount');
     }
 }

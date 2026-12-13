@@ -27,11 +27,16 @@ class Order extends Model
         'payment_provider',
         'payment_status',
         'paid_at',
+        'user_id',
+        'coupon_id',
+        'coupon_code',
+        'discount_amount',
     ];
 
     protected $casts = [
         'items_subtotal' => 'decimal:2',
         'delivery_fee' => 'decimal:2',
+        'discount_amount' => 'decimal:2',
         'delivery_distance_km' => 'decimal:2',
         'total' => 'decimal:2',
         'is_seen' => 'boolean',
@@ -56,5 +61,15 @@ class Order extends Model
     public function latestPayment()
     {
         return $this->hasOne(Payment::class)->latestOfMany();
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function coupon()
+    {
+        return $this->belongsTo(Coupon::class);
     }
 }

@@ -2,6 +2,9 @@
   --primary-color:#7A3E78;
   --secondary-color:#b05800;
   --accent-color:#c9a227;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --card-radius: 18px;
+  --card-shadow: 0 10px 30px rgba(0,0,0,.08);
   --background-color:#FFFFFF;
   --text-color:#333333;
 

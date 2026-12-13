@@ -64,6 +64,21 @@
                 </div>
             </div>
 
+            <hr style="margin:6px 0; border:0; border-top:1px solid rgba(127,127,127,.25);">
+
+            <div>
+                <label class="label">أقسام الصفحة الرئيسية (الترتيب والظهور)</label>
+                @foreach(['hero' => 'الواجهة الرئيسية', 'intro' => 'النص الترحيبي', 'offers' => 'العروض (السلايدر)', 'categories' => 'الأقسام والتصنيفات', 'products' => 'المنتجات'] as $sectionKey => $sectionLabel)
+                    <div style="display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;">
+                        <label style="display:flex; align-items:center; gap:8px; min-width:190px;">
+                            <input type="checkbox" name="sections[{{ $sectionKey }}][enabled]" value="1" {{ ($sectionStates[$sectionKey]['enabled'] ?? true) ? 'checked' : '' }}> {{ $sectionLabel }}
+                        </label>
+                        <input class="input" type="number" name="sections[{{ $sectionKey }}][order]" min="0" max="50" value="{{ $sectionStates[$sectionKey]['order'] ?? 1 }}" style="max-width:90px;">
+                        <small style="opacity:.7;">رقم الترتيب الأصغر يظهر أولًا</small>
+                    </div>
+                @endforeach
+            </div>
+
             <div class="form-actions">
                 <button class="btn" type="submit">حفظ بيانات الصفحة الرئيسية</button>
             </div>

@@ -40,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
         'admin.auth' => \App\Http\Middleware\AdminAuth::class,
         'admin.notifications' => \App\Http\Middleware\InjectAdminOrderNotifications::class,
         'engineer.auth' => \App\Http\Middleware\EngineerAuth::class,
+        'customer.accounts' => \App\Http\Middleware\CustomerAccountsEnabled::class,
     ]);
 
     // أضف هذا السطر هنا لمنع خطأ 419 في صفحة الدخول

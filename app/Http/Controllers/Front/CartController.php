@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Option;
 use App\Models\Product;
 use App\Support\FrontLang;
+use App\Services\Orders\CouponService;
 use App\Support\SeoData;
 use App\Support\SiteSettings;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class CartController extends Controller
 {
-    public function index()
+    public function index(CouponService $coupons)
     {
         $cart = session()->get('cart', []);
         if (empty($cart)) {
@@ -21,13 +23,31 @@ class CartController extends Controller
 
         $total = collect($cart)->sum(fn ($item) => (float) ($item['final_price'] ?? 0));
 
+        $couponCode = session('coupon_code');
+        $couponDiscount = 0.0;
+
+        if ($couponCode) {
+            try {
+                [, $couponDiscount] = $coupons->resolve(
+                    $couponCode,
+                    $total,
+                    $this->normalizeForCoupon($cart),
+                    null,
+                    auth()->id(),
+                    null
+                );
+            } catch (ValidationException) {
+                $couponDiscount = 0.0;
+            }
+        }
+
         $seo = SeoData::make([
             'title' => FrontLang::t('السلة | مطاعم مأرب', 'Cart | Marib Restaurant'),
             'description' => FrontLang::t('راجع عناصر السلة قبل إتمام الطلب.', 'Review your cart before checkout.'),
             'robots' => 'noindex,nofollow',
         ]);
 
-        return view('front.cart', compact('cart', 'total', 'seo'));
+        return view('front.cart', compact('cart', 'total', 'seo', 'couponCode', 'couponDiscount'));
     }
 
     public function add(Request $request)
@@ -146,6 +166,63 @@ class CartController extends Controller
         return back()->with('success', $message);
     }
 
+    public function applyCoupon(Request $request, CouponService $coupons)
+    {
+        $data = $request->validate([
+            'coupon_code' => ['required', 'string', 'max:50'],
+        ]);
+
+        $cart = session()->get('cart', []);
+
+        if (empty($cart)) {
+            return back()->withErrors(['coupon' => FrontLang::t('السلة فارغة.', 'Your cart is empty.')]);
+        }
+
+        $subtotal = collect($cart)->sum(fn ($item) => (float) ($item['final_price'] ?? 0));
+
+        try {
+            $coupons->resolve(
+                $data['coupon_code'],
+                $subtotal,
+                $this->normalizeForCoupon($cart),
+                null,
+                auth()->id(),
+                null
+            );
+        } catch (ValidationException $exception) {
+            return back()->withErrors($exception->errors())->withInput();
+        }
+
+        session()->put('coupon_code', strtoupper(trim($data['coupon_code'])));
+
+        $message = FrontLang::t('تم تطبيق الكوبون.', 'Coupon applied.');
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['success' => true, 'message' => $message]);
+        }
+
+        return back()->with('success', $message);
+    }
+
+    public function removeCoupon()
+    {
+        session()->forget('coupon_code');
+
+        return back()->with('success', FrontLang::t('تمت إزالة الكوبون.', 'Coupon removed.'));
+    }
+
+    protected function normalizeForCoupon(array $cart): array
+    {
+        return collect($cart)->map(function (array $item) {
+            return [
+                'product_id' => $item['product_id'] ?? null,
+                'qty' => max(1, (int) ($item['qty'] ?? 1)),
+                'line_total' => round((float) ($item['final_price'] ?? 0), 2),
+                'options' => $item['options'] ?? [],
+            ];
+        })->all();
+    }
+
     public function remove(int $index)
     {
         $cart = session()->get('cart', []);
@@ -153,6 +230,10 @@ class CartController extends Controller
         if (isset($cart[$index])) {
             unset($cart[$index]);
             session()->put('cart', array_values($cart));
+
+            if (empty($cart)) {
+                session()->forget('coupon_code');
+            }
         }
 
         return back()->with('success', FrontLang::t('تم حذف العنصر من السلة', 'Item removed from cart.'));

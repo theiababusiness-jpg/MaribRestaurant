@@ -128,7 +128,7 @@ class HomeController extends Controller
             [
                 '@context' => 'https://schema.org',
                 '@type' => 'Restaurant',
-                'name' => FrontLang::t('مطعم مأرب', 'Marib Restaurant'),
+                'name' => FrontLang::db($siteSettings?->site_name, $siteSettings?->site_name_en) ?: FrontLang::t('مطعم مأرب', 'Marib Restaurant'),
                 'url' => route('home'),
                 'telephone' => $siteSettings?->support_phone,
                 'image' => $seo['image'],
@@ -136,14 +136,14 @@ class HomeController extends Controller
                 'hasMenu' => route('menu.index'),
                 'areaServed' => [
                     '@type' => 'City',
-                    'name' => FrontLang::t('الدمام', 'Dammam'),
+                    'name' => FrontLang::db($siteSettings?->city_name, $siteSettings?->city_name_en) ?: FrontLang::t('الدمام', 'Dammam'),
                 ],
                 'address' => [
                     '@type' => 'PostalAddress',
                     'streetAddress' => FrontLang::db($siteSettings?->primary_address, $siteSettings?->primary_address_en),
-                    'addressLocality' => 'Dammam',
-                    'addressRegion' => FrontLang::t('المنطقة الشرقية', 'Eastern Province'),
-                    'addressCountry' => 'SA',
+                    'addressLocality' => FrontLang::db($siteSettings?->city_name, $siteSettings?->city_name_en) ?: 'Dammam',
+                    'addressRegion' => FrontLang::db($siteSettings?->region_name, $siteSettings?->region_name_en) ?: FrontLang::t('المنطقة الشرقية', 'Eastern Province'),
+                    'addressCountry' => $siteSettings?->country_code ?: 'SA',
                 ],
                 'sameAs' => array_values(array_filter([
                     $siteSettings?->instagram_url,
@@ -155,7 +155,7 @@ class HomeController extends Controller
             [
                 '@context' => 'https://schema.org',
                 '@type' => 'WebSite',
-                'name' => FrontLang::t('مطعم مأرب', 'Marib Restaurant'),
+                'name' => FrontLang::db($siteSettings?->site_name, $siteSettings?->site_name_en) ?: FrontLang::t('مطعم مأرب', 'Marib Restaurant'),
                 'url' => route('home'),
                 'potentialAction' => [
                     '@type' => 'SearchAction',
@@ -179,6 +179,9 @@ class HomeController extends Controller
             ],
         ];
 
+        $homeSections = $this->homeSections($siteSettings);
+        $homeSectionOrder = array_flip($homeSections);
+
         return view('front.home', compact(
             'categories',
             'products',
@@ -187,7 +190,23 @@ class HomeController extends Controller
             'catSlug',
             'q',
             'seo',
-            'structuredData'
+            'structuredData',
+            'homeSections',
+            'homeSectionOrder'
         ));
+    }
+
+    private function homeSections($siteSettings): array
+    {
+        $known = ['hero', 'intro', 'offers', 'categories', 'products'];
+        $decoded = json_decode((string) ($siteSettings?->home_sections ?? ''), true);
+
+        if (! is_array($decoded)) {
+            return $known;
+        }
+
+        $sections = array_values(array_filter($decoded, fn ($key) => in_array($key, $known, true)));
+
+        return $sections !== [] ? $sections : $known;
     }
 }

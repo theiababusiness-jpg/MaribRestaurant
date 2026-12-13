@@ -69,6 +69,16 @@ class SiteSetting extends Model
         'show_whatsapp_button',
         'enable_dark_mode',
         'slider_autoplay_enabled',
+        'currency_code', 'currency_symbol_ar', 'currency_symbol_en',
+        'city_name', 'city_name_en', 'region_name', 'region_name_en', 'country_code',
+        'font_family', 'border_radius_preset', 'shadow_preset',
+        'dark_background_color', 'dark_surface_color',
+        'header_style', 'footer_style', 'home_sections',
+        'enable_coupons', 'enable_customer_accounts',
+        'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled',
+        'payment_cash_label', 'payment_cash_label_en',
+        'payment_moyasar_label', 'payment_moyasar_label_en',
+        'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
     ];
 
     public static function defaults(): array
@@ -125,6 +135,24 @@ class SiteSetting extends Model
             'show_whatsapp_button' => true,
             'enable_dark_mode' => true,
             'slider_autoplay_enabled' => true,
+            'currency_code' => 'SAR',
+            'currency_symbol_ar' => 'ريال',
+            'currency_symbol_en' => 'SAR',
+            'city_name' => 'الدمام',
+            'city_name_en' => 'Dammam',
+            'region_name' => 'المنطقة الشرقية',
+            'region_name_en' => 'Eastern Province',
+            'country_code' => 'SA',
+            'font_family' => 'system',
+            'border_radius_preset' => 'soft',
+            'shadow_preset' => 'soft',
+            'header_style' => 'classic',
+            'footer_style' => 'columns',
+            'enable_coupons' => false,
+            'enable_customer_accounts' => false,
+            'payment_cash_enabled' => true,
+            'payment_moyasar_enabled' => true,
+            'payment_myfatoorah_enabled' => false,
         ];
     }
 }

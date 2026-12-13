@@ -43,7 +43,7 @@
                 <div class="card__price dark-text">
                     {{ FrontLang::t('الإجمالي:', 'Total:') }}
                     {{ number_format($itemTotal, 0) }}
-                    {{ FrontLang::t('ريال', 'SAR') }}
+                    {{ $currencyLabel }}
                 </div>
 
                 {{-- الكمية --}}
@@ -114,11 +114,41 @@
         <h3 class="card__title dark-text">
             {{ FrontLang::t('ملخص السلة', 'Cart Summary') }}
         </h3>
-        <div class="card__price dark-text">
+        @if($siteSettings?->enable_coupons)
+            @if($couponCode)
+                <p class="dark-text" style="margin-top:10px;">
+                    {{ FrontLang::t('كوبون مطبق:', 'Applied coupon:') }} <strong dir="ltr">{{ $couponCode }}</strong>
+                    @if(($couponDiscount ?? 0) > 0)
+                        (-{{ number_format($couponDiscount, 2) }} {{ $currencyLabel }})
+                    @endif
+                </p>
+                <form action="{{ route('cart.coupon.remove') }}" method="POST" style="margin-top:6px;">
+                    @csrf
+                    <button class="btn btn--ghost dark-btn-ghost" type="submit">{{ FrontLang::t('إزالة الكوبون', 'Remove coupon') }}</button>
+                </form>
+                @error('coupon')<div class="alert alert--danger" style="margin-top:10px;">{{ $message }}</div>@enderror
+            @else
+                <form action="{{ route('cart.coupon.apply') }}" method="POST" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                    @csrf
+                    <input class="input dark-input" name="coupon_code" placeholder="{{ FrontLang::t('كود الكوبون', 'Coupon code') }}" style="flex:1; min-width:160px;">
+                    <button class="btn dark-btn" type="submit">{{ FrontLang::t('تطبيق', 'Apply') }}</button>
+                </form>
+                @error('coupon')<div class="alert alert--danger" style="margin-top:10px;">{{ $message }}</div>@enderror
+            @endif
+        @endif
+
+        <div class="card__price dark-text" style="margin-top:12px;">
             {{ FrontLang::t('الإجمالي:', 'Total:') }}
             {{ number_format($total, 0) }}
-            {{ FrontLang::t('ريال', 'SAR') }}
+            {{ $currencyLabel }}
         </div>
+        @if(($couponDiscount ?? 0) > 0)
+            <div class="card__price dark-text">
+                {{ FrontLang::t('المستحق بعد الخصم:', 'Payable after discount:') }}
+                {{ number_format(max($total - $couponDiscount, 0), 2) }}
+                {{ $currencyLabel }}
+            </div>
+        @endif
 
         <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
             <a class="btn dark-btn" href="{{ route('menu.index') }}">

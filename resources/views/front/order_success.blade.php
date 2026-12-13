@@ -75,11 +75,11 @@
         $waText .= "\n*ملاحظات:* " . $order->notes . "\n";
     }
     
-    $waPhone = "966573982778";
+    $waPhone = \App\Support\ContactInfo::whatsappDigits();
     $whatsappUrl = "https://api.whatsapp.com/send?phone=" . $waPhone . "&text=" . rawurlencode($waText);
 
-    $callPhone = $order->branch?->phone ?: ($siteSettings?->support_phone ?? '966573982778');
-    $telLink = 'tel:' . preg_replace('/\s+/', '', $callPhone);
+    $callPhone = $order->branch?->phone ?: \App\Support\ContactInfo::supportPhone();
+    $telLink = 'tel:' . \App\Support\ContactInfo::telHref($callPhone);
 @endphp
 
 @section('content')
