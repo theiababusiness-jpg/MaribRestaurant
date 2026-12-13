@@ -130,7 +130,7 @@
             @else
                 <form action="{{ route('cart.coupon.apply') }}" method="POST" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
                     @csrf
-                    <input class="input dark-input" name="coupon_code" placeholder="{{ FrontLang::t('كود الكوبون', 'Coupon code') }}" style="flex:1; min-width:160px;">
+                    <input class="input dark-input" name="coupon_code" dir="ltr" placeholder="{{ FrontLang::t('كود الكوبون', 'Coupon code') }}" style="flex:1; min-width:160px; text-transform:uppercase;">
                     <button class="btn dark-btn" type="submit">{{ FrontLang::t('تطبيق', 'Apply') }}</button>
                 </form>
                 @error('coupon')<div class="alert alert--danger" style="margin-top:10px;">{{ $message }}</div>@enderror

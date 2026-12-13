@@ -105,6 +105,9 @@ Route::middleware('customer.accounts')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::get('/account', [AccountController::class, 'index'])->name('customer.account');
+        Route::post('/account/profile', [AccountController::class, 'updateProfile'])->name('customer.account.update');
+        Route::post('/account/password', [AccountController::class, 'changePassword'])->name('customer.password.update');
+        Route::put('/account/addresses/{address}', [AccountController::class, 'updateAddress'])->name('customer.addresses.update');
         Route::get('/account/orders', [AccountController::class, 'orders'])->name('customer.orders');
         Route::get('/account/orders/{order}', [AccountController::class, 'orderShow'])->name('customer.orders.show');
         Route::post('/account/addresses', [AccountController::class, 'storeAddress'])->name('customer.addresses.store');

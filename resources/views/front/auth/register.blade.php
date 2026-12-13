@@ -22,7 +22,7 @@
         @csrf
         <div>
             <label class="label dark-text">{{ FrontLang::t('الاسم الكامل', 'Full name') }} *</label>
-            <input class="input dark-input" type="text" name="name" value="{{ old('name') }}" required>
+            <input class="input dark-input" type="text" name="name" value="{{ old('name') }}" required minlength="2" autocomplete="name">
         </div>
         <div>
             <label class="label dark-text">{{ FrontLang::t('البريد الإلكتروني', 'Email') }} *</label>
@@ -34,7 +34,8 @@
         </div>
         <div>
             <label class="label dark-text">{{ FrontLang::t('كلمة المرور', 'Password') }} *</label>
-            <input class="input dark-input" type="password" name="password" required autocomplete="new-password">
+            <input class="input dark-input" type="password" name="password" required minlength="8" autocomplete="new-password">
+            <small class="dark-text" style="opacity:.7; display:block; margin-top:4px;">{{ FrontLang::t('8 أحرف على الأقل وتحتوي أحرفًا وأرقامًا.', 'At least 8 characters with letters and numbers.') }}</small>
         </div>
         <div>
             <label class="label dark-text">{{ FrontLang::t('تأكيد كلمة المرور', 'Confirm password') }} *</label>
@@ -45,7 +46,7 @@
 
     <p class="dark-text" style="margin-top:14px; opacity:.85;">
         {{ FrontLang::t('لديك حساب بالفعل؟', 'Already have an account?') }}
-        <a href="{{ route('customer.login') }}">{{ FrontLang::t('تسجيل الدخول', 'Login') }}</a>
+        <a href="{{ route('customer.login', request('intended') === 'checkout' ? ['intended' => 'checkout'] : []) }}">{{ FrontLang::t('تسجيل الدخول', 'Login') }}</a>
     </p>
 </div>
 @endsection

@@ -204,18 +204,29 @@ class CheckoutController extends Controller
         }
 
         $data = $request->validate([
-            'full_name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:30'],
+            'full_name' => ['required', 'string', 'min:2', 'max:120'],
+            'phone' => ['required', 'string', 'regex:/^\+?[0-9\s\-]{9,18}$/', 'max:30'],
             'branch_id' => ['required', 'exists:branches,id'],
             'fulfillment_method' => ['required', 'in:pickup,delivery'],
             'payment_method' => ['required', 'in:cash,online,moyasar,myfatoorah'],
             'save_address' => ['nullable', 'boolean'],
             'address' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
-            'lat' => ['nullable', 'numeric'],
-            'lng' => ['nullable', 'numeric'],
+            'lat' => ['nullable', 'numeric', 'between:-90,90'],
+            'lng' => ['nullable', 'numeric', 'between:-180,180'],
             'map_address' => ['nullable', 'string', 'max:255'],
+        ], [
+            'full_name.required' => 'الاسم الكامل مطلوب.',
+            'full_name.min' => 'الاسم قصير جدًّا.',
+            'phone.required' => 'رقم الجوال مطلوب.',
+            'phone.regex' => 'صيغة رقم الجوال غير صحيحة.',
+            'branch_id.required' => 'اختر الفرع.',
+            'lat.between' => 'خط العرض غير صحيح.',
+            'lng.between' => 'خط الطول غير صحيح.',
         ]);
+
+        $data['full_name'] = trim($data['full_name']);
+        $data['phone'] = preg_replace('/\s+/', '', trim($data['phone']));
 
         $cart = session()->get('cart', []);
 

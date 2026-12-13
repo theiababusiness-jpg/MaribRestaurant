@@ -26,15 +26,22 @@ class ContactController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string|max:100',
-            'phone' => 'required|string|max:30',
-            'message' => 'required|string|max:1000',
+            'name' => ['required', 'string', 'min:2', 'max:100'],
+            'phone' => ['required', 'string', 'regex:/^\+?[0-9\s\-]{9,18}$/', 'max:30'],
+            'message' => ['required', 'string', 'min:10', 'max:1000'],
+        ], [
+            'name.required' => 'الاسم مطلوب.',
+            'name.min' => 'الاسم قصير جدًّا.',
+            'phone.required' => 'رقم الجوال مطلوب.',
+            'phone.regex' => 'صيغة رقم الجوال غير صحيحة.',
+            'message.required' => 'الرسالة مطلوبة.',
+            'message.min' => 'اكتب رسالة أطول قليلًا (10 أحرف على الأقل).',
         ]);
 
         ContactMessage::create([
-            'name' => $data['name'],
-            'phone' => $data['phone'],
-            'message' => $data['message'],
+            'name' => trim($data['name']),
+            'phone' => preg_replace('/\s+/', '', trim($data['phone'])),
+            'message' => trim($data['message']),
             'is_read' => false,
         ]);
 

@@ -28,7 +28,7 @@
     @if($siteSettings?->customer_registration_enabled ?? true)
         <p class="dark-text" style="margin-top:14px; opacity:.85;">
             {{ FrontLang::t('ليس لديك حساب؟', "Don't have an account?") }}
-            <a href="{{ route('customer.register') }}">{{ FrontLang::t('إنشاء حساب جديد', 'Create an account') }}</a>
+            <a href="{{ route('customer.register', request('intended') === 'checkout' ? ['intended' => 'checkout'] : []) }}">{{ FrontLang::t('إنشاء حساب جديد', 'Create an account') }}</a>
         </p>
     @endif
 </div>

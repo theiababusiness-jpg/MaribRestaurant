@@ -44,6 +44,9 @@ use App\Support\FrontLang;
                         type="text"
                         name="name"
                         placeholder="{{ FrontLang::t('اكتب اسمك', 'Enter your name') }}"
+                        required
+                        minlength="2"
+                        autocomplete="name"
                     >
                 </div>
 
@@ -53,8 +56,10 @@ use App\Support\FrontLang;
                     </label>
                     <input
                         class="input dark-input"
-                        type="text"
+                        type="tel"
                         name="phone"
+                        required
+                        autocomplete="tel"
                     >
                 </div>
 
@@ -66,6 +71,8 @@ use App\Support\FrontLang;
                         class="textarea dark-input"
                         name="message"
                         placeholder="{{ FrontLang::t('اكتب رسالتك هنا', 'Write your message here') }}"
+                        required
+                        minlength="10"
                     ></textarea>
                 </div>
 

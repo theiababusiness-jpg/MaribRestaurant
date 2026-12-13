@@ -12,10 +12,14 @@ use Illuminate\Support\Facades\Hash;
 
 class CustomerAuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(Request $request)
     {
+        if ($request->query('intended') === 'checkout') {
+            $request->session()->put('url.intended', route('checkout.index'));
+        }
+
         if (Auth::check()) {
-            return redirect()->route('customer.account');
+            return redirect()->intended(route('customer.account'));
         }
 
         return view('front.auth.login');
@@ -24,8 +28,12 @@ class CustomerAuthController extends Controller
     public function login(Request $request)
     {
         $data = $request->validate([
-            'email' => ['required', 'email'],
+            'email' => ['required', 'email:rfc'],
             'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'البريد الإلكتروني مطلوب.',
+            'email.email' => 'صيغة البريد الإلكتروني غير صحيحة.',
+            'password.required' => 'كلمة المرور مطلوبة.',
         ]);
 
         if (Auth::attempt(['email' => $data['email'], 'password' => $data['password']])) {
@@ -47,14 +55,18 @@ class CustomerAuthController extends Controller
             ->withInput();
     }
 
-    public function showRegister()
+    public function showRegister(Request $request)
     {
+        if ($request->query('intended') === 'checkout') {
+            $request->session()->put('url.intended', route('checkout.index'));
+        }
+
         if (!($this->settings()->customer_registration_enabled ?? true)) {
             return redirect()->route('customer.login');
         }
 
         if (Auth::check()) {
-            return redirect()->route('customer.account');
+            return redirect()->intended(route('customer.account'));
         }
 
         return view('front.auth.register');
@@ -72,23 +84,35 @@ class CustomerAuthController extends Controller
         $phoneRequired = (bool) ($settings?->customer_phone_required ?? false);
 
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'phone' => [$phoneRequired ? 'required' : 'nullable', 'string', 'max:30'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'name' => ['required', 'string', 'min:2', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:255', 'unique:users,email'],
+            'phone' => [$phoneRequired ? 'required' : 'nullable', 'string', 'regex:/^\+?[0-9\s\-]{9,18}$/', 'max:30'],
+            'password' => ['required', 'string', 'min:8', 'regex:/^(?=.*[A-Za-z])(?=.*\d).+$/', 'confirmed'],
+        ], [
+            'name.required' => 'الاسم الكامل مطلوب.',
+            'name.min' => 'الاسم قصير جدًّا.',
+            'email.required' => 'البريد الإلكتروني مطلوب.',
+            'email.email' => 'صيغة البريد الإلكتروني غير صحيحة.',
+            'email.unique' => 'هذا البريد الإلكتروني مسجل مسبقًا. جرّب تسجيل الدخول بدلًا من إنشاء حساب جديد.',
+            'phone.required' => 'رقم الجوال مطلوب.',
+            'phone.regex' => 'صيغة رقم الجوال غير صحيحة.',
+            'password.required' => 'كلمة المرور مطلوبة.',
+            'password.min' => 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',
+            'password.regex' => 'كلمة المرور يجب أن تحتوي أحرفًا وأرقامًا.',
+            'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.',
         ]);
 
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'phone' => $data['phone'] ?? null,
+            'name' => trim($data['name']),
+            'email' => strtolower(trim($data['email'])),
+            'phone' => filled($data['phone'] ?? null) ? preg_replace('/\s+/', '', trim($data['phone'])) : null,
             'password' => Hash::make($data['password']),
         ]);
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('customer.account')
+        return redirect()->intended(route('customer.account'))
             ->with('success', FrontLang::t('تم إنشاء حسابك بنجاح.', 'Your account was created successfully.'));
     }
 
