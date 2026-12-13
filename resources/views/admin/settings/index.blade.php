@@ -66,38 +66,6 @@
         </div>
       </div>
 
-      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-        <div>
-          <label class="label">عنوان الصفحة الرئيسية بالعربي</label>
-          <input class="input" name="home_meta_title" value="{{ old('home_meta_title', $siteConfig?->home_meta_title) }}">
-        </div>
-        <div>
-          <label class="label">عنوان الصفحة الرئيسية بالإنجليزي</label>
-          <input class="input" name="home_meta_title_en" value="{{ old('home_meta_title_en', $siteConfig?->home_meta_title_en) }}">
-        </div>
-      </div>
-
-      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-        <div>
-          <label class="label">الوصف الافتراضي للعربي</label>
-          <textarea class="input" name="default_meta_description" rows="3">{{ old('default_meta_description', $siteConfig?->default_meta_description) }}</textarea>
-        </div>
-        <div>
-          <label class="label">الوصف الافتراضي للإنجليزي</label>
-          <textarea class="input" name="default_meta_description_en" rows="3">{{ old('default_meta_description_en', $siteConfig?->default_meta_description_en) }}</textarea>
-        </div>
-      </div>
-
-      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-        <div>
-          <label class="label">وصف الصفحة الرئيسية بالعربي</label>
-          <textarea class="input" name="home_meta_description" rows="3">{{ old('home_meta_description', $siteConfig?->home_meta_description) }}</textarea>
-        </div>
-        <div>
-          <label class="label">وصف الصفحة الرئيسية بالإنجليزي</label>
-          <textarea class="input" name="home_meta_description_en" rows="3">{{ old('home_meta_description_en', $siteConfig?->home_meta_description_en) }}</textarea>
-        </div>
-      </div>
 
       <div class="admin-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
         <div>
