@@ -17,10 +17,15 @@
 
     <!-- العنوان -->
     <div class="card admin-page-head">
-        <h2 class="page-title" style="margin:0;">تعديل منتج</h2>
-        <p class="page-subtitle" style="margin:6px 0 0;">
-            حدّث بيانات المنتج ثم احفظ التعديلات.
-        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+                <h2 class="page-title" style="margin:0;">تعديل منتج</h2>
+                <p class="page-subtitle" style="margin:6px 0 0;">
+                    حدّث بيانات المنتج ثم احفظ التعديلات.
+                </p>
+            </div>
+            <a class="btn btn--ghost" href="{{ route('admin.dashboard') }}">رجوع إلى لوحة التحكم</a>
+        </div>
 
         <!-- عرض أول خطأ إن وجد -->
         @if($errors->any())

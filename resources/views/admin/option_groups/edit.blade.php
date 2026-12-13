@@ -51,7 +51,7 @@
 
             <div>
                 <label class="label">اسم المجموعة (EN)</label>
-                <div style="display:flex; gap:8px;">
+                <div class="field-row">
                     <input class="input" type="text" name="name_en" id="name_en"
                         value="{{ old('name_en', $optionGroup->name_en) }}">
                     <button type="button" class="btn translate-btn" data-from="name" data-to="name_en">
@@ -80,7 +80,7 @@
                 <input class="input" type="number" name="sort_order" value="{{ old('sort_order', $optionGroup->sort_order) }}" min="0">
             </div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+            <div class="form-actions">
                 <button class="btn" type="submit">حفظ التعديل</button>
                 <a class="btn btn--ghost" href="{{ route('admin.option_groups.index') }}">رجوع</a>
             </div>

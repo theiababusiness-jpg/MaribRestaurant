@@ -96,6 +96,22 @@ class AdminSettingsController extends Controller
             'canonical_base_url' => ['nullable', 'url'],
             'ga_measurement_id' => ['nullable', 'string', 'max:100'],
             'search_console_verification' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
+        $settings->update($data);
+        SiteSettings::forget();
+
+        return back()->with('success', 'تم تحديث إعدادات الموقع');
+    }
+
+    public function updateSocials(Request $request)
+    {
+        $data = $request->validate([
+            'facebook_url' => ['nullable', 'url'],
+            'instagram_url' => ['nullable', 'url'],
+            'x_url' => ['nullable', 'url'],
+            'tiktok_url' => ['nullable', 'url'],
             'snapchat_url' => ['nullable', 'url'],
             'show_facebook' => ['nullable', 'boolean'],
             'show_instagram' => ['nullable', 'boolean'],
@@ -112,6 +128,6 @@ class AdminSettingsController extends Controller
         $settings->update($data);
         SiteSettings::forget();
 
-        return back()->with('success', 'تم تحديث إعدادات الموقع');
+        return back()->with('success', 'تم تحديث وسائل التواصل');
     }
 }

@@ -3,6 +3,7 @@
 <head>
     <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-init');}}catch(e){}</script>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تعديل خيار - مأرب</title>
     <link rel="stylesheet" href="/css/variables.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/variables.css')) }}">
     <link rel="stylesheet" href="/css/admin.css?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('css/admin.css')) }}">
@@ -35,7 +36,7 @@
 
             <div>
                 <label class="label">اسم الخيار (EN)</label>
-                <div style="display:flex; gap:8px;">
+                <div class="field-row">
                     <input class="input" type="text" name="name_en" id="name_en"
                         value="{{ old('name_en', $option->name_en) }}">
                     <button type="button" class="btn translate-btn" data-from="name" data-to="name_en">
@@ -56,7 +57,7 @@
                 <input class="input" type="number" name="sort_order" value="{{ old('sort_order', $option->sort_order) }}" min="0">
             </div>
 
-            <div style="display:flex; gap:10px;">
+            <div class="form-actions">
                 <button class="btn" type="submit">حفظ التعديل</button>
                 <a class="btn btn--ghost" href="{{ route('admin.options.index', $option->optionGroup) }}">رجوع</a>
             </div>

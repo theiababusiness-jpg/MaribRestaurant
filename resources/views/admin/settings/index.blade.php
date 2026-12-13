@@ -163,6 +163,18 @@
         <input class="input" name="search_console_verification" value="{{ old('search_console_verification', $siteConfig?->search_console_verification) }}">
       </div>
 
+      <div>
+        <button class="btn" type="submit">حفظ إعدادات الموقع</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <h3 class="card__title" style="margin:0 0 10px;">وسائل التواصل الاجتماعي</h3>
+
+    <form method="POST" action="{{ route('admin.settings.socials') }}" style="display:grid; gap:14px;">
+      @csrf
+
       <div class="admin-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
         <div>
           <label class="label">Facebook</label>
@@ -213,7 +225,7 @@
       </div>
 
       <div>
-        <button class="btn" type="submit">حفظ إعدادات الموقع</button>
+        <button class="btn" type="submit">حفظ وسائل التواصل</button>
       </div>
     </form>
   </div>
