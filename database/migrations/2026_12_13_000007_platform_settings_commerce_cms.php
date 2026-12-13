@@ -106,7 +106,7 @@ return new class extends Migration
         if (! Schema::hasTable('addresses')) {
             Schema::create('addresses', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->unsignedBigInteger('user_id')->index();
                 $table->string('label')->nullable();
                 $table->string('address');
                 $table->string('map_address')->nullable();
@@ -120,8 +120,8 @@ return new class extends Migration
         if (! Schema::hasTable('favorites')) {
             Schema::create('favorites', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-                $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+                $table->unsignedBigInteger('user_id')->index();
+                $table->unsignedBigInteger('product_id')->index();
                 $table->timestamps();
                 $table->unique(['user_id', 'product_id']);
             });
