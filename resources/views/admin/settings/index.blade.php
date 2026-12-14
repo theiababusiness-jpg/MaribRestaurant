@@ -70,7 +70,7 @@
       </div>
 
 
-      <div class="admin-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div>
           <label class="label">رقم الدعم</label>
           <input class="input" name="support_phone" value="{{ old('support_phone', $siteConfig?->support_phone) }}">
@@ -78,18 +78,6 @@
         <div>
           <label class="label">رقم إضافي</label>
           <input class="input" name="secondary_phone" value="{{ old('secondary_phone', $siteConfig?->secondary_phone) }}">
-        </div>
-        <div>
-          <label class="label">واتساب (التواصل العام)</label>
-          <input class="input" name="whatsapp_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_number', $siteConfig?->whatsapp_number) }}">
-        </div>
-      </div>
-
-      <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-        <div>
-          <label class="label">رقم واتساب استلام الطلبات</label>
-          <input class="input" name="whatsapp_order_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_order_number', $siteConfig?->whatsapp_order_number) }}">
-          <small style="opacity:.7;">يُرسَل إليه طلب العميل في وضع «واتساب فقط». اتركه فارغًا لاستخدام رقم التواصل العام أعلاه. يُحفظ بصيغة دولية (بدون + أو صفر البداية).</small>
         </div>
       </div>
 

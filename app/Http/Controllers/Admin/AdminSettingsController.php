@@ -82,8 +82,6 @@ class AdminSettingsController extends Controller
             'home_meta_description_en' => ['nullable', 'string'],
             'support_phone' => ['nullable', 'string', 'max:50'],
             'secondary_phone' => ['nullable', 'string', 'max:50'],
-            'whatsapp_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
-            'whatsapp_order_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
             'primary_address' => ['nullable', 'string', 'max:255'],
             'primary_address_en' => ['nullable', 'string', 'max:255'],
             'working_hours' => ['nullable', 'string', 'max:255'],
@@ -98,14 +96,6 @@ class AdminSettingsController extends Controller
             'ga_measurement_id' => ['nullable', 'string', 'max:100'],
             'search_console_verification' => ['nullable', 'string', 'max:255'],
         ]);
-
-        if (array_key_exists('whatsapp_number', $data)) {
-            $data['whatsapp_number'] = \App\Support\ContactInfo::normalizeWhatsapp($data['whatsapp_number']);
-        }
-
-        if (array_key_exists('whatsapp_order_number', $data)) {
-            $data['whatsapp_order_number'] = \App\Support\ContactInfo::normalizeWhatsapp($data['whatsapp_order_number']);
-        }
 
         $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
         $settings->update($data);
@@ -138,6 +128,27 @@ class AdminSettingsController extends Controller
         SiteSettings::forget();
 
         return back()->with('success', 'تم تحديث وسائل التواصل');
+    }
+
+    public function updateWhatsapp(Request $request)
+    {
+        $data = $request->validate([
+            'whatsapp_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
+            'whatsapp_order_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
+        ], [
+            'whatsapp_number.regex' => 'صيغة رقم الواتساب غير صحيحة.',
+            'whatsapp_order_number.regex' => 'صيغة رقم واتساب استلام الطلبات غير صحيحة.',
+        ]);
+
+        foreach (['whatsapp_number', 'whatsapp_order_number'] as $key) {
+            $data[$key] = \App\Support\ContactInfo::normalizeWhatsapp($data[$key] ?? null);
+        }
+
+        $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
+        $settings->update($data);
+        SiteSettings::forget();
+
+        return back()->with('success', 'تم تحديث أرقام الواتساب');
     }
 
     public function updateFooter(Request $request)

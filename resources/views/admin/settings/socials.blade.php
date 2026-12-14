@@ -89,6 +89,31 @@
             </div>
         </form>
     </div>
+
+    <div class="card" style="margin-top:14px;">
+        <h3 class="card__title" style="margin:0 0 6px;">واتساب</h3>
+        <p class="page-subtitle" style="margin:0 0 14px;">أرقام الواتساب الخاصة بالمطعم: رقم التواصل العام، ورقم استلام الطلبات في وضع «واتساب فقط».</p>
+        <form method="POST" action="{{ route('admin.settings.whatsapp') }}" style="display:grid; gap:14px;">
+            @csrf
+
+            <div class="admin-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                <div>
+                    <label class="label">رقم الواتساب العام (التواصل)</label>
+                    <input class="input" name="whatsapp_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_number', $siteConfig?->whatsapp_number) }}">
+                    <small style="opacity:.7;">يظهر في تذييل الموقع وزر الواتساب العائم وصفحات التواصل والمنتج.</small>
+                </div>
+                <div>
+                    <label class="label">رقم واتساب استلام الطلبات</label>
+                    <input class="input" name="whatsapp_order_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_order_number', $siteConfig?->whatsapp_order_number) }}">
+                    <small style="opacity:.7;">يُرسَل إليه طلب العميل في وضع «واتساب فقط». اتركه فارغًا لاستخدام الرقم العام أعلاه.</small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">حفظ أرقام الواتساب</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script src="{{ asset('js/csrf-refresh.js') }}?v={{ \Illuminate\Support\Facades\File::lastModified(public_path('js/csrf-refresh.js')) }}"></script>

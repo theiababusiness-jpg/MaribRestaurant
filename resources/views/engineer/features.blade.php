@@ -31,19 +31,6 @@
                 <small style="opacity:.7;">في وضع «واتساب فقط» تظهر سلة زجاجية عائمة عند اختيار أول منتج، وتتعطل صفحات السلة والدفع وحسابات العملاء تلقائيًّا (بياناتها محفوظة). طلب الواتساب يُسجَّل أيضًا كطلب في لوحة المطعم وتُفرَّغ السلة بعد إرساله.</small>
             </div>
 
-            <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
-                <div>
-                    <label class="label">رقم الواتساب العام (التواصل)</label>
-                    <input class="input" name="whatsapp_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_number', $siteConfig?->whatsapp_number) }}">
-                    <small style="opacity:.7;">يظهر في التذييل وزر الواتساب العائم وصفحات التواصل والمنتج.</small>
-                </div>
-                <div>
-                    <label class="label">رقم واتساب استلام الطلبات</label>
-                    <input class="input" name="whatsapp_order_number" dir="ltr" inputmode="tel" placeholder="9665xxxxxxxx" value="{{ old('whatsapp_order_number', $siteConfig?->whatsapp_order_number) }}">
-                    <small style="opacity:.7;">يُرسَل إليه طلب العميل في وضع «واتساب فقط». اتركه فارغًا لاستخدام الرقم العام أعلاه. يُحفظ بصيغة دولية (بدون + أو صفر البداية).</small>
-                </div>
-            </div>
-
             <label style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <span class="toggle-switch"><input type="checkbox" name="enable_online_ordering" value="1" {{ old('enable_online_ordering', $siteConfig?->enable_online_ordering ?? 1) ? 'checked' : '' }}><span class="toggle-slider"></span></span>
                 <span><strong>الطلب أونلاين</strong> — إيقافه يخفي أزرار الإضافة للسلة ويُظهر أزرار التواصل والاتصال بدلًا منها في البطاقات وصفحة المنتج.</span>

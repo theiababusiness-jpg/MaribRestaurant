@@ -162,6 +162,7 @@ Route::prefix(env('ADMIN_PATH', '6r9fhasubfzh3h'))->name('admin.')->group(functi
         Route::post('/settings/password', [AdminSettingsController::class, 'changePassword'])->name('settings.password');
         Route::post('/settings/site', [AdminSettingsController::class, 'updateSite'])->name('settings.site');
         Route::post('/settings/socials', [AdminSettingsController::class, 'updateSocials'])->name('settings.socials');
+        Route::post('/settings/whatsapp', [AdminSettingsController::class, 'updateWhatsapp'])->name('settings.whatsapp');
         Route::post('/settings/footer', [AdminSettingsController::class, 'updateFooter'])->name('settings.footer');
         Route::get('/settings/home', [AdminSettingsController::class, 'homePage'])->name('settings.home-page');
         Route::get('/settings/socials-page', [AdminSettingsController::class, 'socialsPage'])->name('settings.socials-page');
