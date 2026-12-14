@@ -9,24 +9,32 @@
 @else
     @foreach($cart as $index => $item)
         <div class="wa-cart-item">
-            <div style="min-width:0;">
-                <strong style="color:var(--text);">{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}</strong>
+            <div class="wa-cart-item__media">
+                @if(!empty($item['image_path']))
+                    <img src="{{ asset($item['image_path']) }}" alt="{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}" loading="lazy">
+                @else
+                    <div class="wa-cart-item__placeholder" aria-hidden="true">🍽️</div>
+                @endif
+            </div>
+
+            <div class="wa-cart-item__body">
+                <strong class="wa-cart-item__name">{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}</strong>
                 @if(!empty($item['options']) && is_array($item['options']))
-                    <div style="font-size:12.5px; opacity:.75; color:var(--text);">
-                        {{ collect($item['options'])->map(fn ($opt) => FrontLang::db($opt['name'] ?? '', $opt['name_en'] ?? null))->filter()->implode('، ') }}
+                    <div class="wa-cart-item__options">
+                        {{ collect($item['options'])->map(fn ($opt) => FrontLang::db($opt['name'] ?? '', $opt['name_en'] ?? null))->filter()->implode(' • ') }}
                     </div>
                 @endif
-                <div style="color:var(--primary-color); font-weight:800; margin-top:2px;">
+                <div class="wa-cart-item__price">
                     {{ number_format((float) ($item['final_price'] ?? 0), 2) }} {{ $currencyLabel }}
                 </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:8px; flex:0 0 auto;">
+            <div class="wa-cart-item__controls">
                 <form class="js-cart-action" method="POST" action="{{ route('cart.dec', $index) }}">
                     @csrf
                     <button type="submit" class="wa-cart-qty-btn" aria-label="Decrease">−</button>
                 </form>
-                <strong style="color:var(--text); min-width:20px; text-align:center;">{{ (int) ($item['qty'] ?? 1) }}</strong>
+                <strong class="wa-cart-item__qty">{{ (int) ($item['qty'] ?? 1) }}</strong>
                 <form class="js-cart-action" method="POST" action="{{ route('cart.inc', $index) }}">
                     @csrf
                     <button type="submit" class="wa-cart-qty-btn" aria-label="Increase">+</button>

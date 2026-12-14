@@ -1585,6 +1585,173 @@ body.dark.template-grid .product-row{
 }
 
 /* =========================================================
+   سلة الطلبات: صفوف مضغوطة بصورة المنتج، مرتبطة بقالب المنتجات
+   (body.template-*) لتوحيد الهوية بين المنيو والسلة
+========================================================= */
+.cart-lines{
+  display: grid;
+  gap: 10px;
+}
+.cart-line{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(155,92,152,.16), rgba(255,255,255,.48));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(122,62,120,.22);
+  border-radius: var(--card-radius, 18px);
+  padding: 10px;
+  box-shadow: var(--card-shadow, 0 10px 30px rgba(90,42,87,.12)), inset 0 1px 0 rgba(255,255,255,.65);
+}
+body.dark .cart-line{
+  background: linear-gradient(135deg, rgba(155,92,152,.20), rgba(255,255,255,.06));
+  border-color: rgba(255,255,255,.16);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.cart-line__media{
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cart-line__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cart-line__placeholder{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+  font-size: 26px;
+}
+.cart-line__body{
+  flex: 1;
+  min-width: 0;
+}
+.cart-line__head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cart-line__name{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--text);
+}
+.cart-line__remove{
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  color: #d33;
+  font-size: 17px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.cart-line__options{
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.cart-line__foot{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.cart-line__price{
+  color: var(--primary-color);
+  font-weight: 800;
+  font-size: 15.5px;
+}
+.cart-qty{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.cart-qty button{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+.cart-qty button.cart-qty--dec{
+  background: var(--secondary-color);
+}
+.cart-qty strong{
+  min-width: 22px;
+  text-align: center;
+  color: var(--text);
+}
+.cart-summary{
+  margin-top: 12px;
+}
+
+/* ربط السلة بأنماط القوالب الأربعة */
+body.template-classic .cart-line{
+  background: var(--card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.08);
+}
+body.template-classic .cart-line__media{ border-radius: 8px; }
+body.template-compact .cart-line{
+  padding: 7px 8px;
+  border-radius: 14px;
+  gap: 9px;
+}
+body.template-compact .cart-line__media{
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+}
+body.template-compact .cart-line__name{ font-size: 14.5px; }
+body.template-compact .cart-line__price{ font-size: 14px; }
+body.template-grid .cart-line{
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(155,92,152,.20), rgba(255,255,255,.55));
+  box-shadow: 0 18px 44px rgba(90,42,87,.16), inset 0 1px 0 rgba(255,255,255,.65);
+  padding: 12px;
+}
+body.template-grid .cart-line__media{
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+}
+body.dark.template-grid .cart-line{
+  background: linear-gradient(160deg, rgba(155,92,152,.24), rgba(255,255,255,.07));
+}
+@media (max-width: 480px){
+  .cart-line__media{ width: 62px; height: 62px; border-radius: 10px; }
+  body.template-grid .cart-line__media{ width: 68px; height: 68px; }
+  .cart-line__name{ font-size: 15px; }
+}
+
+/* =========================================================
    وضع «واتساب فقط»: شريط سلة زجاجي عائم + ورقة الطلبات
 ========================================================= */
 .wa-cart-bar{
@@ -1684,17 +1851,71 @@ body.dark.template-grid .product-row{
 .wa-cart-item{
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
   background: var(--bg-soft);
 }
+.wa-cart-item__media{
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.wa-cart-item__media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wa-cart-item__placeholder{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  font-size: 20px;
+}
+.wa-cart-item__body{
+  flex: 1;
+  min-width: 0;
+}
+.wa-cart-item__name{
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.35;
+  display: block;
+}
+.wa-cart-item__options{
+  font-size: 12px;
+  opacity: .75;
+  color: var(--text);
+  line-height: 1.45;
+}
+.wa-cart-item__price{
+  color: var(--primary-color);
+  font-weight: 800;
+  font-size: 13.5px;
+  margin-top: 1px;
+}
+.wa-cart-item__controls{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.wa-cart-item__qty{
+  color: var(--text);
+  min-width: 18px;
+  text-align: center;
+}
 .wa-cart-qty-btn{
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -1748,6 +1969,60 @@ body.dark.template-grid .product-row{
   margin-top: 12px;
   line-height: 1.7;
 }
+/* ربط ورقة الواتساب والشريط العائم بقالب المنتجات المختار */
+body.template-glass .wa-cart-sheet__panel{
+  background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(155,92,152,.16));
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.5);
+}
+body.dark.template-glass .wa-cart-sheet__panel{
+  background: linear-gradient(160deg, rgba(32,32,38,.9), rgba(155,92,152,.22));
+  border-color: rgba(255,255,255,.16);
+}
+body.template-glass .wa-cart-item{
+  background: linear-gradient(135deg, rgba(155,92,152,.14), rgba(255,255,255,.5));
+  border-color: rgba(122,62,120,.22);
+}
+body.dark.template-glass .wa-cart-item{
+  background: linear-gradient(135deg, rgba(155,92,152,.20), rgba(255,255,255,.06));
+  border-color: rgba(255,255,255,.16);
+}
+body.template-classic .wa-cart-sheet__panel{
+  background: var(--card);
+  border-radius: 14px 14px 0 0;
+  border: 1px solid var(--border);
+}
+body.template-classic .wa-cart-item{
+  background: var(--card);
+  border-radius: 10px;
+}
+body.template-classic .wa-cart-item__media{ border-radius: 7px; }
+body.template-classic .wa-cart-bar__btn{
+  background: var(--primary-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 12px;
+}
+body.template-compact .wa-cart-sheet__panel{ padding: 14px 12px 18px; }
+body.template-compact .wa-cart-item{ padding: 6px 8px; border-radius: 12px; }
+body.template-compact .wa-cart-item__media{ width: 44px; height: 44px; border-radius: 8px; }
+body.template-compact .wa-cart-bar__btn{ padding: 10px 14px; border-radius: 14px; font-size: 15px; }
+body.template-grid .wa-cart-sheet__panel{ border-radius: 22px 22px 0 0; }
+@media (min-width: 641px){
+  body.template-grid .wa-cart-sheet__panel{ border-radius: 22px; }
+}
+body.template-grid .wa-cart-item{
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(155,92,152,.20), rgba(255,255,255,.55));
+  border-color: rgba(122,62,120,.22);
+}
+body.dark.template-grid .wa-cart-item{
+  background: linear-gradient(160deg, rgba(155,92,152,.24), rgba(255,255,255,.07));
+}
+body.template-grid .wa-cart-item__media{ border-radius: 12px; }
+body.template-grid .wa-cart-bar__btn{ border-radius: 22px; }
+
 @media (prefers-reduced-motion: reduce){
   .wa-cart-bar__btn,
   .wa-cart-sheet__panel{ animation: none; }

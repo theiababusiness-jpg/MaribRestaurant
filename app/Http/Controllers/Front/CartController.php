@@ -29,7 +29,7 @@ class CartController extends Controller
             return redirect()->route('menu.index');
         }
 
-        $cart = session()->get('cart', []);
+        $cart = $this->enrichCartImages(session()->get('cart', []));
         if (empty($cart)) {
             return redirect()->route('home');
         }
@@ -149,6 +149,7 @@ class CartController extends Controller
             'product_id' => $product->id,
             'name' => $product->name,
             'name_en' => $product->name_en,
+            'image_path' => $product->image_path,
             'base_price' => (float) $product->price,
             'unit_price' => $unitPrice,
             'final_price' => $unitPrice * $qty,
@@ -238,9 +239,45 @@ class CartController extends Controller
         })->all();
     }
 
+    /**
+     * Fill in product images for cart lines created before images were
+     * stored in the session cart (or when the image later changed).
+     */
+    protected function enrichCartImages(array $cart): array
+    {
+        $missingIds = collect($cart)
+            ->filter(fn ($item) => empty($item['image_path']) && ! empty($item['product_id']))
+            ->pluck('product_id')
+            ->unique()
+            ->values();
+
+        if ($missingIds->isEmpty()) {
+            return $cart;
+        }
+
+        try {
+            $images = Product::query()
+                ->whereIn('id', $missingIds)
+                ->pluck('image_path', 'id');
+        } catch (Throwable) {
+            return $cart;
+        }
+
+        foreach ($cart as &$item) {
+            $productId = $item['product_id'] ?? null;
+
+            if (empty($item['image_path']) && $productId && $images->has($productId)) {
+                $item['image_path'] = $images->get($productId);
+            }
+        }
+        unset($item);
+
+        return $cart;
+    }
+
     public function sheet()
     {
-        $cart = session()->get('cart', []);
+        $cart = $this->enrichCartImages(session()->get('cart', []));
         $total = $this->cartTotal($cart);
 
         return response()->json([

@@ -24,93 +24,71 @@
     </a>
 @else
 
-    {{-- عناصر السلة --}}
-    <div class="grid">
+    {{-- عناصر السلة: صفوف مضغوطة بصورة المنتج وبنفس هوية قالب المنتجات --}}
+    <div class="cart-lines">
         @foreach($cart as $index => $item)
             @php
                 // itemTotal: إجمالي هذا السطر
                 $itemTotal = (float) ($item['final_price'] ?? 0);
                 $total += $itemTotal;
+                $itemOptions = collect($item['options'] ?? [])
+                    ->map(fn ($opt) => trim(FrontLang::db($opt['name'] ?? '', $opt['name_en'] ?? null)
+                        .(isset($opt['price']) && (float) $opt['price'] != 0
+                            ? ' (+'.number_format((float) $opt['price'], 0).')'
+                            : '')))
+                    ->filter()
+                    ->implode(' • ');
             @endphp
 
-            <div class="card dark-card">
-                {{-- اسم المنتج --}}
-                <h3 class="card__title dark-text">
-                    {{ FrontLang::db($item['name'] ?? 'منتج', $item['name_en'] ?? null) }}
-                </h3>
-
-                {{-- السعر الإجمالي للسطر --}}
-                <div class="card__price dark-text">
-                    {{ FrontLang::t('الإجمالي:', 'Total:') }}
-                    {{ number_format($itemTotal, 0) }}
-                    {{ $currencyLabel }}
+            <div class="cart-line">
+                <div class="cart-line__media">
+                    @if(!empty($item['image_path']))
+                        <img src="{{ asset($item['image_path']) }}" alt="{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}" loading="lazy">
+                    @else
+                        <div class="cart-line__placeholder" aria-hidden="true">🍽️</div>
+                    @endif
                 </div>
 
-                {{-- الكمية --}}
-                <p style="margin:6px 0 0; opacity:.85;" class="dark-text">
-                    {{ FrontLang::t('الكمية:', 'Quantity:') }}
-                    {{ (int)($item['qty'] ?? 1) }}
-                </p>
-
-                {{-- عرض الخيارات المختارة --}}
-                @if(!empty($item['options']) && is_array($item['options']))
-                    <div style="margin-top:10px; opacity:.9;" class="dark-text">
-                        <strong>{{ FrontLang::t('التخصيصات:', 'Options:') }}</strong>
-                        <ul style="margin:8px 0 0; padding:0 18px;">
-                            @foreach($item['options'] as $opt)
-                                <li>
-                                    {{ FrontLang::db($opt['name'] ?? '', $opt['name_en'] ?? null) }}
-                                    @if(isset($opt['price']))
-                                        ( +{{ number_format((float)$opt['price'], 0) }} )
-                                    @endif
-                                </li>
-                            @endforeach
-                        </ul>
+                <div class="cart-line__body">
+                    <div class="cart-line__head">
+                        <h3 class="cart-line__name">
+                            {{ FrontLang::db($item['name'] ?? 'منتج', $item['name_en'] ?? null) }}
+                        </h3>
+                        <form action="{{ route('cart.remove', $index) }}" method="POST" style="margin:0;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="cart-line__remove" title="{{ FrontLang::t('حذف من السلة', 'Remove from cart') }}" aria-label="{{ FrontLang::t('حذف من السلة', 'Remove from cart') }}">✕</button>
+                        </form>
                     </div>
-                @else
-                    <p style="margin:10px 0 0; opacity:.8;" class="dark-text">
-                        {{ FrontLang::t('بدون تخصيصات', 'No options') }}
-                    </p>
-                @endif
 
-                {{-- التحكم بالكمية (+ / -) --}}
-                <div style="display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap;">
-                    {{-- زر إنقاص --}}
-                    <form action="{{ route('cart.dec', $index) }}" method="POST" style="margin:0;">
-                        @csrf
-                        <button type="submit" class="btn dark-btn" style="min-width:auto; padding:8px 12px; background:var(--secondary-color);">
-                            -
-                        </button>
-                    </form>
+                    @if($itemOptions !== '')
+                        <div class="cart-line__options">{{ $itemOptions }}</div>
+                    @endif
 
-                    {{-- عرض الكمية --}}
-                    <strong style="min-width:40px; text-align:center;" class="dark-text">
-                        {{ (int)($item['qty'] ?? 1) }}
-                    </strong>
+                    <div class="cart-line__foot">
+                        <div class="cart-line__price">
+                            {{ number_format($itemTotal, 2) }} {{ $currencyLabel }}
+                        </div>
 
-                    {{-- زر زيادة --}}
-                    <form action="{{ route('cart.inc', $index) }}" method="POST" style="margin:0;">
-                        @csrf
-                        <button type="submit" class="btn dark-btn" style="min-width:auto; padding:8px 12px;">
-                            +
-                        </button>
-                    </form>
+                        <div class="cart-qty">
+                            <form action="{{ route('cart.dec', $index) }}" method="POST" style="margin:0;">
+                                @csrf
+                                <button type="submit" class="cart-qty--dec" aria-label="Decrease">−</button>
+                            </form>
+                            <strong>{{ (int)($item['qty'] ?? 1) }}</strong>
+                            <form action="{{ route('cart.inc', $index) }}" method="POST" style="margin:0;">
+                                @csrf
+                                <button type="submit" aria-label="Increase">+</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-
-                {{-- حذف من السلة --}}
-                <form action="{{ route('cart.remove', $index) }}" method="POST" style="margin-top:12px;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn dark-btn" style="background:var(--secondary-color); min-width:auto;">
-                        {{ FrontLang::t('حذف من السلة', 'Remove from cart') }}
-                    </button>
-                </form>
             </div>
         @endforeach
     </div>
 
     {{-- ملخص السلة --}}
-    <div class="card dark-card" style="margin-top:14px;">
+    <div class="card dark-card cart-summary">
         <h3 class="card__title dark-text">
             {{ FrontLang::t('ملخص السلة', 'Cart Summary') }}
         </h3>
