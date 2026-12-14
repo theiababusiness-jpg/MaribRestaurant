@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Engineer;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use App\Services\Images\ImageProcessingService;
+use App\Support\ContactInfo;
 use App\Support\SiteSettings;
 use Illuminate\Http\Request;
 
@@ -33,6 +34,7 @@ class BrandingController extends Controller
         'payment_myfatoorah_label', 'payment_myfatoorah_label_en',
         'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout',
         'ordering_mode',
+        'whatsapp_number', 'whatsapp_order_number',
     ];
 
     private const COLOR_RULE = ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
@@ -184,6 +186,8 @@ class BrandingController extends Controller
     {
         $data = $request->validate([
             'ordering_mode' => ['nullable', 'string', 'in:full,whatsapp_only'],
+            'whatsapp_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
+            'whatsapp_order_number' => ['nullable', 'string', 'regex:/^\+?[0-9\s\-()]{9,25}$/', 'max:30'],
             'enable_online_ordering' => ['nullable', 'boolean'],
             'show_whatsapp_button' => ['nullable', 'boolean'],
             'enable_dark_mode' => ['nullable', 'boolean'],
@@ -206,6 +210,14 @@ class BrandingController extends Controller
 
         foreach (['enable_online_ordering', 'show_whatsapp_button', 'enable_dark_mode', 'slider_autoplay_enabled', 'enable_coupons', 'enable_customer_accounts', 'customer_registration_enabled', 'customer_phone_required', 'require_account_for_checkout', 'payment_cash_enabled', 'payment_moyasar_enabled', 'payment_myfatoorah_enabled'] as $key) {
             $data[$key] = $request->has($key) ? 1 : 0;
+        }
+
+        if (array_key_exists('whatsapp_number', $data)) {
+            $data['whatsapp_number'] = ContactInfo::normalizeWhatsapp($data['whatsapp_number']);
+        }
+
+        if (array_key_exists('whatsapp_order_number', $data)) {
+            $data['whatsapp_order_number'] = ContactInfo::normalizeWhatsapp($data['whatsapp_order_number']);
         }
 
         $this->settings()->update($data);
@@ -256,6 +268,13 @@ class BrandingController extends Controller
             if ($key === 'ordering_mode') {
                 if (in_array($value, ['full', 'whatsapp_only'], true)) {
                     $data[$key] = $value;
+                }
+                continue;
+            }
+
+            if (in_array($key, ['whatsapp_number', 'whatsapp_order_number'], true)) {
+                if (is_string($value) && preg_match('/^\+?[0-9\s\-()]{9,30}$/', $value)) {
+                    $data[$key] = ContactInfo::normalizeWhatsapp($value);
                 }
                 continue;
             }

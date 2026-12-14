@@ -251,6 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!bar || !sheet) return;
 
     const sheetBody = document.getElementById('waCartSheetBody');
+    const sendForm = document.getElementById('waOrderForm');
     const sendBtn = document.getElementById('waOrderSend');
     const sheetTotal = document.getElementById('waCartSheetTotal');
     const sheetCount = document.getElementById('waCartSheetCount');
@@ -269,7 +270,6 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (d) {
                 if (!d) return;
                 if (sheetBody) sheetBody.innerHTML = d.html;
-                if (sendBtn) sendBtn.href = d.send_url;
                 if (sheetTotal) sheetTotal.textContent = d.total_label;
                 if (sheetCount) sheetCount.textContent = d.count;
                 updateBar(d.count, d.total_label);
@@ -308,4 +308,81 @@ document.addEventListener('DOMContentLoaded', function () {
         const detail = event.detail || {};
         updateBar(detail.count, detail.totalLabel);
     });
+
+    /*
+      إرسال طلب الواتساب: أولًا يُسجَّل الطلب في لوحة الإدارة وتُفرَّغ
+      السلة عبر الخادم، ثم يُوجَّه التبويب الجديد (الذي فتحناه فور النقر
+      لتجنب حجب النوافذ المنبثقة) إلى محادثة واتساب بنص الطلب ورقمه.
+    */
+    if (sendForm) {
+        sendForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (sendBtn && sendBtn.disabled) return;
+
+            const opened = window.open('', '_blank');
+            const originalText = sendBtn ? sendBtn.textContent : '';
+
+            if (sendBtn) {
+                sendBtn.disabled = true;
+                sendBtn.textContent = 'جارٍ تسجيل الطلب…';
+            }
+
+            fetch(sendForm.action, {
+                method: 'POST',
+                body: new FormData(sendForm),
+                headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin'
+            })
+                .then(function (r) {
+                    return r.json().catch(function () { return {}; }).then(function (data) {
+                        return { ok: r.ok, data: data };
+                    });
+                })
+                .then(function (result) {
+                    const data = result.data || {};
+
+                    if (!result.ok || !data.success) {
+                        throw new Error(data.message || 'تعذر إرسال الطلب الآن، حاول مرة أخرى.');
+                    }
+
+                    if (opened) {
+                        opened.location.href = data.send_url;
+                    } else {
+                        window.location.href = data.send_url;
+                        return;
+                    }
+
+                    const successEl = document.getElementById('waOrderSuccess');
+                    if (successEl) {
+                        successEl.hidden = false;
+                        const codeWrap = document.getElementById('waOrderCodeWrap');
+                        const codeEl = successEl.querySelector('[data-order-code]');
+                        if (codeEl && data.order_code) {
+                            codeEl.textContent = data.order_code;
+                            if (codeWrap) codeWrap.hidden = false;
+                        }
+                    }
+
+                    if (sheetBody) {
+                        sheetBody.innerHTML = '<p style="text-align:center; opacity:.8; padding:14px 0;" class="dark-text">تم تفريغ السلة بعد إرسال الطلب.</p>';
+                    }
+                    if (sheetTotal) sheetTotal.textContent = data.cart_total_label || '0.00';
+                    if (sheetCount) sheetCount.textContent = '0';
+                    updateBar(0, data.cart_total_label);
+                    window.dispatchEvent(new CustomEvent('marib:cart-updated', { detail: { count: 0, totalLabel: data.cart_total_label } }));
+
+                    if (sendBtn) {
+                        sendBtn.textContent = 'تم الإرسال بنجاح ✓';
+                    }
+                })
+                .catch(function (error) {
+                    if (opened) opened.close();
+                    if (sendBtn) {
+                        sendBtn.disabled = false;
+                        sendBtn.textContent = originalText;
+                    }
+                    alert(error.message || 'تعذر إرسال الطلب الآن، حاول مرة أخرى.');
+                });
+        });
+    }
 });

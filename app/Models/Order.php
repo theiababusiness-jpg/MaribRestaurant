@@ -31,6 +31,7 @@ class Order extends Model
         'coupon_id',
         'coupon_code',
         'discount_amount',
+        'source',
     ];
 
     protected $casts = [

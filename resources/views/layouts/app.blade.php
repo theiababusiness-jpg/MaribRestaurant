@@ -407,17 +407,6 @@
     $waCartItems = session('cart', []);
     $waCartCount = count($waCartItems);
     $waCartTotal = collect($waCartItems)->sum(fn ($item) => (float) ($item['final_price'] ?? 0));
-    $waLines = [FrontLang::t('طلب جديد عبر الموقع', 'New order via website')];
-    foreach ($waCartItems as $waItem) {
-        $waLine = '• '.FrontLang::db($waItem['name'] ?? '', $waItem['name_en'] ?? null).' × '.(int) ($waItem['qty'] ?? 1).' — '.number_format((float) ($waItem['final_price'] ?? 0), 2).' '.$currencyLabel;
-        $waOptions = collect($waItem['options'] ?? [])->map(fn ($option) => FrontLang::db($option['name'] ?? '', $option['name_en'] ?? null))->filter()->implode('، ');
-        if ($waOptions !== '') {
-            $waLine .= ' ('.$waOptions.')';
-        }
-        $waLines[] = $waLine;
-    }
-    $waLines[] = FrontLang::t('الإجمالي', 'Total').': '.number_format($waCartTotal, 2).' '.$currencyLabel;
-    $waOrderUrl = 'https://wa.me/'.\App\Support\ContactInfo::whatsappDigits().'?text='.rawurlencode(implode("\n", $waLines));
 @endphp
 <div id="waCartBar" class="wa-cart-bar" @if($waCartCount === 0) style="display:none;" @endif>
     <button type="button" id="waCartOpen" class="wa-cart-bar__btn">
@@ -434,11 +423,19 @@
             <button type="button" class="wa-cart-sheet__close" data-wa-close aria-label="Close">✕</button>
         </div>
         <div id="waCartSheetBody"></div>
+        <div id="waOrderSuccess" class="wa-order-success" hidden>
+            ✅ {{ FrontLang::t('تم تسجيل طلبك في لوحة المطعم وإرساله.', 'Your order was registered in the restaurant panel and sent.') }}
+            <span id="waOrderCodeWrap" hidden>{{ FrontLang::t('رقم الطلب', 'Order No.') }}: <strong data-order-code></strong></span>
+            <br>{{ FrontLang::t('أكمل إرسال الرسالة في تبويب واتساب الذي سيفتح لك، وتم تفريغ سلتك.', 'Complete sending the message in the WhatsApp tab that will open for you. Your cart has been cleared.') }}
+        </div>
         <div class="wa-cart-sheet__foot">
             <span>{{ FrontLang::t('الإجمالي الكلي', 'Grand Total') }}</span>
             <strong id="waCartSheetTotal">{{ number_format($waCartTotal, 2) }} {{ $currencyLabel }}</strong>
         </div>
-        <a id="waOrderSend" class="wa-cart-send" href="{{ $waOrderUrl }}" target="_blank" rel="noopener">{{ FrontLang::t('إرسال الطلب عبر واتساب', 'Send Order via WhatsApp') }}</a>
+        <form id="waOrderForm" method="POST" action="{{ route('cart.whatsapp-order') }}">
+            @csrf
+            <button type="submit" id="waOrderSend" class="wa-cart-send">{{ FrontLang::t('إرسال الطلب عبر واتساب', 'Send Order via WhatsApp') }}</button>
+        </form>
     </div>
 </div>
 @endif

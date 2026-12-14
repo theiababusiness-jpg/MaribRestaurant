@@ -32,6 +32,12 @@
     $paymentMethodLabels = [
         'cash' => 'كاش',
         'online' => 'أونلاين',
+        'whatsapp' => 'واتساب',
+    ];
+
+    $sourceLabels = [
+        'web' => 'الموقع',
+        'whatsapp' => 'واتساب',
     ];
 
     $paymentStatusLabels = [
@@ -127,6 +133,15 @@
                 </select>
             </div>
 
+            <div style="display:flex; gap:10px; align-items:center;">
+                <select class="input" name="source" style="max-width:240px;">
+                    <option value="">كل مصادر الطلب</option>
+                    @foreach($sourceLabels as $value => $label)
+                        <option value="{{ $value }}" @selected(request('source') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <button class="btn" type="submit">تطبيق الفلاتر</button>
                 <a class="btn btn--ghost" href="{{ route('admin.orders.index') }}">إعادة التعيين</a>
@@ -164,7 +179,10 @@
                                 <td>{{ $order->code }}</td>
                                 <td>
                                     <strong>{{ $order->customer_name }}</strong>
-                                    <div style="opacity:.7; font-size:12px;">{{ $order->customer_phone }}</div>
+                                    <div style="opacity:.7; font-size:12px;">{{ $order->customer_phone ?: '—' }}</div>
+                                    @if(($order->source ?? null) === 'whatsapp')
+                                        <div><span style="display:inline-block; background:#25D366; color:#fff; border-radius:999px; padding:1px 9px; font-size:11px; font-weight:800;">طلب واتساب</span></div>
+                                    @endif
                                 </td>
                                 <td>{{ $order->branch?->name ?? 'غير محدد' }}</td>
                                 <td>{{ $fulfillmentLabels[$order->fulfillment_method] ?? $order->fulfillment_method }}</td>

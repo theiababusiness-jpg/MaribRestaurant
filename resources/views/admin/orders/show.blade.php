@@ -32,6 +32,7 @@
     $paymentMethodLabels = [
         'cash' => 'كاش',
         'online' => 'أونلاين',
+        'whatsapp' => 'واتساب',
     ];
 
     $paymentStatusLabels = [
@@ -125,6 +126,10 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
                     <span style="font-weight:600; color:var(--text-secondary);">طريقة الدفع:</span>
                     <span>{{ $paymentMethodLabels[$order->payment_method] ?? $order->payment_method }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+                    <span style="font-weight:600; color:var(--text-secondary);">مصدر الطلب:</span>
+                    <span>{{ ($order->source ?? 'web') === 'whatsapp' ? 'واتساب (بدون تعبئة بيانات — تواصل مع العميل عبر محادثة الواتساب)' : 'الموقع' }}</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
                     <span style="font-weight:600; color:var(--text-secondary);">حالة الدفع:</span>

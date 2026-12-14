@@ -145,7 +145,7 @@ class="btn btn-success">
             
 @if(!$orderingEnabled && !$product->has_special_message)
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-            <a class="btn dark-btn" href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSettings?->whatsapp_number ?: '966573982778') }}" target="_blank" rel="noopener">{{ FrontLang::t('تواصل واتساب للطلب', 'WhatsApp to order') }}</a>
+            <a class="btn dark-btn" href="https://wa.me/{{ \App\Support\ContactInfo::orderWhatsAppDigits() }}" target="_blank" rel="noopener">{{ FrontLang::t('تواصل واتساب للطلب', 'WhatsApp to order') }}</a>
             <a class="btn dark-btn-ghost" href="tel:{{ $siteSettings?->support_phone ?: '0138092388' }}">{{ FrontLang::t('اتصال', 'Call') }}</a>
         </div>
     @elseif(!$product->has_special_message && $product->optionGroups->count() > 0)

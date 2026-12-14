@@ -3,14 +3,21 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
 use App\Models\Option;
+use App\Models\Order;
 use App\Models\Product;
+use App\Support\ContactInfo;
 use App\Support\FrontLang;
 use App\Services\Orders\CouponService;
 use App\Support\SeoData;
 use App\Support\SiteSettings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class CartController extends Controller
 {
@@ -263,10 +270,14 @@ class CartController extends Controller
         return number_format($this->cartTotal($cart), 2).' '.$this->currencyLabel();
     }
 
-    protected function composeWhatsAppUrl(array $cart, float $total): string
+    protected function composeWhatsAppUrl(array $cart, float $total, ?string $orderCode = null): string
     {
         $lines = [FrontLang::t('طلب جديد عبر الموقع', 'New order via website')];
         $currency = $this->currencyLabel();
+
+        if ($orderCode) {
+            $lines[] = FrontLang::t('رقم الطلب', 'Order No.').': '.$orderCode;
+        }
 
         foreach ($cart as $item) {
             $line = '• '.FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null)
@@ -287,7 +298,184 @@ class CartController extends Controller
 
         $lines[] = FrontLang::t('الإجمالي', 'Total').': '.number_format($total, 2).' '.$currency;
 
-        return 'https://wa.me/'.\App\Support\ContactInfo::whatsappDigits().'?text='.rawurlencode(implode("\n", $lines));
+        return 'https://wa.me/'.ContactInfo::orderWhatsAppDigits().'?text='.rawurlencode(implode("\n", $lines));
+    }
+
+    /**
+     * WhatsApp-only checkout: registers the cart as a real order in the
+     * admin panel, clears the cart, then sends the customer to WhatsApp
+     * with the order text (including the order code). Works via AJAX
+     * (JSON, stays on site) or a plain form post (redirects to wa.me).
+     */
+    public function submitWhatsAppOrder(Request $request)
+    {
+        $settings = SiteSettings::current();
+        $isAjax = $request->ajax() || $request->wantsJson();
+
+        if (($settings?->ordering_mode ?? 'full') !== 'whatsapp_only') {
+            $message = FrontLang::t('وضع الطلب عبر واتساب غير مفعّل حاليًا.', 'WhatsApp ordering mode is not active right now.');
+
+            return $isAjax
+                ? response()->json(['success' => false, 'message' => $message], 422)
+                : redirect()->route('menu.index')->withErrors(['cart' => $message]);
+        }
+
+        $cart = session()->get('cart', []);
+
+        if (empty($cart)) {
+            $message = FrontLang::t('السلة فارغة، أضف منتجات أولًا.', 'Your cart is empty. Add items first.');
+
+            return $isAjax
+                ? response()->json(['success' => false, 'message' => $message], 422)
+                : redirect()->route('menu.index')->withErrors(['cart' => $message]);
+        }
+
+        $total = $this->cartTotal($cart);
+        $user = $request->user();
+
+        $branch = null;
+        if (Schema::hasTable('branches')) {
+            try {
+                $branch = Branch::query()->active()->orderBy('sort_order')->orderBy('id')->first();
+            } catch (Throwable) {
+                $branch = null;
+            }
+        }
+
+        $orderData = [
+            'code' => 'MB-'.now()->format('Ymd').'-'.strtoupper(Str::random(6)),
+            'customer_name' => $user?->name ?: FrontLang::t('عميل واتساب', 'WhatsApp customer'),
+            'customer_phone' => $user?->phone ?: '',
+            'customer_address' => '',
+            'notes' => FrontLang::t('طلب أُرسل عبر واتساب من الموقع', 'Order sent via WhatsApp from the website'),
+            'total' => $total,
+            'status' => 'pending',
+        ];
+
+        if (Schema::hasColumn('orders', 'source')) {
+            $orderData['source'] = 'whatsapp';
+        }
+
+        if (Schema::hasColumn('orders', 'branch_id') && $branch) {
+            $orderData['branch_id'] = $branch->id;
+        }
+
+        if (Schema::hasColumn('orders', 'items_subtotal')) {
+            $orderData['items_subtotal'] = $total;
+        }
+
+        if (Schema::hasColumn('orders', 'delivery_fee')) {
+            $orderData['delivery_fee'] = 0;
+        }
+
+        if (Schema::hasColumn('orders', 'fulfillment_method')) {
+            $orderData['fulfillment_method'] = ($branch && ! $branch->pickup_enabled && $branch->delivery_enabled)
+                ? 'delivery'
+                : 'pickup';
+        }
+
+        if (Schema::hasColumn('orders', 'payment_method')) {
+            $orderData['payment_method'] = 'whatsapp';
+        }
+
+        if (Schema::hasColumn('orders', 'payment_provider')) {
+            $orderData['payment_provider'] = 'whatsapp';
+        }
+
+        if (Schema::hasColumn('orders', 'payment_status')) {
+            $orderData['payment_status'] = 'unpaid';
+        }
+
+        if (Schema::hasColumn('orders', 'user_id')) {
+            $orderData['user_id'] = $user?->id;
+        }
+
+        if (Schema::hasColumn('orders', 'discount_amount')) {
+            $orderData['discount_amount'] = 0;
+        }
+
+        if (Schema::hasColumn('orders', 'is_seen')) {
+            $orderData['is_seen'] = false;
+        }
+
+        try {
+            $order = DB::transaction(function () use ($orderData, $cart) {
+                $order = Order::create($orderData);
+
+                $orderItemRows = collect($cart)->map(function (array $item) use ($order) {
+                    $qty = max(1, (int) ($item['qty'] ?? 1));
+                    $unitPrice = (float) ($item['unit_price'] ?? 0);
+
+                    if ($unitPrice <= 0) {
+                        $unitPrice = (float) ($item['final_price'] ?? 0) / $qty;
+                    }
+
+                    return [
+                        'order_id' => $order->id,
+                        'product_id' => $item['product_id'] ?? null,
+                        'product_name' => $item['name'] ?? '',
+                        'qty' => $qty,
+                        'unit_price' => $unitPrice,
+                        'line_total' => round($unitPrice * $qty, 2),
+                        'options_json' => json_encode($item['options'] ?? [], JSON_UNESCAPED_UNICODE),
+                    ];
+                })->all();
+
+                $hasCreatedAt = Schema::hasColumn('order_items', 'created_at');
+                $hasUpdatedAt = Schema::hasColumn('order_items', 'updated_at');
+
+                if ($hasCreatedAt || $hasUpdatedAt) {
+                    $now = now();
+
+                    $orderItemRows = array_map(function (array $row) use ($now, $hasCreatedAt, $hasUpdatedAt) {
+                        if ($hasCreatedAt) {
+                            $row['created_at'] = $now;
+                        }
+
+                        if ($hasUpdatedAt) {
+                            $row['updated_at'] = $now;
+                        }
+
+                        return $row;
+                    }, $orderItemRows);
+                }
+
+                if (! empty($orderItemRows)) {
+                    DB::table('order_items')->insert($orderItemRows);
+                }
+
+                return $order;
+            });
+        } catch (Throwable $exception) {
+            report($exception);
+
+            $message = FrontLang::t('تعذر تسجيل الطلب الآن، حاول مرة أخرى.', 'Could not register your order right now. Please try again.');
+
+            return $isAjax
+                ? response()->json(['success' => false, 'message' => $message], 500)
+                : back()->withErrors(['cart' => $message]);
+        }
+
+        // Order is safely stored in the admin panel: clear the cart now.
+        session()->forget('cart');
+        session()->forget('coupon_code');
+
+        $sendUrl = $this->composeWhatsAppUrl($cart, $total, $order->code);
+        $message = FrontLang::t('تم تسجيل طلبك وإرساله إلى المطعم.', 'Your order was registered and sent to the restaurant.');
+
+        if ($isAjax) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'order_code' => $order->code,
+                'send_url' => $sendUrl,
+                'cart_count' => 0,
+                'cart_total' => 0,
+                'cart_total_label' => $this->cartTotalLabel([]),
+            ]);
+        }
+
+        return redirect()->away($sendUrl);
     }
 
     public function remove(Request $request, int $index)

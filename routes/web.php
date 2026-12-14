@@ -39,6 +39,7 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::get('/cart/sheet', [CartController::class, 'sheet'])->name('cart.sheet');
+Route::post('/cart/whatsapp-order', [CartController::class, 'submitWhatsAppOrder'])->name('cart.whatsapp-order');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::delete('/cart/remove/{index}', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/inc/{index}', [CartController::class, 'inc'])->name('cart.inc');

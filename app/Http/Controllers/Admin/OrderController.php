@@ -29,7 +29,7 @@ class OrderController extends Controller
             $query->whereDate('created_at', $request->query('date'));
         }
 
-        foreach (['branch_id', 'fulfillment_method', 'payment_method', 'payment_status', 'status'] as $filter) {
+        foreach (['branch_id', 'fulfillment_method', 'payment_method', 'payment_status', 'status', 'source'] as $filter) {
             if ($request->filled($filter)) {
                 $query->where($filter, $request->query($filter));
             }
