@@ -90,18 +90,29 @@ class MenuSyncCommand extends Command
         }
 
         // ---- Updates (name + description + image only) ----
+        $normalizeName = static function (?string $value): string {
+            $value = str_replace(['ة', 'أ', 'إ', 'آ', 'ى'], ['ه', 'ا', 'ا', 'ا', 'ي'], (string) $value);
+
+            return trim((string) preg_replace('/\s+/u', ' ', $value));
+        };
+
         foreach ($data['updates'] ?? [] as $update) {
-            $product = Product::query()->where('slug', $update['slug'] ?? '')->first();
+            $slug = $update['slug'] ?? '';
+            $product = Product::query()->where('slug', $slug)->first()
+                ?? Product::query()->where('slug', urldecode($slug))->first();
 
             if (! $product) {
                 $counts['update_skipped']++;
-                $this->warn("تخطي (غير موجود): slug={$update['slug']}");
+                $this->warn("تخطي (غير موجود): slug={$slug}");
                 continue;
             }
 
-            $expectNameOk = empty($update['expectName']) || $product->name === $update['expectName'];
-            $expectImgOk = empty($update['expectImg']) || $product->image_path === $update['expectImg'];
-            $alreadySynced = $product->name === ($update['name'] ?? null);
+            $expectNameOk = empty($update['expectName'])
+                || $normalizeName($product->name) === $normalizeName($update['expectName']);
+            $expectImgOk = empty($update['expectImg'])
+                || ltrim((string) $product->image_path, '/') === ltrim((string) $update['expectImg'], '/')
+                || basename((string) $product->image_path) === basename((string) $update['expectImg']);
+            $alreadySynced = $normalizeName($product->name) === $normalizeName($update['name'] ?? null);
 
             if (! $expectNameOk || ! $expectImgOk) {
                 $counts['update_skipped']++;
