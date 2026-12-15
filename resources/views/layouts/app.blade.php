@@ -410,7 +410,7 @@
 @endphp
 <div id="waCartBar" class="wa-cart-bar" @if($waCartCount === 0) style="display:none;" @endif>
     <button type="button" id="waCartOpen" class="wa-cart-bar__btn">
-        <span>{{ FrontLang::t('عرض الطلبات', 'View Order') }}</span>
+        <span>{{ FrontLang::t('تأكيد الطلب', 'Confirm Order') }}</span>
         <span class="wa-cart-bar__count" id="waCartBarCount">{{ $waCartCount }}</span>
         <span class="wa-cart-bar__total" id="waCartBarTotal">{{ number_format($waCartTotal, 2) }} {{ $currencyLabel }}</span>
     </button>
