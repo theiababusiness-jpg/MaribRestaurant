@@ -53,6 +53,7 @@ class MenuSyncCommand extends Command
             'insert_skipped' => 0,
             'insert_failed' => 0,
             'categories_created' => 0,
+            'images_attached' => 0,
         ];
 
         // Resolve / create categories referenced by inserts.
@@ -119,11 +120,11 @@ class MenuSyncCommand extends Command
             try {
                 $newPath = null;
 
-                if (! empty($update['imgUrl'])) {
-                    $newPath = $this->storeRemoteImage($images, $update['imgUrl']);
+                if (! empty($update['imgUrl']) || ! empty($update['imgFile'])) {
+                    $newPath = $this->storeEntryImage($images, $update);
 
                     if (! $newPath) {
-                        throw new RuntimeException('تعذر تنزيل/معالجة الصورة: '.$update['imgUrl']);
+                        throw new RuntimeException('تعذر تجهيز الصورة: '.($update['imgFile'] ?? $update['imgUrl'] ?? ''));
                     }
                 }
 
@@ -165,17 +166,33 @@ class MenuSyncCommand extends Command
                 continue;
             }
 
-            $exists = false;
+            $existing = null;
 
-            if (! empty($insert['slugHint']) && Product::query()->where('slug', $insert['slugHint'])->exists()) {
-                $exists = true;
+            if (! empty($insert['slugHint'])) {
+                $existing = Product::query()->where('slug', $insert['slugHint'])->first();
             }
 
-            if (! $exists && $category && Product::query()->where('category_id', $category->id)->where('name', $insert['name'])->exists()) {
-                $exists = true;
+            if (! $existing && $category) {
+                $existing = Product::query()->where('category_id', $category->id)->where('name', $insert['name'])->first();
             }
 
-            if ($exists) {
+            if ($existing) {
+                // Product was inserted by an earlier partial run without its
+                // image: attach the image now (image field only).
+                if (empty($existing->image_path) && (! empty($insert['imgFile']) || ! empty($insert['imgUrl'])) && ! $dryRun) {
+                    try {
+                        $attachedPath = $this->storeEntryImage($images, $insert);
+
+                        if ($attachedPath) {
+                            $existing->update(['image_path' => $attachedPath]);
+                            $counts['images_attached']++;
+                            $this->info("تم إرفاق صورة لمنتج موجود: {$insert['name']}");
+                        }
+                    } catch (Throwable $throwable) {
+                        $this->error("فشل إرفاق صورة {$insert['name']}: ".$throwable->getMessage());
+                    }
+                }
+
                 $counts['insert_skipped']++;
                 $this->warn("تخطي إضافة (موجود مسبقًا): {$insert['name']}");
                 continue;
@@ -190,8 +207,8 @@ class MenuSyncCommand extends Command
             try {
                 $newPath = null;
 
-                if (! empty($insert['imgUrl'])) {
-                    $newPath = $this->storeRemoteImage($images, $insert['imgUrl']);
+                if (! empty($insert['imgUrl']) || ! empty($insert['imgFile'])) {
+                    $newPath = $this->storeEntryImage($images, $insert);
 
                     if (! $newPath) {
                         $this->warn("تنبيه: تعذر جلب صورة المنتج الجديد {$insert['name']}، سيتم إنشاؤه بدون صورة.");
@@ -225,6 +242,34 @@ class MenuSyncCommand extends Command
         $this->info('ملخص المزامنة: '.json_encode($counts, JSON_UNESCAPED_UNICODE));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Store an entry image: prefer the copy committed in the repository
+     * (images/products/<file>, downloaded locally from the source menu),
+     * falling back to downloading the remote URL.
+     */
+    private function storeEntryImage(ImageProcessingService $images, array $entry): ?string
+    {
+        if (! empty($entry['imgFile'] ?? null)) {
+            $localPath = base_path($entry['imgFile']);
+
+            if (File::exists($localPath) && File::size($localPath) > 0) {
+                try {
+                    $file = new UploadedFile($localPath, basename($localPath), 'image/webp', null, true);
+
+                    return $images->store($file, 'images/products');
+                } catch (Throwable) {
+                    // Fall through to the remote download below.
+                }
+            }
+        }
+
+        if (! empty($entry['imgUrl'] ?? null)) {
+            return $this->storeRemoteImage($images, $entry['imgUrl']);
+        }
+
+        return null;
     }
 
     private function storeRemoteImage(ImageProcessingService $images, string $url): ?string
