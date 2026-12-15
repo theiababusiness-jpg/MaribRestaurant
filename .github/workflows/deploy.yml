@@ -64,11 +64,16 @@ jobs:
               public/ ../public_html/
 
             echo "== Restore product images from all server locations =="
-            echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l)"
+            echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l) storage_public=$(find storage/app/public/images -type f 2>/dev/null | wc -l)"
+            echo "IMG_DIAG find sample breakfast image:"
+            find /home/u384149813/domains/marbrestaurant.com -name '1771357429_H437WFaq.jpeg' 2>/dev/null | head -5
+            echo "IMG_DIAG products dirs:"
+            find /home/u384149813/domains/marbrestaurant.com -type d -name products 2>/dev/null | head -10
             mkdir -p ../public_html/images
             if [ -d ../public_html/public/images ]; then cp -rn ../public_html/public/images/. ../public_html/images/ || true; fi
             if [ -d public/images ]; then cp -rn public/images/. ../public_html/images/ || true; fi
             if [ -d images ]; then cp -rn images/. ../public_html/images/ || true; fi
+            if [ -d storage/app/public/images ]; then cp -rn storage/app/public/images/. ../public_html/images/ || true; fi
             echo "IMG_COUNTS after: public_html=$(find ../public_html/images -type f | wc -l)"
             ls ../public_html/images/ 2>/dev/null | head -20
 
