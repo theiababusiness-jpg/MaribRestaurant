@@ -51,6 +51,9 @@ jobs:
 
             php artisan engineer:create || true
 
+            echo "== Menu sync from source (one-off) =="
+            php artisan menu:sync-source
+
             echo "== Optimize =="
             php artisan optimize:clear
             php artisan optimize

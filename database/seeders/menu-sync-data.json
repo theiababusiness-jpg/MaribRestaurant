@@ -1,0 +1,1500 @@
+{
+    "updates":  [
+                    {
+                        "slug":  "btats-mkly",
+                        "expectName":  "بطاطس مقلي",
+                        "expectImg":  "images/products/166fda15-b95b-4fe7-bd80-0676a3971131.webp",
+                        "name":  "بطاطس مقلي",
+                        "description":  "أصابع من البطاطس الذهبية المقرمشة، تُقلى بعناية وتُقدم ساخنة مع رشة خفيفة من الملح لتكون الإضافة المثالية المقرمشة لكل وجبة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e8578b40-e9dc-4491-9f6e-ade0e20bb0e4.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aads-byd",
+                        "expectName":  "عدس بيض",
+                        "expectImg":  "images/products/1771358363_jpDth6ko.jpeg",
+                        "name":  "عدس بيض",
+                        "description":  "عدس بالبيض مع العدس المطبوخ والطماطم والبصل والبيض، متبّل بالبهارات ليجمع بين الطعم الشعبي والغنى والفائدة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4a1ba837-a46e-4c91-a971-5dc21ad274e0.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "byd-aayon",
+                        "expectName":  "بيض عيون",
+                        "expectImg":  "images/products/1771026513_v4A1Zf5i.jpg",
+                        "name":  "بيض عيون",
+                        "description":  "بيض عيون طازج، يُحضّر بعناية حتى ينضج البياض ويبقى الصفار طريًا، فطور شعبي بسيط ولذيذ.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/426947f0-d8a9-4e65-b964-9b386d49cfb3.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aads",
+                        "expectName":  "عدس",
+                        "expectImg":  "images/products/1771358302_7UX9f8Di.jpeg",
+                        "name":  "عدس",
+                        "description":  "عدس مطبوخ على الطريقة الشعبية مع الطماطم والبصل والبهارات، بقوام دافئ ونكهة غنية تشهي مع الخبز.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/dd7a5f1a-c388-4bd0-b76e-48c17b3b9549.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "bazyla-ton",
+                        "expectName":  "بازيلا تونة",
+                        "expectImg":  "images/products/1771360718_OsTsOdVh.jpeg",
+                        "name":  "بازيلاء تونة",
+                        "description":  "بازيلاء بالتونة مع حبات البازيلاء الطرية وقطع التونة، مطبوخة بالطماطم والبصل والبهارات لنكهة خفيفة ولذيذة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7b36216a-739b-47c3-ba71-45c030ada7eb.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "byd-frn",
+                        "expectName":  "بيض فرن",
+                        "expectImg":  "images/products/1771357560_NNNwzKIo.jpeg",
+                        "name":  "بيض فرن",
+                        "description":  "بيض فرن طازج، مخبوز مع الطماطم والبصل والبهارات حتى تتجانس النكهات، بطعم شعبي لذيذ يناسب الفطور.",
+                        "imgUrl":  null,
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "bazyla",
+                        "expectName":  "بازيلا",
+                        "expectImg":  "images/products/1771309144_wEf10hrX.jpg",
+                        "name":  "بازيلاء",
+                        "description":  "بازيلاء طرية مطبوخة مع الطماطم والبصل والبهارات، بخلطة شعبية خفيفة ونكهة بيتية لذيذة تناسب كل وجبة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f30a11e0-c3e3-4f5b-b0df-8c6979e6a3ed.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "byd-mkly",
+                        "expectName":  "بيض مقلي",
+                        "expectImg":  "images/products/1771094683_IYjyNvy0.jpg",
+                        "name":  "بيض مقلي",
+                        "description":  "بيض مقلي مطبوخ بعناية في الزيت الساخن بنكهة غنية وتتبيلة شهية، بقوام مثالي للأطراف ومذاق لذيذ يمنحك وجبة فطور كلاسيكية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/369e49a7-d205-4b7d-9da6-d1a96a3f9adc.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "tkatyaa",
+                        "expectName":  "تقاطيع",
+                        "expectImg":  "images/products/1771357369_HtxTL5jO.jpeg",
+                        "name":  "تقاطيع",
+                        "description":  "تقاطيع لحم طازجة، مطبوخة مع الطماطم والبصل والبهارات، بنكهة شعبية غنية وطعم أصيل لعشاق الأكلات الشعبية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8ff50845-1976-4d6a-8ac6-241e863aeece.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ton-1",
+                        "expectName":  "تونة",
+                        "expectImg":  "images/products/1772800489_lDABDaOH.jpeg",
+                        "name":  "تونة",
+                        "description":  "تونة مطبوخة مع الطماطم والبصل والبهارات، بتتبيلة شهية ونكهة متوازنة، وجبة خفيفة ولذيذة تناسب كل وقت.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/493e0fe8-d8a1-4214-bb12-95433c8d0b94.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ton-byd",
+                        "expectName":  "تونة بيض",
+                        "expectImg":  "images/products/1772799848_fS6a59yt.jpeg",
+                        "name":  "تونة بيض",
+                        "description":  "تونة بالبيض مع الطماطم والبصل والبهارات، مزيج شهي يجمع نكهة التونة مع البيض في وجبة شعبية لذيذة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8cf421b3-146e-46f6-a6a9-0f46f3c055dc.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aads-ton-1",
+                        "expectName":  "عدس تونة",
+                        "expectImg":  "images/products/1771360546_zeYXBdez.jpeg",
+                        "name":  "عدس تونة",
+                        "description":  "عدس بالتونة مع العدس الطري وقطع التونة، مطبوخ بالطماطم والبصل والبهارات، بنكهة شعبية غنية ومشبعة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d1967a87-c56f-4f37-a601-0e2c96410ea5.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fasolya-byd",
+                        "expectName":  "فاصوليا بيض",
+                        "expectImg":  "images/products/1771358083_8LUwQ8V4.jpeg",
+                        "name":  "فاصولياء بيض",
+                        "description":  "فاصولياء بالبيض مع حبات الفاصولياء الطرية والبيض والطماطم، مطبوخة بالبهارات لنكهة شعبية غنية وطعم بيتي لذيذ.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/629b21e2-dd83-4454-9c81-c6bd0d933e57.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fasolya-hmraaa",
+                        "expectName":  "فاصوليا حمراء",
+                        "expectImg":  "images/products/1772799694_PBhEALvw.jpeg",
+                        "name":  "فاصولياء حمراء",
+                        "description":  "فاصولياء حمراء مطبوخة على نار هادئة مع الطماطم والبصل والبهارات، بقوام طري ونكهة شعبية غنية تشهي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d46ad15b-c74e-41a2-8163-d3e7fccc00b1.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fasolya-fkhar-1",
+                        "expectName":  "فاصوليا فخار",
+                        "expectImg":  "images/products/1772799997_dzH2EJq6.jpeg",
+                        "name":  "فاصولياء فخار",
+                        "description":  "فاصولياء فخار مطبوخة على مهل في الفخار مع الطماطم والبصل والبهارات، بنكهة مركزة وقوام طري وطعم شعبي أصيل.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e0198fad-e492-4e41-a6ad-f28aefcc2eba.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fol-grh",
+                        "expectName":  "فول جره",
+                        "expectImg":  "images/products/1771358239_OVDDCViS.jpeg",
+                        "name":  "فول جرة",
+                        "description":  "فول جرة مطبوخ على مهل حتى يتجانس قوامه وتتركز نكهته، بطعم شعبي أصيل يناسب الفطور في كل وقت.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/dd107d0f-8bc3-4180-bb40-2497db90b233.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fol-fasolya",
+                        "expectName":  "فول فاصوليا",
+                        "expectImg":  "images/products/1771360435_nQmeOMLC.jpeg",
+                        "name":  "فول فاصوليا",
+                        "description":  "فول مع الفاصوليا الطرية، مطبوخ بالطماطم والبصل والبهارات، خلطة شعبية غنية تجمع بين القوام الشهي والنكهة الأصيلة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ce2de632-e57a-45ce-8c8a-0c1433ab4df0.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fol-fkhar",
+                        "expectName":  "فول فخار",
+                        "expectImg":  "images/products/1771357926_GqMrFZ5L.jpeg",
+                        "name":  "فول فخار",
+                        "description":  "فول فخار — طبق من فطور مأرب الشعبي، يُحضَّر طازجاً كل صباح بمكونات بلدية ويُقدَّم ساخناً مع خبز التنور.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e201583a-7bab-4ff1-ad59-a2ece4484601.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "fol-mkhsos",
+                        "expectName":  "فول مخصوص",
+                        "expectImg":  "images/products/1771309187_UKrLRfIq.jpg",
+                        "name":  "فول مخصوص",
+                        "description":  "فول مخصوص مطبوخ على الطريقة الشعبية، مع خلطة مميزة من الطماطم والبصل والبهارات، بقوام غني وطعم يشهي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/16b1f8f7-1d31-4ff6-ba8d-668e8e56f54a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "kbd",
+                        "expectName":  "كبدة بلدي طازج",
+                        "expectImg":  "images/products/1771360645_3jauBetv.jpeg",
+                        "name":  "كبدة بلدي طازج",
+                        "description":  "وجبة شهية ومغذية من قطع كبدة الغنم الطازجة والطرية، تُطهى سريعاً على الصاج الساخن مع البصل، الطماطم، والبهارات الخاصة لتذوب في الفم، وتُقدم ساخنة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e3c9c554-e55d-4d2c-8896-0ea964bfc423.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "lhs-1",
+                        "expectName":  "لحسة",
+                        "expectImg":  "images/products/c3a3b716-341d-4c68-94db-5b0011e66485.webp",
+                        "name":  "لحسة",
+                        "description":  "لحسة شعبية ساخنة، مزيج شهي من البيض والطماطم والبهارات، مطبوخة مع بعض لتعطيك قوامًا غنيًا وطعمًا يفتح النفس.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/c038ca73-eb1c-4b42-9098-cce9e3e52bd0.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "lhm-mfrom",
+                        "expectName":  "لحم مفروم",
+                        "expectImg":  "images/products/1771093543_oFfiIKFD.jpg",
+                        "name":  "لحم مفروم",
+                        "description":  "لحم مفروم مطبوخ مع الطماطم والبصل والبهارات، بتتبيلة غنية ونكهة شعبية لذيذة تناسب كل الأوقات.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/02efe68a-3a7b-40ef-a995-fcbcd485159b.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mklkl-lhm",
+                        "expectName":  "مقلقل لحم",
+                        "expectImg":  "images/products/1771357476_D5B1SqLa.jpeg",
+                        "name":  "مقلقل لحم",
+                        "description":  "قطع صغيرة من لحم المختار، مطهوة على نار هادئة مع كشنة البصل والبهارات .",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/197f9ea1-d935-4f2d-a7f5-aebe0afa21e0.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "hnyth-lhm",
+                        "expectName":  "حنيذ لحم",
+                        "expectImg":  "images/products/d2cda637-bab9-4ab9-9c44-5b7d23ada54a.webp",
+                        "name":  "حنيذ لحم",
+                        "description":  "لحم حنيذ طري ومستوي على أصوله، بنكهة اللحم الغنية وطعم شعبي أصيل يخليك تستمتع بكل لقمة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/6b344381-c843-472e-b351-ff9bf569ce4a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "lhm-mzmom",
+                        "expectName":  "لحم مزموم",
+                        "expectImg":  "images/products/c5977e14-4ce8-4a23-8969-011828ddcf7b.webp",
+                        "name":  "لحم مزموم",
+                        "description":  "لحم مزموم مستوي على أصوله، طري وغني بالنكهة، بطعم شعبي أصيل يناسب عشاق اللحم.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8d351233-9045-4e24-bc7c-af8da3dd3329.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "brm-lhm-1",
+                        "expectName":  "برمة لحم",
+                        "expectImg":  "images/products/8457db7a-a225-40cd-9322-cc658d696aa8.webp",
+                        "name":  "برمة لحم",
+                        "description":  "لحم مطبوخ على مهل في البرمة لين يصير طري وغني بالمرق والنكهة، بطعم شعبي أصيل يعجب عشاق اللحم.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/049263b7-9d25-4fe5-a3fe-0d12fc209835.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "bamy-1",
+                        "expectName":  "بامية",
+                        "expectImg":  "images/products/0071be5a-a17c-4def-83f8-1b2d481b5aa2.webp",
+                        "name":  "بامية",
+                        "description":  "طبق لذيذ م البامية الطازجة المطبوخة بعناية في مرق اللحم المسبك بصلصة الطماطم الغنية والبهارات، ليُقدم كإدَام",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/cc4a51b3-c6b7-48f6-869e-0a195f0c02ce.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "zrbyan-lhm",
+                        "expectName":  "زربيان لحم",
+                        "expectImg":  "images/products/0658b3d3-485e-4f5a-a82a-ec6425ba383b.webp",
+                        "name":  "زربيان لحم",
+                        "description":  "زربيان لحم بقطع لحم طرية ورز متشرب بالبهارات والزبادي، مطبوخ على الطريقة الأصيلة بنكهة غنية وطعم يستاهل التجربة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/aba31da3-82d0-4947-b2cb-a5d106ce92ec.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aakd-lhm-1",
+                        "expectName":  "عقدة لحم",
+                        "expectImg":  "images/products/ebcaf563-6bfd-4add-885c-e19b60a613f9.webp",
+                        "name":  "عقدة لحم",
+                        "description":  "طبق يمني تقليدي من قطع لحم الغنم المطهوة مع الخضروات المقطعة وخلطة مميزة من البهارات اليمنية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/2d9f95cb-dfd2-4fa2-80fb-9d30dd456f71.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "smk-shaary",
+                        "expectName":  "كيلو سمك شعري",
+                        "expectImg":  "images/products/ea07a9b8-507c-470f-aded-3ec42612a0cb.webp",
+                        "name":  "كيلو سمك شعري",
+                        "description":  "سمك شعري ، يتبل بالبهارات اليمنية الأصيلة وتُخبز بعناية داخل فرن الموفا الحار، لتكتسب قشرة خارجية مميزة مع الحفاظ على طراوة اللحم وعصارته الغنية بالنكهة المدخنة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8a256c54-60e1-4a5a-91c9-6f8b5989c93b.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mshkl-khdar",
+                        "expectName":  "مشكل خضار",
+                        "expectImg":  "images/products/d4c36fe2-e61c-49b0-80c9-058dac2d0dde.webp",
+                        "name":  "مشكل خضار",
+                        "description":  "طبق شعبي لذيذ من الخضار المشكلة كالبطاطس، الكوسا، الجزر، والبيبار، مطبوخة بعناية مع المرق المسبك والبهارات الغنية، ليُقدم كإضافة دافئة ومثالية بجانب الأرز أو الخبز.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/edf89782-015f-4948-a7b0-a408e1b4a1c2.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mshkl-frn",
+                        "expectName":  "مشكل فرن",
+                        "expectImg":  "images/products/a6fcb3cc-b386-4c9c-a91b-4d909a94f881.webp",
+                        "name":  "مشكل فرن",
+                        "description":  "طبق شعبي لذيذ من الخضار المشكلة كالبطاطس، الكوسا، الجزر، والبيبار، مقطعة شرائح ومتبلة ومطبوخة في الفرن بطريقة صحية، ليُقدم كإضافة دافئة ومثالية بجانب الأرز أو الخبز.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/33cbfd6d-a755-42aa-9d5b-08a0677b1a9a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mskaa",
+                        "expectName":  "مصقعة",
+                        "expectImg":  "images/products/0bbf6345-7c5d-48b1-903f-1425512f5116.webp",
+                        "name":  "مصقعة",
+                        "description":  "طبق مكون من شرائح الباذنجان والبطاطس المطبوخة في الفرن مع اللحم المفروم المسبك بصلصة الطماطم الغنية والبهارات، ليُقدم كإدَام جانبي دافئ ومثالي مع الأرز أو الخبز.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/fd10c6ac-bc12-47be-9171-d9cd2a3f848a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mlokhy",
+                        "expectName":  "ملوخية",
+                        "expectImg":  "images/products/40a36887-f01a-4564-a52c-5bacf40a4880.webp",
+                        "name":  "ملوخية",
+                        "description":  "طبق من الملوخية الخضراء الطازجة والمفرومة ناعماً، تُطهى بمرق غني ومبهر، وتتميز بقوامها المتماسك والمثالي لتُقدم ساخنة بجانب الأرز أو الخبز لتمنحك طعماً منزلياً أصيلاً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/dff29092-9c05-4cfe-8956-d011036d31b0.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "dgag-mklob",
+                        "expectName":  "دجاج مقلوبة",
+                        "expectImg":  "images/products/39677aa5-f992-4f81-85b1-82aeedd3068c.webp",
+                        "name":  "دجاج مقلوبة",
+                        "description":  "دجاج مقلوبة مع الرز والباذنجان والبطاطس، مطبوخة بالبهارات حتى تتجانس النكهات، وتُقدّم بطعم شعبي غني ولذيذ.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/a9fff4ee-72bd-4236-836f-279d6778970e.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aaryk-gnoby",
+                        "expectName":  "معصوب ملكي",
+                        "expectImg":  "images/products/8cb04d1a-4006-4aed-b490-654b6da9c18d.webp",
+                        "name":  "معصوب ملكي",
+                        "description":  "طبق يمني شعبي عريق ومغذي، يُحضر من خبز الدافئ المفروم بعناية والممزوج بالتمر والموز والسمن البلدي، وتُزين بالقشطة الطرية والعسل الطبيعي الفاخر، ليمنحك قواماً غنياً ونكهة دافئة مليئة بالطاقة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/fd9b4db3-5d14-4740-9821-ef334cb186f2.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aaryk-marb",
+                        "expectName":  "عريكة مأرب",
+                        "expectImg":  "images/products/c61902b9-276c-4b6d-9f94-fe3b10e00b40.webp",
+                        "name":  "عريكة مارب",
+                        "description":  "عريكة مارب — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/253bb7c9-0d3b-4fe0-a46a-d7f5d6a5d544.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "maasob-aaady",
+                        "expectName":  "معصوب عادي",
+                        "expectImg":  "images/products/f501caa8-182c-4c72-a89a-df399ca25f6e.webp",
+                        "name":  "معصوب عادي",
+                        "description":  "معصوب عادي — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/631e8f3f-525e-49f3-b783-89771c9c660c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "aaryk-dbl-fkhar",
+                        "expectName":  "عريكة دبل فخار",
+                        "expectImg":  "images/products/9dedc8c1-6aff-42e5-b1f5-e4cd353f6e7f.webp",
+                        "name":  "عريكة دبل فخار",
+                        "description":  "عريكة قشطة دبل",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/6b2d2102-8351-4093-846e-62db1f76cb7f.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ft-tmr",
+                        "expectName":  "فتة تمر",
+                        "expectImg":  "images/products/1771094460_fwXCIJo0.jpg",
+                        "name":  "فتة تمر",
+                        "description":  "خبز مفتت وممزوج بالتمر الطازج والسمن ، ويقدم دافئاً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/924c5c4f-c6da-475f-99f9-63b673636eb5.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ft-sad",
+                        "expectName":  "فتة تمر قشطة",
+                        "expectImg":  "images/products/1771440760_Qd6Kct5d.png",
+                        "name":  "فتة تمر قشطة",
+                        "description":  "فتة تمر قشطة — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/54d86ff4-ca25-48c8-a999-92df868237ba.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ft-mlky",
+                        "expectName":  "فتة ملكي",
+                        "expectImg":  "images/products/fcbbb86e-2da7-4eb3-b265-3541fec24918.webp",
+                        "name":  "فتة ملكي",
+                        "description":  "فتة ملكي محضّرة بمكونات غنية وإضافات مميزة، تجمع بين النكهات الأصيلة والقوام الكريمي لتمنحك تجربة فاخرة وشهية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/86104f1f-13db-4ff0-906b-66b9d44550a2.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "maasob-korn-flyks",
+                        "expectName":  "معصوب قشطة عسل",
+                        "expectImg":  "images/products/3afdb146-e12d-498e-8b67-f7b166147774.webp",
+                        "name":  "معصوب قشطة عسل",
+                        "description":  "معصوب شعبي طازج من الخبز الدافئ والموز والتمر ، مزين بالقشطة الطرية والعسل ، بطعم غني وقوام شهي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/44991192-96a0-4f2d-9169-223ef09c9c0c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "%D9%85%D8%B7%D8%A8%D9%82%20%D8%AC%D8%A8%D9%86",
+                        "expectName":  "مطبق قشطة",
+                        "expectImg":  "images/products/33f4d142-9776-4eff-a860-edc88f209e47.webp",
+                        "name":  "مطبق قشطة",
+                        "description":  "مطبق قشطة — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7b43911c-44dc-4430-8491-3e6922cc6a5e.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mtbk-khdar",
+                        "expectName":  "مطبق خضار",
+                        "expectImg":  "images/products/632c33ed-160c-4442-82a8-b2965312cb0b.webp",
+                        "name":  "مطبق خضار",
+                        "description":  "مطبق خضار — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/12cd2e4a-8f92-4a7e-bcb9-2f0d03a4a41c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mtbk-lhm",
+                        "expectName":  "مطبق لحم صافي",
+                        "expectImg":  "images/products/cff28b96-dadd-4d18-a904-e355b93f1e64.webp",
+                        "name":  "مطبق لحم صافي",
+                        "description":  "مطبق لحم صافي — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/2e78339e-7c20-4b86-97b0-5ccea77c30ed.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mtbk-ton",
+                        "expectName":  "مطبق تونة",
+                        "expectImg":  "images/products/066c01a2-c8fa-4f9f-8f0b-d3ac12fc8e6a.webp",
+                        "name":  "مطبق تونة",
+                        "description":  "مطبق تونة — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/2b1f5d72-a3ec-4edf-aad3-8627ce294ff7.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mtbk-ballym",
+                        "expectName":  "مطبق مأرب",
+                        "expectImg":  "images/products/b281f833-a759-4b6e-9d42-f78254db41ad.webp",
+                        "name":  "مطبق مارب",
+                        "description":  "مطبق مارب — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d7801090-79d9-406e-a3a4-2e21bd8c2892.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "mtbk-malh-1",
+                        "expectName":  "مطبق مالح عادي",
+                        "expectImg":  "images/products/ac346b87-0351-426b-abc6-7b0cba096db7.webp",
+                        "name":  "مطبق مالح عادي",
+                        "description":  "مطبق مالح عادي — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1eafb580-9aa1-4f9c-a926-1176e2a43b6e.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "btykh",
+                        "expectName":  "صحن حبحب",
+                        "expectImg":  "images/products/4bd00211-60bc-433f-96d8-f981da6d503c.webp",
+                        "name":  "صحن حبحب",
+                        "description":  "صحن حبحب — عصير طبيعي 100% يُعصر عند الطلب بدون سكر مضاف.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/2d053ba8-cb61-4db8-aab5-ebbe6637ec3f.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "tmys-smn",
+                        "expectName":  "ملوح صغير",
+                        "expectImg":  "images/products/001fd83f-104d-4276-bf72-04ed842bbaa8.webp",
+                        "name":  "ملوح صغير",
+                        "description":  "حجم مثالي للشخص الواحد، خفيف ومقرمش ومخبوز طازجاً ليكون الرفيق الأنسب والصحي لوجبتك السريعة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/b32e786a-596d-4f07-bb81-9268d7c3f325.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "rtb-smn",
+                        "expectName":  "رطب",
+                        "expectImg":  "images/products/b25daa1d-006e-47c2-9870-589401c08df6.webp",
+                        "name":  "رطب",
+                        "description":  "خبز رطب طازج، يتميز بقوامه الثخين المخبوز في التنور التقليدي، يُهرس ويُهمش فور خروجه وهو ساخن، ويُرش بلمسة غنية من حبة البركة ليقدم لك طعماً شعبياً أصيلاً لا يُقاوم.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/a0d10ba5-2f44-4be1-a18a-5fd502b4830d.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "rtb-smn-aasl",
+                        "expectName":  "رطب سمن عسل",
+                        "expectImg":  "images/products/aaf32dca-4a94-4369-ac3d-ca06b7950765.webp",
+                        "name":  "رطب سمن عسل",
+                        "description":  "رطب سمن عسل — مخبوز في التنور البلدي ويُقدَّم ساخناً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1aea343a-330a-49ff-b88c-481e9d42af5c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "hms-1",
+                        "expectName":  "حمص",
+                        "expectImg":  "images/products/52e736d8-0514-4f62-8452-77e5640fa903.webp",
+                        "name":  "حمص",
+                        "description":  "طبق كلاسيكي من الحمص المهروس بقوام كريمي ناعم وممزوج بالطحينة الفاخرة، يُزين بزيت الزيتون البكر ليعطيك طعماً غنياً ومثالياً للمشاركة بجانب كافة الوجبات.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/c5b33e7f-3a3c-46f6-bdb9-2d6b05f37cea.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "lbn-khyar",
+                        "expectName":  "لبن خيار",
+                        "expectImg":  "images/products/1cae4209-de5b-43a7-8824-563838a0b144.webp",
+                        "name":  "لبن خيار",
+                        "description":  "طبق مقبلات بارد وملطف، يتكون من قطع الخيار المقرمشة الممزوجة بالزبادي الطازج والقوام الكريمي، متبل بلمسة خفيفة من النعناع ليعطيك طعماً منعشاً يوازن الوجبات الحارة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ad202dfe-de24-4a17-8a10-812872168d4c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ftosh",
+                        "expectName":  "فتوش",
+                        "expectImg":  "images/products/dc75f403-295c-41b4-9503-4940e58afeb4.webp",
+                        "name":  "فتوش",
+                        "description":  "مزيج منعش من الخضار الطازجة المتنوعة مع قطع الخبز المقرمش، متبل بزيت الزيتون ودبس الرمان والسماق ليمنحك طعماً حامضاً ومقرمشاً يفتح الشهية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/253b2432-d93d-4c38-98a5-ae3b731e2a77.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "slt-khdar",
+                        "expectName":  "سلطة خضراء",
+                        "expectImg":  "images/products/2299ff8e-d4f2-41e1-832c-bf9ba67a333a.webp",
+                        "name":  "سلطة خضراء",
+                        "description":  "سلطة خضراء — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/20b8e1ba-3009-4013-9461-e370f81f998c.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "baba-ghnog",
+                        "expectName":  "بابا غنوج",
+                        "expectImg":  "images/products/7b86c2f7-2626-42bc-a60c-a244baec94aa.webp",
+                        "name":  "بابا غنوج",
+                        "description":  "بابا غنوج — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/b4d235ab-60d2-46f3-a60a-50ee10280c1a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "tbol",
+                        "expectName":  "تبولة",
+                        "expectImg":  "images/products/97d8f4ad-32bc-4512-a6a5-deff52761c78.webp",
+                        "name":  "تبولة",
+                        "description":  "طبق مقبلات لبناني شهير، يتكون من البقدونس الأخضر المفروم ناعماً مع الطماطم، البصل، والبرغل، متبل بعصير الليمون الحامض وزيت الزيتون البكر ليعطيك طعماً منعشاً ومليئاً بالحيوية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/c63ed7ac-dcf6-42a9-b807-62242e05ce35.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "slt-mshkl",
+                        "expectName":  "سلطة خضراء ورقية",
+                        "expectImg":  "images/products/1890a8c7-eac2-48c0-be7c-31f49029e8c4.webp",
+                        "name":  "سلطة خضراء ورقية",
+                        "description":  "سلطة خضراء ورقية — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/30c91b38-4da5-4915-a4f1-1407bb64aabf.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "nfr-kbab-dgag",
+                        "expectName":  "كباب دجاج",
+                        "expectImg":  "images/products/52268515-0aa1-48bd-9040-377fd9a2ce3b.webp",
+                        "name":  "كباب دجاج",
+                        "description":  "كباب دجاج — مشاوي على الفحم متبَّلة بالبهارات اليمنية وتُقدَّم مع الخبز والصوص.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/065a496c-fdee-4ddb-8a34-05195e5916f5.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "ns-kylo-mshkl-lhm",
+                        "expectName":  "مشكل لحم",
+                        "expectImg":  "images/categories/5ebc6eaa-e6b5-495b-8a00-e7cc813afe8f.webp",
+                        "name":  "مشكل لحم",
+                        "description":  "مشكل لحم — مشاوي على الفحم متبَّلة بالبهارات اليمنية وتُقدَّم مع الخبز والصوص.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ac26bf7c-5434-4014-bbbf-1e2fea0de415.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "nfr-aosal-lhm",
+                        "expectName":  "اوصال لحم",
+                        "expectImg":  "images/products/c77e107e-76d5-4df0-b6ed-2c7a6c7868c4.webp",
+                        "name":  "اوصال لحم",
+                        "description":  "قطع من اللحم الفاخر والمتبل بخلطة بهارات المشاوي الخاصة، تُشك في أسياخ وتُشوى بعناية على الفحم الطبيعي لتكتسب نكهة التدخين الأصيلة، مع الحفاظ على عصارتها وطراوتها لتذوب في الفم وتُقدم ساخنة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4ee1c94a-0bff-43df-8917-5f7cbb3e759e.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "kbab-lhm-kbyr",
+                        "expectName":  "كباب لحم",
+                        "expectImg":  "images/products/3417d930-deac-45e5-8554-ce0e47cd3dcb.webp",
+                        "name":  "كباب لحم",
+                        "description":  "أسياخ من اللحم المفروم الطازج والمتبل بالبصل والبهارات الغنية، تُشوى بعناية على الفحم الطبيعي لتكتسب نكهة التدخين الأصيلة، مع الحفاظ على عصارتها وطراوتها لتُقدم ساخنة وشهية.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/cbeb1d94-cf40-467e-a14c-7163d83a540a.webp",
+                        "tier":  "A"
+                    },
+                    {
+                        "slug":  "dgag-shoay",
+                        "expectName":  "دجاج شواية",
+                        "expectImg":  "images/products/949f5568-adc1-4874-8044-b12b36b24d4f.webp",
+                        "name":  "دجاج شواية مع رز",
+                        "description":  "دجاج شواية متبل ومحمّر حتى يأخذ لونه الذهبي، يُقدّم مع رز مفلفل ومتبل بنكهة شعبية لذيذة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/30f36328-3747-4e2a-8a8c-6adf537f6bf3.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-mslok",
+                        "expectName":  "دجاج مسلوق",
+                        "expectImg":  "images/products/31ed39b1-ee7b-4dbc-ac27-4be63dd4231f.webp",
+                        "name":  "دجاج مسلوق مع رز",
+                        "description":  "دجاج مسلوق طري يُقدّم مع رز مفلفل، مطبوخ بمرق الدجاج والبهارات ليعطيك وجبة خفيفة بطعم شعبي لذيذ.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f7fb7e0f-3c95-4ecc-99db-7922d5f27ff5.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-mndy",
+                        "expectName":  "دجاج مندي",
+                        "expectImg":  "images/products/65b1f4f9-a5d8-4d76-8b00-fa8365db311e.webp",
+                        "name":  "دجاج مندي مع رز",
+                        "description":  "دجاج متبل بخلطة بهارات خاصة ومطهو بأسلوب المندي الأصيل، يُقدم فوق طبقة غنية من أرز الشعبي النثري والمبخر.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8e4cc2ab-867b-4fea-af98-29f4bb2a5403.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-fhm-kaml-1",
+                        "expectName":  "دجاج فحم",
+                        "expectImg":  "images/products/870af480-71a2-4ed0-bab5-aed66eea330f.webp",
+                        "name":  "دجاج فحم مع رز",
+                        "description":  "دجاج على الفحم متبل بتتبيلة مميزة ومشوي حتى يتحمّر، يُقدّم مع رز مفلفل بنكهة الشوي والطعم الشعبي الأصيل.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/05edbd54-2f76-43fb-b2dc-2c45e9117e5f.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-mdfon",
+                        "expectName":  "دجاج مدفون",
+                        "expectImg":  "images/products/c606cab8-faac-4f52-bc2e-29d39a408b1b.webp",
+                        "name":  "دجاج مدفون مع رز",
+                        "description":  "دجاج مدفون طري ومتشرب بنكهة البهارات، مطهو على الطريقة الشعبية ويُقدّم مع رز مفلفل بطعم غني وشهي.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/23c1f405-c176-4d07-b31f-8d3d85bc62c0.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-mdghot",
+                        "expectName":  "دجاج مضغوط",
+                        "expectImg":  "images/products/9fc2f9eb-8b93-4ec8-9cc8-78f7499ab4ba.webp",
+                        "name":  "دجاج مضغوط مع رز",
+                        "description":  "دجاج مضغوط طري ومطبوخ مع الرز والبهارات حتى تتشرب الحبات النكهة، وجبة شعبية غنية بطعم يفتح النفس.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7a21f83c-b834-4b70-a98b-23d0c7445a5d.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "dgag-mthby-1",
+                        "expectName":  "دجاج مظبي",
+                        "expectImg":  "images/products/62102369-d243-43e0-a655-2ffa3151c0bf.webp",
+                        "name":  "دجاج مظبي مع رز",
+                        "description":  "دجاج مظبي على الحجر، متبل ومشوي حتى يتحمّر ويحتفظ بطراوته، يُقدّم مع رز مفلفل بنكهة الشوي الأصيلة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/644833d7-e95d-46dc-bb45-527937b40f36.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-brtkal-khlat-sghyr",
+                        "expectName":  "عصير برتقال خلاط",
+                        "expectImg":  "images/products/cc2006cd-f935-4998-99a0-732fa93d05af.webp",
+                        "name":  "برتقال خلاط",
+                        "description":  "عصير طبيعي منعش ومحضر من حبات البرتقال الطازجة والمعصورة بعناية، يتميز بمذاقه الحلو الحامض الغني بفيتامين سي، ليُقدم بارداً كخيار مثالي لبداية يوم مليء بالنشاط والانتعاش.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/5d5ed142-28f3-4ec5-8e94-893ae2d19f7d.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-mango-tbyaay",
+                        "expectName":  "عصير مانجو طبيعي",
+                        "expectImg":  "images/products/0be3a4dc-11ad-45b1-b822-70812976a82c.webp",
+                        "name":  "مانجو طبيعي",
+                        "description":  "مانجو طبيعي — عصير طبيعي 100% يُعصر عند الطلب بدون سكر مضاف.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/367e7f23-132c-46e5-a3bb-148ef88045e1.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-hbhb-sghyr",
+                        "expectName":  "عصير حبحب",
+                        "expectImg":  "images/products/c3c3c5eb-2f41-40e0-8779-37620a15f52a.webp",
+                        "name":  "حبحب",
+                        "description":  "عصير طبيعي منعش ومحضر من قطع الحبحب الطازجة والخالية من البذور، يتميز بقوامه الخفيف ومذاقه الحلو المروي للعطش، ليُقدم بارداً كخيار مثالي للانتعاش في الأيام الحارة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4b3d5d35-c00e-4abf-ac20-1cde289eaf9d.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-brtkal-kbs-sghyr",
+                        "expectName":  "عصير برتقال كبس",
+                        "expectImg":  "images/products/48fd55f6-e8c5-4e2a-8a7f-0c0fbf42c691.webp",
+                        "name":  "برتقال كبس",
+                        "description":  "عصير طبيعي منعش يُحضر عصر حبات البرتقال الطازجة يدوياً بالكبس فور طلبك بدون أي إضافات، ليضمن لك مذاقاً نقياً وغنياً بفيتامين سي، ويُقدم بارداً للانتعاش الكامل.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/befecdde-d20b-4645-9e4a-a4c9c71350b4.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-shmam-sghyr",
+                        "expectName":  "عصير شمام",
+                        "expectImg":  "images/products/91c2cf63-ce0a-4097-a85a-5de49df1b687.webp",
+                        "name":  "شمام",
+                        "description":  "عصير طبيعي منعش ومحضر من قطع الشمام الطازجة، يتميز بقوامه الخفيف ومذاقه الحلو المتوازن، ليُقدم بارداً كخيار مثالي لترطيب الأجواء ومنحك انتعاشاً حقيقياً.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/586d0c96-75b4-492b-be1e-3a02824b8a4e.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "aasyr-aaraysy-sghyr",
+                        "expectName":  "عصير عرائسي",
+                        "expectImg":  "images/products/e942b272-24bf-46f7-a52d-dd098851f299.webp",
+                        "name":  "عرائسي",
+                        "description":  "مشروب \"العرائسي\" الشهير بحجم كبير، يتميز بقوامه الكريمي الكثيف والغني، حيث يُحضر من مزيج المانجو الطبيعي الطازج مع الحليب وقطع الفواكه المشكلة، ومزين بلمسة من المكسرات المقرمشة ليعطيك طعماً حلواً ومنعشاً ومثالياً للشبع.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d6ceda50-e754-4610-8995-8b4e47b02291.webp",
+                        "tier":  "B1"
+                    },
+                    {
+                        "slug":  "shorb-sghyr",
+                        "expectName":  "شوربة صغير",
+                        "expectImg":  "images/products/1771923823_6qQf7Cqb.png",
+                        "name":  "شوربة",
+                        "description":  "شوربة ساخنة وخفيفة، مطبوخة بخلطة من الخضار والبهارات، بطعم دافئ ولذيذ يهيّئ شهيتك للوجبة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/85ce41b0-9b98-410b-9524-da83a46b48bf.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "lhm-mklkl",
+                        "expectName":  "كبدة",
+                        "expectImg":  "images/products/1771093709_Xdn5e83N.jpg",
+                        "name":  "كبدة عادي",
+                        "description":  "كبدة مطبوخة مع الطماطم والبصل والبهارات، بتتبيلة شعبية شهية ونكهة غنية تناسب عشاق الكبدة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/dc3c0275-74cb-418f-bdd8-b3e9b0b76ddb.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "kbd-hms",
+                        "expectName":  "كبدة حمص",
+                        "expectImg":  "images/products/1771357307_n4FU3p72.jpeg",
+                        "name":  "كبدة مع حمص",
+                        "description":  "كبدة طرية مع الحمص، مطبوخة بالطماطم والبصل والبهارات، مزيج شعبي غني بالنكهة والطعم اللذيذ.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1aedd0e6-4025-427f-864c-017315b56c8a.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "tys-lhm-mndy-1",
+                        "expectName":  "فحسة صنعاني",
+                        "expectImg":  "images/products/e06a627d-8a57-4892-89bc-81feb2e09b44.webp",
+                        "name":  "فحسة لحم صنعاني",
+                        "description":  "طبق يمني شعبي عريق، يتكون من قطع اللحم الطرية المطهوة والمهروسة بمرقها الغني داخل المدرة الساخنة، وتُغطى بالحلبة المخفوقة لتُقدم تفور بالنكهة الأصيلة بجانب خبز التنور.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f98b29ed-0d76-4aa4-a666-07da6b07ea34.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "aaryk-mlky",
+                        "expectName":  "عريكة",
+                        "expectImg":  "images/products/e688da08-671b-416f-93cd-c2f4cc622f38.webp",
+                        "name":  "عريكة عادي",
+                        "description":  "عريكة شهية بقوام غني ومذاق لذيذ، تجمع بين نكهة الخبز والعسل والسمن في طبق تقليدي مميز.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ae0812ea-bc92-4759-8930-9f95294c3f9a.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "tmys-bskoyt",
+                        "expectName":  "دبل",
+                        "expectImg":  "images/products/e23a59f8-819a-4445-b0ba-de5baf7446d2.webp",
+                        "name":  "ملوح دبل",
+                        "description":  "خبز الملوح اليمني بحجم مضاعف، يُحضر يدوياً من طبقات العجين المورق والممسوح بالسمن ، ويُخبز في التنور الحار ليقدم مقرمشاً ودافئاً ومثالياً للمشاركة بجانب مختلف الوجبات.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/519da4ee-1122-4352-a6ac-4bafefe6ee18.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "slt-gbn",
+                        "expectName":  "سلطة جبن كبير",
+                        "expectImg":  "images/products/e9d0fcd3-badb-46c1-b75e-18fae42cc5d8.webp",
+                        "name":  "سلطة جبن",
+                        "description":  "Fresh salad topped with cheese",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1dadda16-71f3-4bcc-a36b-a616d8afa72e.webp",
+                        "tier":  "B2"
+                    },
+                    {
+                        "slug":  "smk-knaad",
+                        "expectName":  "كيلو سمك كنعد",
+                        "expectImg":  "images/products/c29451ab-4cdc-42bd-9242-8d748e7da1ca.webp",
+                        "name":  "كيلو سمك كنعد",
+                        "description":  "طبق بحري فاخر يُحضر على الطريقة اليمنية التقليدية، يتكون من قطع سمك الكنعد الطازجة المطهوة بعناية هادراً وساخناً يغلي بالنكهة.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f44d9e31-876a-40ce-bc06-d9735903a24f.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "smk-slmon",
+                        "expectName":  "كيلو سمك سلمون",
+                        "expectImg":  "images/products/fbac386f-2157-4b59-b8d8-6ab4c952ef5f.webp",
+                        "name":  "كيلو سمك سلمون",
+                        "description":  "سمك السلمون الفاخر، تُتبل بخلطة البهارات التقليدية وتُشوى بعناية لتكتسب نكهة التدخين الأصيلة، مع الحفاظ على طراوة لحمها الغني من الداخل.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/0bb467ca-7d4b-43b8-a400-f884db93f6bf.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "lhm-mdghot",
+                        "expectName":  "لحم مضغوط",
+                        "expectImg":  "images/products/73da4d1e-939a-4510-a5e4-f8d97acae21d.webp",
+                        "name":  "مضغوط لحم",
+                        "description":  "مضغوط لحم بقطع لحم طرية ومستوية، مع رز متشرب بالبهارات والنكهات، وجبة دسمة بطعم شعبي أصيل.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f9285469-e93c-4378-89d1-6b849f09c770.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "shys-tok",
+                        "expectName":  "شيش طوق",
+                        "expectImg":  "images/products/bc9f0dee-8223-4b6f-abfd-5f21141a6dfd.webp",
+                        "name":  "شيش طاووق",
+                        "description":  "شيش طاووق — مشاوي على الفحم متبَّلة بالبهارات اليمنية وتُقدَّم مع الخبز والصوص.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/9fed8337-d719-4f86-9b08-ff3e01f457ba.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "aasyr-kotyl-tbkat-sghyr",
+                        "expectName":  "عصير كوتيل طبقات",
+                        "expectImg":  "images/products/9369be3d-a7e4-4bc5-b5ef-384fd49c01b2.webp",
+                        "name":  "كوكتيل طبقات",
+                        "description":  "كوكتيل طبقات — عصير طبيعي 100% يُعصر عند الطلب بدون سكر مضاف.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/61fb46bd-0662-4d0d-a969-548126aaed76.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "aasyr-afokado-sghyr",
+                        "expectName":  "عصير افوكادو",
+                        "expectImg":  "images/products/54c00425-cd86-4c1b-bc1c-c029c1cfe7d7.webp",
+                        "name":  "افكادو",
+                        "description":  "عصير منعش يجمع بين قوام الأفوكادو الكريمي الكثيف ونكهة الكيوي الطازجة والحامضة، ليُقدم بارداً ويمنحك توازناً مثالياً بين الحلاوة والانتعاش.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4c8a2536-e917-462b-8347-c9c7c18e6840.webp",
+                        "tier":  "C"
+                    },
+                    {
+                        "slug":  "shn-shmam",
+                        "expectName":  "صحن شمام وسط",
+                        "expectImg":  "images/products/09931559-63f9-4155-88ed-9876e67064ee.webp",
+                        "name":  "صحن شمام",
+                        "description":  "صحن شمام — عصير طبيعي 100% يُعصر عند الطلب بدون سكر مضاف.",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/fa7f6999-2f3d-47f8-abd7-1383255b1964.webp",
+                        "tier":  "C"
+                    }
+                ],
+    "inserts":  [
+                    {
+                        "name":  "فاصولياء ناشف",
+                        "description":  "فاصوليا ناشفة مطبوخة بنكهة غنية وتتبيلة شهية، بقوام طري ومذاق لذيذ.",
+                        "price":  10,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/205c68ca-b65e-4af8-8eb4-f2f79945b35d.webp",
+                        "slugHint":  "205c68ca-b65e-4af8-8eb4-f2f79945b35d"
+                    },
+                    {
+                        "name":  "بازيلاء بيض",
+                        "description":  "بازيلاء بالبيض مع حبات البازيلاء الطرية والبيض والطماطم، مطبوخة بالبهارات لتجمع بين الطعم الشعبي والنكهة اللذيذة.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/3cad892e-8dfa-4d15-b582-053a9d3be2d2.webp",
+                        "slugHint":  "3cad892e-8dfa-4d15-b582-053a9d3be2d2"
+                    },
+                    {
+                        "name":  "بازيلاء لحم",
+                        "description":  "بازيلاء باللحم مع حبات البازيلاء الطرية وقطع اللحم، مطبوخة بصلصة الطماطم والبهارات لنكهة بيتية غنية ولذيذة.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4c87e043-64db-4d3a-986f-6f898b59ca0e.webp",
+                        "slugHint":  "4c87e043-64db-4d3a-986f-6f898b59ca0e"
+                    },
+                    {
+                        "name":  "فاصولياء تونة",
+                        "description":  "فاصولياء بالتونة مع الفاصولياء الطرية وقطع التونة، مطبوخة بالطماطم والبصل والبهارات لنكهة شعبية غنية ولذيذة.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  null,
+                        "slugHint":  null
+                    },
+                    {
+                        "name":  "تونة جبن سايل",
+                        "description":  "تونة ممزوجة بالجبن السائل الكريمي مع الطماطم والبهارات، خلطة غنية وناعمة تجمع بين الطعم البحري والجبن الشهي.",
+                        "price":  15,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/6f5ce50b-ff8e-4b93-8632-372f3a185c88.webp",
+                        "slugHint":  "6f5ce50b-ff8e-4b93-8632-372f3a185c88"
+                    },
+                    {
+                        "name":  "تونة جبن شيدر",
+                        "description":  "تونة مع جبن الشيدر الذائب، ممزوجة بالطماطم والبصل والبهارات، خلطة شهية تجمع طعم التونة مع غنى الجبن.",
+                        "price":  15,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/60a3a6d3-8069-4cd9-be90-f9cb06087441.webp",
+                        "slugHint":  "60a3a6d3-8069-4cd9-be90-f9cb06087441"
+                    },
+                    {
+                        "name":  "شكشوكة",
+                        "description":  "شكشوكة بالبيض والطماطم والبصل مع خلطة من البهارات، مطبوخة حتى تتجانس النكهات، بطعم شعبي لذيذ يفتح النفس.",
+                        "price":  10,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/9bc44304-0da8-4b43-97f0-e5755aea1374.webp",
+                        "slugHint":  "9bc44304-0da8-4b43-97f0-e5755aea1374"
+                    },
+                    {
+                        "name":  "عدس فول",
+                        "description":  "عدس وفول مطبوخان مع الطماطم والبصل والبهارات، خلطة شعبية تجمع بين القوام الغني والطعم الدافئ والمشبع.",
+                        "price":  9,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7073a65f-94f6-4d70-9743-6b6ab910c649.webp",
+                        "slugHint":  "7073a65f-94f6-4d70-9743-6b6ab910c649"
+                    },
+                    {
+                        "name":  "عدس لحم",
+                        "description":  "عدس باللحم مع قطع لحم طرية وعدس مطبوخ بالطماطم والبصل والبهارات، مزيج شعبي غني ومشبع بطعم لذيذ.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/15f75237-a4f4-4391-965b-757043b13195.webp",
+                        "slugHint":  "15f75237-a4f4-4391-965b-757043b13195"
+                    },
+                    {
+                        "name":  "فاصولياء بزاليا تونة",
+                        "description":  "فاصولياء وبازيلاء مع قطع التونة، مطبوخة بالطماطم والبصل والبهارات، مزيج غني بالنكهات وطعم شعبي يشهي.",
+                        "price":  13,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/40b2bbb6-e30c-44b1-ac75-5ba840f774c1.webp",
+                        "slugHint":  "40b2bbb6-e30c-44b1-ac75-5ba840f774c1"
+                    },
+                    {
+                        "name":  "فاصولياء بيضاء",
+                        "description":  "فاصولياء بيضاء مطبوخة بصلصة الطماطم والبصل والبهارات، بقوام كريمي ونكهة بيتية غنية تشهي مع الرز أو الخبز.",
+                        "price":  10,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/b8ac34d3-bfd6-4c78-922e-da87e3b87ff9.webp",
+                        "slugHint":  "b8ac34d3-bfd6-4c78-922e-da87e3b87ff9"
+                    },
+                    {
+                        "name":  "فاصوليا حمراء",
+                        "description":  "فاصوليا حمراء مطبوخة بصلصة الطماطم والبصل والبهارات، بقوام طري ونكهة شعبية غنية، لذيذة مع الخبز أو الرز.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ee213443-fae8-47e6-b529-3eb58b491312.webp",
+                        "slugHint":  "ee213443-fae8-47e6-b529-3eb58b491312"
+                    },
+                    {
+                        "name":  "فول بيض",
+                        "description":  "فول ساخن ممزوج بالبيض والطماطم والبهارات، بطعم شعبي غني وقوام لذيذ يخلي فطورك أطيب.",
+                        "price":  12,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/00ed31cc-16ec-49fa-b83e-716875bf7614.webp",
+                        "slugHint":  "00ed31cc-16ec-49fa-b83e-716875bf7614"
+                    },
+                    {
+                        "name":  "فول طاوة",
+                        "description":  "فول طاوة ساخن، مطبوخ على الصاج مع الطماطم والبصل والبهارات، بنكهة شعبية مميزة وطعم غني يفتح النفس.",
+                        "price":  9,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/cc6dcbf0-b16a-4bc6-86d6-aeb7bee724a7.webp",
+                        "slugHint":  "cc6dcbf0-b16a-4bc6-86d6-aeb7bee724a7"
+                    },
+                    {
+                        "name":  "فول مخصوص (فخار)",
+                        "description":  "فول مخصوص (فخار) — طبق من فطور مأرب الشعبي، يُحضَّر طازجاً كل صباح بمكونات بلدية ويُقدَّم ساخناً مع خبز التنور.",
+                        "price":  9,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/3d8574e8-e8ba-447a-a6e7-ea87b1ddbdb8.webp",
+                        "slugHint":  "3d8574e8-e8ba-447a-a6e7-ea87b1ddbdb8"
+                    },
+                    {
+                        "name":  "كبدة جبن سائل",
+                        "description":  "كبدة طرية مطبوخة بالبهارات مع الجبن السائل الكريمي، مزيج شهي يجمع النكهة الشعبية والطعم الغني.",
+                        "price":  18,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/bd1e9e2e-0d1b-4a80-9ecf-012005c2ac17.webp",
+                        "slugHint":  "bd1e9e2e-0d1b-4a80-9ecf-012005c2ac17"
+                    },
+                    {
+                        "name":  "كبدة جبن شيدر",
+                        "description":  "كبدة طرية مطبوخة بالبهارات مع جبن الشيدر الذائب، خلطة شهية تجمع نكهة الكبدة الشعبية وغنى الجبن.",
+                        "price":  18,
+                        "categoryName":  "الفطور",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/da4338bf-32ad-4f89-bbd1-2703cf9f80af.webp",
+                        "slugHint":  "da4338bf-32ad-4f89-bbd1-2703cf9f80af"
+                    },
+                    {
+                        "name":  "عقدة دجاج شيباني",
+                        "description":  "عقدة دجاج شيباني بقطع الدجاج الطرية والبطاطس والخضار، مطبوخة بخلطة بهارات مميزة تعطيها نكهة شعبية غنية.",
+                        "price":  13,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/9db58991-601b-4043-bf0c-b61c8fb8d400.webp",
+                        "slugHint":  "9db58991-601b-4043-bf0c-b61c8fb8d400"
+                    },
+                    {
+                        "name":  "فحسة برمة",
+                        "description":  "فحسة لحم تُطبخ على الطريقة الشعبية في البرمة، حارة وغنية بالنكهة، بطعم يمني أصيل يعجب عشاق الأكلات الشعبية.",
+                        "price":  65,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/959eadb6-e32e-461c-8b84-12418033b542.webp",
+                        "slugHint":  "959eadb6-e32e-461c-8b84-12418033b542"
+                    },
+                    {
+                        "name":  "رز بخاري",
+                        "description":  "رز بخاري حبة حبة، مطبوخ بالجزر والبهارات العطرية، بنكهة غنية وطعم شعبي لذيذ يفتح النفس.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/59a4dd88-3e53-48c8-be41-bd687d849ec2.webp",
+                        "slugHint":  "59a4dd88-3e53-48c8-be41-bd687d849ec2"
+                    },
+                    {
+                        "name":  "سلتة مع فحسة",
+                        "description":  "سلتة صنعانية ساخنة مع فحسة لحم طرية، مزيج من المرق والحلبة والتوابل اليمنية، بطعم أصيل يجمع ألذ الأكلات الشعبية.",
+                        "price":  25,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/f6fc5d01-f192-4815-bae4-4f9bbef872b9.webp",
+                        "slugHint":  "f6fc5d01-f192-4815-bae4-4f9bbef872b9"
+                    },
+                    {
+                        "name":  "بامية بالدجاج",
+                        "description":  "بامية بالدجاج، بامية طرية مع قطع الدجاج وصلصة الطماطم والبهارات، مطبوخة على نار هادئة بطعم بيتي لذيذ.",
+                        "price":  14,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/777604da-ba86-4051-a7e9-6910d9b24e0a.webp",
+                        "slugHint":  "777604da-ba86-4051-a7e9-6910d9b24e0a"
+                    },
+                    {
+                        "name":  "حلبة",
+                        "description":  "",
+                        "price":  3,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/55907ce7-7b81-4472-b0f1-065785a9d1ae.webp",
+                        "slugHint":  "55907ce7-7b81-4472-b0f1-065785a9d1ae"
+                    },
+                    {
+                        "name":  "رز بشاور",
+                        "description":  "أرز بشاور فاخر طويل الحبة، مطبوخ بعناية ليأتي نثرياً، خفيفاً، ومشبعاً بنكهة السمن والبهارات العطرية، ليكون الرفيق المثالي لكل وجبة.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/313a06e6-ae20-420f-9528-936eb801c6ed.webp",
+                        "slugHint":  "313a06e6-ae20-420f-9528-936eb801c6ed"
+                    },
+                    {
+                        "name":  "زربيان سمك",
+                        "description":  "زربيان سمك بقطع سمك شهية ورز متشرب بالبهارات والخلطة المميزة، يجمع بين نكهة البحر والطعم الشعبي الأصيل.",
+                        "price":  27,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/85680859-a1f2-4231-a52e-5cd544bb7365.webp",
+                        "slugHint":  "85680859-a1f2-4231-a52e-5cd544bb7365"
+                    },
+                    {
+                        "name":  "سلتة تونة",
+                        "description":  "سلتة تونة ساخنة، ممزوجة بالخضار والتوابل اليمنية، و. تونا مطهوة في مقلاة الفخار الحجرية التقليدية مع البصل والطماطم والفلفل بلمسة يمنية حارة.",
+                        "price":  23,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/adc14266-b08b-4bda-b3d6-dd679181e305.webp",
+                        "slugHint":  "adc14266-b08b-4bda-b3d6-dd679181e305"
+                    },
+                    {
+                        "name":  "سلتة خضار",
+                        "description":  "سلتة خضار ساخنة، بمزيج من الخضار الطازجة والتوابل اليمنية، تُقدّم بفورانها ونكهتها الشعبية الأصيلة اللي تفتح النفس.",
+                        "price":  15,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/768509f4-2eb8-4174-9438-cf15b06e6dd8.webp",
+                        "slugHint":  "768509f4-2eb8-4174-9438-cf15b06e6dd8"
+                    },
+                    {
+                        "name":  "سلتة صنعاني",
+                        "description":  "طبق يمني شعبي عريق، يتكون من مرق و اللحم المسبك مع الخضار المشكلة والمطهوة داخل المدرة الساخنة، وتُغطى بطبقة كثيفة من الحلبة المخفوقة والسحاوق، ليُقدم يفور بالنكهة الأصيلة بجانب خبز التنور.",
+                        "price":  17,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e6573376-5415-4ef9-9d5b-713fe7a3f4ca.webp",
+                        "slugHint":  "e6573376-5415-4ef9-9d5b-713fe7a3f4ca"
+                    },
+                    {
+                        "name":  "شفوت",
+                        "description":  "طبق يمني رمضاني أصيل، يتكون من رقاق اللحوح الطري المغمس باللبن المتبل بالثوم والكزبرة والنعناع (الحقين)، ويُزين برشة من الكبزرة الطازجة ليقدم بارداً ومنعشاً كفاتح شهية مثالي.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/ac19ff9d-1dca-49e2-a787-280b93ee3df9.webp",
+                        "slugHint":  "ac19ff9d-1dca-49e2-a787-280b93ee3df9"
+                    },
+                    {
+                        "name":  "عصيد مع العسل",
+                        "description":  "عصيد طري ودافئ، يُقدّم مع العسل بطعمه الحلو وقوامه الغني، وجبة شعبية لذيذة تجمع البساطة والذوق الأصيل.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/339d4fa4-3873-4426-abd9-b6912a74b159.webp",
+                        "slugHint":  "339d4fa4-3873-4426-abd9-b6912a74b159"
+                    },
+                    {
+                        "name":  "عصيد مع المرق",
+                        "description":  "طبق يمني شعبي عريق، يتكون من العصيد مع المرق الساخن المسبك وتضاف له السحاوق، ليمنحك وجبة دافئة ومشبعة تفور بالنكهة الأصيلة.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1242ffad-583b-48df-b8db-03af85c9f76e.webp",
+                        "slugHint":  "1242ffad-583b-48df-b8db-03af85c9f76e"
+                    },
+                    {
+                        "name":  "عقدة دجاج",
+                        "description":  "قطع دجاج طرية مطهوة في مرق غني بالبهارات اليمنية والخضروات المشكلة.",
+                        "price":  13,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/2cfde708-00ac-4338-8949-4a38223678d2.webp",
+                        "slugHint":  "2cfde708-00ac-4338-8949-4a38223678d2"
+                    },
+                    {
+                        "name":  "فتة لحم",
+                        "description":  "قطع من الخبز مشبعة بالمرق، تقدم مع قطع لحم الغنم الطرية والمطهوة بعناية.",
+                        "price":  65,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/de0fe61e-61d2-4075-98a0-27583b087593.webp",
+                        "slugHint":  "de0fe61e-61d2-4075-98a0-27583b087593"
+                    },
+                    {
+                        "name":  "فتة مرق",
+                        "description":  "فتة خبز طري متشرّب بالمرق الساخن والبهارات، بقوام غني ونكهة شعبية أصيلة تعطيك طعمًا يفتح النفس.",
+                        "price":  8,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/63831811-763d-4237-8b63-9bc6440482f3.webp",
+                        "slugHint":  "63831811-763d-4237-8b63-9bc6440482f3"
+                    },
+                    {
+                        "name":  "فتة مرق مخصوص",
+                        "description":  "فتة خبز طري متشرّب بالمرق الغني، تعلوها رشة لحم شهية تضيف لها نكهة مميزة وطعم شعبي أصيل.",
+                        "price":  15,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/a1620c40-44b7-4e51-9a98-b1555d4d4ec3.webp",
+                        "slugHint":  "a1620c40-44b7-4e51-9a98-b1555d4d4ec3"
+                    },
+                    {
+                        "name":  "فحسة غويزي",
+                        "description":  "فحسة غويزي بلحم مطبوخ حتى يطرى، مع المرق والتوابل اليمنية الأصيلة، بطعم شعبي غني ونكهة تفتح النفس.",
+                        "price":  25,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4b617baa-760d-4336-9fc6-23b10c1f5062.webp",
+                        "slugHint":  "4b617baa-760d-4336-9fc6-23b10c1f5062"
+                    },
+                    {
+                        "name":  "قلابة سمك",
+                        "description":  "قلابة سمك شهية، بقطع السمك الطرية مع الطماطم والبصل والبهارات، مطبوخة على الطريقة الشعبية بنكهة غنية ولذيذة.",
+                        "price":  25,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/644b84fa-3dcf-4878-9477-87855d274a11.webp",
+                        "slugHint":  "644b84fa-3dcf-4878-9477-87855d274a11"
+                    },
+                    {
+                        "name":  "لحوح سادة",
+                        "description":  "Traditional soft, spongy Yemeni flatbread.",
+                        "price":  6,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/0412f9c1-b753-4c36-a0c7-9b1d35f44ad7.webp",
+                        "slugHint":  "0412f9c1-b753-4c36-a0c7-9b1d35f44ad7"
+                    },
+                    {
+                        "name":  "مرق",
+                        "description":  "مرق ساخن بنكهة البهارات والتوابل الشعبية، مطبوخ بعناية ليمنحك طعمًا غنيًا ودافئًا يكمل وجبتك.",
+                        "price":  2,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/858b761d-a8aa-4929-8b0c-148a9f95baf7.webp",
+                        "slugHint":  "858b761d-a8aa-4929-8b0c-148a9f95baf7"
+                    },
+                    {
+                        "name":  "مرقوق دجاج",
+                        "description":  "مرقوق دجاج بالعجين الطري وقطع الدجاج والخضار، مطبوخ بمرق غني بالبهارات والنكهات الشعبية، وجبة دافئة ومشبعة.",
+                        "price":  15,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/86448376-e088-4cd3-9816-1e97ae86e44c.webp",
+                        "slugHint":  "86448376-e088-4cd3-9816-1e97ae86e44c"
+                    },
+                    {
+                        "name":  "مرقوق لحم",
+                        "description":  "مرقوق لحم بالعجين الطري وقطع اللحم والخضار، مطبوخ بمرق غني بالبهارات حتى تتجانس النكهات ويطلع طعمه شعبي أصيل.",
+                        "price":  30,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7d2cff81-5ca4-4adb-9621-29c12695213f.webp",
+                        "slugHint":  "7d2cff81-5ca4-4adb-9621-29c12695213f"
+                    },
+                    {
+                        "name":  "مكرونة",
+                        "description":  "مكرونة لذيذة بصوص غني وتتبيلة مميزة، مطبوخة بعناية لتجمع بين الطعم الشهي والنكهة اللي تحبها.",
+                        "price":  7,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/49ce4f69-98f9-4014-92b9-a31868776d48.webp",
+                        "slugHint":  "49ce4f69-98f9-4014-92b9-a31868776d48"
+                    },
+                    {
+                        "name":  "ملوخية بالدجاج",
+                        "description":  "ملوخية بالدجاج مع قطع دجاج طرية وثوم وكزبرة، مطبوخة بمرق غني وتوابل تضيف لها نكهة بيتية لذيذة.",
+                        "price":  14,
+                        "categoryName":  "الغداء",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/0894f707-1646-4332-ac1b-26afa71870e2.webp",
+                        "slugHint":  "0894f707-1646-4332-ac1b-26afa71870e2"
+                    },
+                    {
+                        "name":  "عريكة دبل كاجو",
+                        "description":  "عريكة ساخنة غنية بالسمن والعسل، مزينة بكمية مضاعفة من الكاجو ، بطعم حلو وقوام شهي.",
+                        "price":  25,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1429b36d-85cb-4759-8a3e-b2905db5ec5d.webp",
+                        "slugHint":  "1429b36d-85cb-4759-8a3e-b2905db5ec5d"
+                    },
+                    {
+                        "name":  "كنافة نوتيلا",
+                        "description":  "كنافة ذهبية ومقرمشة، محشوة بالنوتيلا الغنية بالشوكولاتة، تجمع بين القرمشة والحشوة الكريمية في كل لقمة.",
+                        "price":  10,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7237f82c-cdbd-4e6a-9d4c-558b4df8d71c.webp",
+                        "slugHint":  "7237f82c-cdbd-4e6a-9d4c-558b4df8d71c"
+                    },
+                    {
+                        "name":  "معصوب ملكي دبل",
+                        "description":  "طبق يمني شعبي عريق ومغذي، يُحضر من خبز الدافئ المفروم بعناية والممزوج بالموز والتمر والسمن ، وتُزين بدبل قشطة الطرية والعسل الفاخر، ليمنحك قواماً غنياً ونكهة دافئة مليئة بالطاقة",
+                        "price":  21,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/4a036a41-5dc2-4f3d-822d-bfab900bb88d.webp",
+                        "slugHint":  "4a036a41-5dc2-4f3d-822d-bfab900bb88d"
+                    },
+                    {
+                        "name":  "كنافة قشطة",
+                        "description":  "حلوى شرقية عريقة، تتكون من شعيرية الكنافة المقرمشة والذهبية المحشوة بالقشطة الغنية، تُسقى بالشيرة الدافئة وتُزين بالفستق لتمنحك قرمشة وطعماً ساحراً في كل لقمة.",
+                        "price":  10,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/942fcf42-67cd-4455-933a-b0e152c5447e.webp",
+                        "slugHint":  "942fcf42-67cd-4455-933a-b0e152c5447e"
+                    },
+                    {
+                        "name":  "معصوب مارب",
+                        "description":  "طبق يمني شعبي عريق ومغذي، يُحضّر من خبز دافئ مفروم بعناية وممزوج بالموز والتمر والسمن ، ويُزيّن بالقشطة الطرية والعسل الطبيعي الفاخر والمكسرات والجلجل، ليمنحك قوامًا غنيًا ونكهة دافئة لذيذة.",
+                        "price":  24,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/c13af067-2ec2-4f4e-9ae6-651ce8f72df4.webp",
+                        "slugHint":  "c13af067-2ec2-4f4e-9ae6-651ce8f72df4"
+                    },
+                    {
+                        "name":  "عريكة دبل شرائح",
+                        "description":  "عريكة دبل شرائح — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "price":  25,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/307104cb-6242-4498-90bf-b1c3e1c99e40.webp",
+                        "slugHint":  "307104cb-6242-4498-90bf-b1c3e1c99e40"
+                    },
+                    {
+                        "name":  "عريكة كاجو",
+                        "description":  "خبز- تمر - قشطة - حليب مكثف - كاجو",
+                        "price":  21,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/039508a3-8e77-43d5-b76d-5cbc63744a77.webp",
+                        "slugHint":  "039508a3-8e77-43d5-b76d-5cbc63744a77"
+                    },
+                    {
+                        "name":  "فتة قشطة",
+                        "description":  "خبزنا المفروم الخاص مع تمر مفروم وسمن وقشطة",
+                        "price":  10,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/85d9a044-5adb-40f0-8faf-6a6df70af0da.webp",
+                        "slugHint":  "85d9a044-5adb-40f0-8faf-6a6df70af0da"
+                    },
+                    {
+                        "name":  "فتة قشطة عسل",
+                        "description":  "فتة قشطة عسل — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "price":  13,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/7506a7dc-929e-4d67-b886-7d5771dc4d52.webp",
+                        "slugHint":  "7506a7dc-929e-4d67-b886-7d5771dc4d52"
+                    },
+                    {
+                        "name":  "كنافة بستاشيو",
+                        "description":  "كنافة بستاشيو — من العريكة والمعصوب على الطريقة المأربية، مزيج الموز والعسل والسمن البلدي.",
+                        "price":  11,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/cca5a57a-d014-4427-aff1-67d581fcb72d.webp",
+                        "slugHint":  "cca5a57a-d014-4427-aff1-67d581fcb72d"
+                    },
+                    {
+                        "name":  "مرسى",
+                        "description":  "خبز مفتت وممزوج بالتمر والعسل ومغطى بالسمن الطبيعي.",
+                        "price":  11,
+                        "categoryName":  "العريكة والمعصوب",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/daf776c0-8295-4645-876e-0903b757e739.webp",
+                        "slugHint":  "daf776c0-8295-4645-876e-0903b757e739"
+                    },
+                    {
+                        "name":  "مطبق جبن شيدر",
+                        "description":  "مطبق جبن شيدر — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  8,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/bc36f268-023d-450d-962b-a570aa2114f7.webp",
+                        "slugHint":  "bc36f268-023d-450d-962b-a570aa2114f7"
+                    },
+                    {
+                        "name":  "مطبق جبن شيدر مع خضار",
+                        "description":  "مطبق جبن شيدر مع خضار — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  8,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/9daee4d1-d419-490e-97c8-a551dcd593a0.webp",
+                        "slugHint":  "9daee4d1-d419-490e-97c8-a551dcd593a0"
+                    },
+                    {
+                        "name":  "مطبق موز حلو",
+                        "description":  "مطبق موز حلو — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  7,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/b83d0478-764d-4153-8a06-1fec7cf10b56.webp",
+                        "slugHint":  "b83d0478-764d-4153-8a06-1fec7cf10b56"
+                    },
+                    {
+                        "name":  "مطبق مالح دبل",
+                        "description":  "مطبق مالح دبل — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  9,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/64f1153f-f111-4091-ae64-acde4ec4a4d5.webp",
+                        "slugHint":  "64f1153f-f111-4091-ae64-acde4ec4a4d5"
+                    },
+                    {
+                        "name":  "مطبق جبن سايل",
+                        "description":  "مطبق جبن سايل — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  8,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/5efc05a1-8c24-4561-bdcd-9be1f2dd8f34.webp",
+                        "slugHint":  "5efc05a1-8c24-4561-bdcd-9be1f2dd8f34"
+                    },
+                    {
+                        "name":  "مطبق جبن مالح مع خضار",
+                        "description":  "مطبق جبن مالح مع خضار — مطبق مأربي رقيق محشو طازجاً ويُقدَّم ساخناً.",
+                        "price":  8,
+                        "categoryName":  "مطبق",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/77c90292-7211-4d17-a630-48f1c6e79412.webp",
+                        "slugHint":  "77c90292-7211-4d17-a630-48f1c6e79412"
+                    },
+                    {
+                        "name":  "بيبسي",
+                        "description":  "بيبسي — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  3,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1a79f6e1-6702-4844-9967-c2bba37cfbc9.webp",
+                        "slugHint":  "1a79f6e1-6702-4844-9967-c2bba37cfbc9"
+                    },
+                    {
+                        "name":  "ماء",
+                        "description":  "ماء — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  0.5,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d68e550c-b149-496f-b4c1-1bfca914da62.webp",
+                        "slugHint":  "d68e550c-b149-496f-b4c1-1bfca914da62"
+                    },
+                    {
+                        "name":  "حليب عدني",
+                        "description":  "حليب عدني — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  2,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/6753d8f3-1298-4a56-ad26-809d9257fdbe.webp",
+                        "slugHint":  "6753d8f3-1298-4a56-ad26-809d9257fdbe"
+                    },
+                    {
+                        "name":  "لبن مراعي",
+                        "description":  "لبن مراعي — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  3,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/8ca8e7f8-4a2d-47de-8659-92ca2cfd180e.webp",
+                        "slugHint":  "8ca8e7f8-4a2d-47de-8659-92ca2cfd180e"
+                    },
+                    {
+                        "name":  "لبن كبير",
+                        "description":  "لبن كبير — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  12,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/444d6cdc-f541-45e2-9643-f9b41a506b95.webp",
+                        "slugHint":  "444d6cdc-f541-45e2-9643-f9b41a506b95"
+                    },
+                    {
+                        "name":  "لبن وسط",
+                        "description":  "لبن وسط — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  3,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/905bc408-1123-4b8c-9a1d-675d538829af.webp",
+                        "slugHint":  "905bc408-1123-4b8c-9a1d-675d538829af"
+                    },
+                    {
+                        "name":  "زبادي",
+                        "description":  "زبادي — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  2,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/00e83bce-afbf-4d90-bcd2-94b30e395a83.webp",
+                        "slugHint":  "00e83bce-afbf-4d90-bcd2-94b30e395a83"
+                    },
+                    {
+                        "name":  "كافي حليب",
+                        "description":  "كافي حليب — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  3,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/929cd9ec-dd2f-4323-895d-4f06e5b6d23a.webp",
+                        "slugHint":  "929cd9ec-dd2f-4323-895d-4f06e5b6d23a"
+                    },
+                    {
+                        "name":  "بيبسي عائلي",
+                        "description":  "بيبسي عائلي — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  10,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/e27c23b4-ed93-4275-b133-15d513ebafb2.webp",
+                        "slugHint":  "e27c23b4-ed93-4275-b133-15d513ebafb2"
+                    },
+                    {
+                        "name":  "بيبسي وسط",
+                        "description":  "بيبسي وسط — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  5,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d3ffc894-df58-434c-badb-e538aedc80bc.webp",
+                        "slugHint":  "d3ffc894-df58-434c-badb-e538aedc80bc"
+                    },
+                    {
+                        "name":  "كافي",
+                        "description":  "كافي — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  2,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1dcf4e34-7c13-40b1-a616-0f03849666aa.webp",
+                        "slugHint":  "1dcf4e34-7c13-40b1-a616-0f03849666aa"
+                    },
+                    {
+                        "name":  "لبن القرية",
+                        "description":  "لبن القرية — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  3,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/d9726971-c9c0-4810-83dc-be9e4028bd38.webp",
+                        "slugHint":  "d9726971-c9c0-4810-83dc-be9e4028bd38"
+                    },
+                    {
+                        "name":  "لبن صغير",
+                        "description":  "لبن صغير — مشروب منعش يُقدَّم بارداً مع وجباتك.",
+                        "price":  2,
+                        "categoryName":  "المشروبات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/fcda710c-c421-41f4-91f7-25b77727bb8f.webp",
+                        "slugHint":  "fcda710c-c421-41f4-91f7-25b77727bb8f"
+                    },
+                    {
+                        "name":  "كوكتيل",
+                        "description":  "كوكتيل — عصير طبيعي 100% يُعصر عند الطلب بدون سكر مضاف.",
+                        "price":  8,
+                        "categoryName":  "عصائر",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/b4d9904f-91db-489c-83ac-1415c123a7b3.webp",
+                        "slugHint":  "b4d9904f-91db-489c-83ac-1415c123a7b3"
+                    },
+                    {
+                        "name":  "ليمون",
+                        "description":  "عصير صيفي كلاسيكي من حبات الليمون الطازجة، يتميز بنكهته الحامضة المنعشة وحلاوته المتوازنة، يُقدم بارداً ليمنحك جرعة فورية من الإنعاش وتجديد الطاقة.",
+                        "price":  8,
+                        "categoryName":  "عصائر",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/258908ef-817c-419c-a49b-998122d6b3c6.webp",
+                        "slugHint":  "258908ef-817c-419c-a49b-998122d6b3c6"
+                    },
+                    {
+                        "name":  "ملوح سمن عسل",
+                        "description":  "ملوح سمن عسل — مخبوز في التنور البلدي ويُقدَّم ساخناً.",
+                        "price":  2,
+                        "categoryName":  "الخبز والتميس",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1f8842ab-c2b9-4a44-97e2-951255532c49.webp",
+                        "slugHint":  "1f8842ab-c2b9-4a44-97e2-951255532c49"
+                    },
+                    {
+                        "name":  "رطب قشطة عسل",
+                        "description":  "رطب قشطة عسل — مخبوز في التنور البلدي ويُقدَّم ساخناً.",
+                        "price":  11,
+                        "categoryName":  "الخبز والتميس",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/9a8fbee4-27f6-4061-aea7-f0f79e4b3e43.webp",
+                        "slugHint":  "9a8fbee4-27f6-4061-aea7-f0f79e4b3e43"
+                    },
+                    {
+                        "name":  "سلطة احمر",
+                        "description":  "سلطة احمر — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "price":  5,
+                        "categoryName":  "المقبلات والسلطات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/156b20b1-951f-4a1d-9f87-bac8b2c7991b.webp",
+                        "slugHint":  "156b20b1-951f-4a1d-9f87-bac8b2c7991b"
+                    },
+                    {
+                        "name":  "سلطة اخضر",
+                        "description":  "سلطة اخضر — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "price":  5,
+                        "categoryName":  "المقبلات والسلطات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/0e6e2238-9afe-4c57-9397-c4a5d928d719.webp",
+                        "slugHint":  "0e6e2238-9afe-4c57-9397-c4a5d928d719"
+                    },
+                    {
+                        "name":  "متبل",
+                        "description":  "مقبلات شامية كلاسيكية ناعمة، تتكون من الباذنجان المشوي والمهروس الممزوج بالطحينة الغنية، اللبنة، وعصير الليمون، وتُقدم باردة ومزينة بزيت الزيتون البكر لتعطيك طعماً كريمياً غنياً.",
+                        "price":  8,
+                        "categoryName":  "المقبلات والسلطات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/1ee19fcb-4606-4f17-9544-bd96d908fb43.webp",
+                        "slugHint":  "1ee19fcb-4606-4f17-9544-bd96d908fb43"
+                    },
+                    {
+                        "name":  "مقبلات",
+                        "description":  "مقبلات — من المقبلات الطازجة، تُحضَّر يومياً من خضار موسمي.",
+                        "price":  14,
+                        "categoryName":  "المقبلات والسلطات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/421391e3-783d-44f2-b050-8ec7542b6e68.webp",
+                        "slugHint":  "421391e3-783d-44f2-b050-8ec7542b6e68"
+                    },
+                    {
+                        "name":  "مشويات مشكل",
+                        "description":  "طبق مشكل مشاوي يأتيك بحجم مثالي للمشاركة، يضم تشكيلة غنية من أسياخ كباب اللحم، كباب الدجاج، وأوصال الشيش طاووق المتبلة بخلطتنا الخاصة، مشوية على الفحم لتصلك طرية وساخنة مع الخضار المشوية.",
+                        "price":  30,
+                        "categoryName":  "المشويات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/a50d392e-f21e-4780-b36a-40b24a8e56b8.webp",
+                        "slugHint":  "a50d392e-f21e-4780-b36a-40b24a8e56b8"
+                    },
+                    {
+                        "name":  "مشكل دجاج",
+                        "description":  "مشكل دجاج — مشاوي على الفحم متبَّلة بالبهارات اليمنية وتُقدَّم مع الخبز والصوص.",
+                        "price":  30,
+                        "categoryName":  "المشويات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/54c039e0-d57a-4276-a5d0-997e630e11ee.webp",
+                        "slugHint":  "54c039e0-d57a-4276-a5d0-997e630e11ee"
+                    },
+                    {
+                        "name":  "بطاطس",
+                        "description":  "بطاطس — مشاوي على الفحم متبَّلة بالبهارات اليمنية وتُقدَّم مع الخبز والصوص.",
+                        "price":  8,
+                        "categoryName":  "المشويات",
+                        "imgUrl":  "/uploads/1fef5406-2f8a-41fc-9979-bb8df111bcc5/bcfb022e-3cd2-49d3-9ce6-98b8eeb45f25.webp",
+                        "slugHint":  "bcfb022e-3cd2-49d3-9ce6-98b8eeb45f25"
+                    }
+                ],
+    "newCategories":  [
+                          "المشروبات"
+                      ]
+}
