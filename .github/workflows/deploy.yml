@@ -67,6 +67,8 @@ jobs:
             echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l) storage_public=$(find storage/app/public/images -type f 2>/dev/null | wc -l)"
             echo "IMG_DIAG find sample breakfast image:"
             find /home/u384149813/domains/marbrestaurant.com -name '1771357429_H437WFaq.jpeg' 2>/dev/null | head -5
+            echo "IMG_DIAG find mixed grill image:"
+            find /home/u384149813/domains/marbrestaurant.com -name '1774804686_gAGgUv7F.jpeg' 2>/dev/null | head -5
             echo "IMG_DIAG products dirs:"
             find /home/u384149813/domains/marbrestaurant.com -type d -name products 2>/dev/null | head -10
             mkdir -p ../public_html/images
