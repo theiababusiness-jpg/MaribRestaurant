@@ -11,7 +11,7 @@
         <div class="wa-cart-item">
             <div class="wa-cart-item__media">
                 @if(!empty($item['image_path']))
-                    <img src="{{ asset($item['image_path']) }}" alt="{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}" loading="lazy">
+                    <img src="{{ asset($item['image_path']) }}" alt="{{ FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null) }}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\'><rect width=\'100%25\' height=\'100%25\' fill=\'%23e5dbe5\'/><text x=\'50%25\' y=\'56%25\' font-size=\'52\' text-anchor=\'middle\'>🍽️</text></svg>'">
                 @else
                     <div class="wa-cart-item__placeholder" aria-hidden="true">🍽️</div>
                 @endif

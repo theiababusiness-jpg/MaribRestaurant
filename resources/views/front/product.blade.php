@@ -22,6 +22,7 @@
             alt="{{ FrontLang::t($product->name, $product->name_en ?? $product->name) }}"
             style="width:100%; max-height:280px; object-fit:cover; border-radius:18px; margin:12px 0;"
             loading="lazy"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'280\'><rect width=\'100%25\' height=\'100%25\' fill=\'%23e5dbe5\'/><text x=\'50%25\' y=\'56%25\' font-size=\'72\' text-anchor=\'middle\'>🍽️</text></svg>'"
         >
     @endif
 
