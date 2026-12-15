@@ -51,9 +51,6 @@ jobs:
 
             php artisan engineer:create || true
 
-            echo "== One-off: assign grill category cover to mixed grill product =="
-            php artisan tinker --execute='$p = \App\Models\Product::query()->where("image_path", "images/products/1774804686_gAGgUv7F.jpeg")->first(); if ($p) { $p->update(["image_path" => "images/categories/5ebc6eaa-e6b5-495b-8a00-e7cc813afe8f.webp"]); echo "UPDATED_PRODUCT:".$p->id.PHP_EOL; } else { echo "PRODUCT_NOT_FOUND".PHP_EOL; }'
-
             echo "== Optimize =="
             php artisan optimize:clear
             php artisan optimize
@@ -68,12 +65,6 @@ jobs:
 
             echo "== Restore product images from all server locations =="
             echo "IMG_COUNTS before: public_html=$(find ../public_html/images -type f 2>/dev/null | wc -l) laravel_public=$(find public/images -type f 2>/dev/null | wc -l) repo_root=$(find images -type f 2>/dev/null | wc -l) clone_public=$(find ../public_html/public/images -type f 2>/dev/null | wc -l) storage_public=$(find storage/app/public/images -type f 2>/dev/null | wc -l)"
-            echo "IMG_DIAG find sample breakfast image:"
-            find /home/u384149813/domains/marbrestaurant.com -name '1771357429_H437WFaq.jpeg' 2>/dev/null | head -5
-            echo "IMG_DIAG find mixed grill image:"
-            find /home/u384149813/domains/marbrestaurant.com -name '1774804686_gAGgUv7F.jpeg' 2>/dev/null | head -5
-            echo "IMG_DIAG products dirs:"
-            find /home/u384149813/domains/marbrestaurant.com -type d -name products 2>/dev/null | head -10
             mkdir -p ../public_html/images
             if [ -d ../public_html/public/images ]; then cp -rn ../public_html/public/images/. ../public_html/images/ || true; fi
             if [ -d public/images ]; then cp -rn public/images/. ../public_html/images/ || true; fi
