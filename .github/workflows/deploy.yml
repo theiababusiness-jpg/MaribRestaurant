@@ -52,7 +52,7 @@ jobs:
             php artisan engineer:create || true
 
             echo "== One-off: assign grill category cover to mixed grill product =="
-            php artisan tinker --execute='$p = \App\Models\Product::query()->where("name", "مشكل لحم")->where("price", 120)->first(); if ($p) { $p->update(["image_path" => "images/categories/5ebc6eaa-e6b5-495b-8a00-e7cc813afe8f.webp"]); echo "UPDATED_PRODUCT:".$p->id.PHP_EOL; } else { echo "PRODUCT_NOT_FOUND".PHP_EOL; }'
+            php artisan tinker --execute='$p = \App\Models\Product::query()->where("image_path", "images/products/1774804686_gAGgUv7F.jpeg")->first(); if ($p) { $p->update(["image_path" => "images/categories/5ebc6eaa-e6b5-495b-8a00-e7cc813afe8f.webp"]); echo "UPDATED_PRODUCT:".$p->id.PHP_EOL; } else { echo "PRODUCT_NOT_FOUND".PHP_EOL; }'
 
             echo "== Optimize =="
             php artisan optimize:clear
