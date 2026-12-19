@@ -307,19 +307,50 @@ class CartController extends Controller
         return number_format($this->cartTotal($cart), 2).' '.$this->currencyLabel();
     }
 
-    protected function composeWhatsAppUrl(array $cart, float $total, ?string $orderCode = null): string
+    protected function formatMoney(float $value): string
     {
-        $lines = [FrontLang::t('طلب جديد عبر الموقع', 'New order via website')];
-        $currency = $this->currencyLabel();
+        $formatted = number_format($value, 2);
 
-        if ($orderCode) {
-            $lines[] = FrontLang::t('رقم الطلب', 'Order No.').': '.$orderCode;
+        if (str_ends_with($formatted, '.00')) {
+            $formatted = substr($formatted, 0, -3);
+        } elseif (str_ends_with($formatted, '0')) {
+            $formatted = rtrim(rtrim($formatted, '0'), '.');
         }
 
+        return $formatted;
+    }
+
+    /**
+     * WhatsApp order message in the standard restaurant format:
+     *
+     *   مطاعم مأرب
+     *   نوع الطلب: توصيل
+     *
+     *   • 1× بازيلاء بيض — 12 ريال
+     *   • 1× عدس بيض — 11 ريال
+     *
+     *   الإجمالي: 23 ريال
+     */
+    protected function composeWhatsAppMessage(array $cart, float $total, string $fulfillment = 'pickup'): string
+    {
+        $settings = SiteSettings::current();
+        $siteName = FrontLang::db($settings?->site_name, $settings?->site_name_en)
+            ?: FrontLang::t('مطاعم مأرب', 'Marib Restaurant');
+        $currency = $this->currencyLabel();
+        $typeLabel = $fulfillment === 'delivery'
+            ? FrontLang::t('توصيل', 'Delivery')
+            : FrontLang::t('من المحل', 'Pickup');
+
+        $lines = [
+            $siteName,
+            FrontLang::t('نوع الطلب', 'Order type').': '.$typeLabel,
+            '',
+        ];
+
         foreach ($cart as $item) {
-            $line = '• '.FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null)
-                .' × '.(int) ($item['qty'] ?? 1)
-                .' — '.number_format((float) ($item['final_price'] ?? 0), 2).' '.$currency;
+            $line = '• '.(int) ($item['qty'] ?? 1).'× '
+                .FrontLang::db($item['name'] ?? '', $item['name_en'] ?? null)
+                .' — '.$this->formatMoney((float) ($item['final_price'] ?? 0)).' '.$currency;
 
             $options = collect($item['options'] ?? [])
                 ->map(fn ($option) => FrontLang::db($option['name'] ?? '', $option['name_en'] ?? null))
@@ -333,9 +364,16 @@ class CartController extends Controller
             $lines[] = $line;
         }
 
-        $lines[] = FrontLang::t('الإجمالي', 'Total').': '.number_format($total, 2).' '.$currency;
+        $lines[] = '';
+        $lines[] = FrontLang::t('الإجمالي', 'Total').': '.$this->formatMoney($total).' '.$currency;
 
-        return 'https://wa.me/'.ContactInfo::orderWhatsAppDigits().'?text='.rawurlencode(implode("\n", $lines));
+        return implode("\n", $lines);
+    }
+
+    protected function composeWhatsAppUrl(array $cart, float $total, ?string $orderCode = null, string $fulfillment = 'pickup'): string
+    {
+        return 'https://wa.me/'.ContactInfo::orderWhatsAppDigits()
+            .'?text='.rawurlencode($this->composeWhatsAppMessage($cart, $total, $fulfillment));
     }
 
     /**
@@ -366,6 +404,15 @@ class CartController extends Controller
                 ? response()->json(['success' => false, 'message' => $message], 422)
                 : redirect()->route('menu.index')->withErrors(['cart' => $message]);
         }
+
+        $data = $request->validate([
+            'fulfillment_method' => ['required', 'in:pickup,delivery'],
+        ], [
+            'fulfillment_method.required' => FrontLang::t('اختر نوع الطلب أولًا: توصيل أو من المحل.', 'Please choose the order type first: delivery or pickup.'),
+            'fulfillment_method.in' => FrontLang::t('نوع الطلب غير صحيح.', 'Invalid order type.'),
+        ]);
+
+        $fulfillmentMethod = $data['fulfillment_method'];
 
         $total = $this->cartTotal($cart);
         $user = $request->user();
@@ -406,9 +453,7 @@ class CartController extends Controller
         }
 
         if (Schema::hasColumn('orders', 'fulfillment_method')) {
-            $orderData['fulfillment_method'] = ($branch && ! $branch->pickup_enabled && $branch->delivery_enabled)
-                ? 'delivery'
-                : 'pickup';
+            $orderData['fulfillment_method'] = $fulfillmentMethod;
         }
 
         if (Schema::hasColumn('orders', 'payment_method')) {
@@ -497,7 +542,7 @@ class CartController extends Controller
         session()->forget('cart');
         session()->forget('coupon_code');
 
-        $sendUrl = $this->composeWhatsAppUrl($cart, $total, $order->code);
+        $sendUrl = $this->composeWhatsAppUrl($cart, $total, $order->code, $fulfillmentMethod);
         $message = FrontLang::t('تم تسجيل طلبك وإرساله إلى المطعم.', 'Your order was registered and sent to the restaurant.');
 
         if ($isAjax) {

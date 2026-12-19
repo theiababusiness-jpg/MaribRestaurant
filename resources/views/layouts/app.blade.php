@@ -434,6 +434,19 @@
         </div>
         <form id="waOrderForm" method="POST" action="{{ route('cart.whatsapp-order') }}">
             @csrf
+            <fieldset class="wa-order-type">
+                <legend>{{ FrontLang::t('نوع الطلب', 'Order type') }}</legend>
+                <div class="wa-order-type__options">
+                    <label>
+                        <input type="radio" name="fulfillment_method" value="delivery">
+                        <span>🚚 {{ FrontLang::t('توصيل', 'Delivery') }}</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="fulfillment_method" value="pickup" checked>
+                        <span>🛍️ {{ FrontLang::t('من المحل', 'Pickup') }}</span>
+                    </label>
+                </div>
+            </fieldset>
             <button type="submit" id="waOrderSend" class="wa-cart-send">{{ FrontLang::t('إرسال الطلب عبر واتساب', 'Send Order via WhatsApp') }}</button>
         </form>
     </div>

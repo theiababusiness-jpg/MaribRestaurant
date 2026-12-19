@@ -1941,6 +1941,53 @@ body.dark.template-grid .cart-line{
   font-weight: 800;
   margin: 14px 0;
 }
+.wa-order-type{
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  margin: 0 0 12px;
+  background: var(--bg-soft);
+}
+.wa-order-type legend{
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+.wa-order-type__options{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.wa-order-type__options label{
+  cursor: pointer;
+}
+.wa-order-type__options input{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wa-order-type__options span{
+  display: block;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 14.5px;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.wa-order-type__options input:checked + span{
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+.wa-order-type__options input:focus-visible + span{
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
 .wa-cart-send{
   display: block;
   width: 100%;
