@@ -55,7 +55,7 @@
   <div class="card" style="margin-top:14px;">
     <h3 class="card__title" style="margin:0 0 10px;">إعدادات الموقع</h3>
 
-    <form method="POST" action="{{ route('admin.settings.site') }}" style="display:grid; gap:14px;">
+    <form method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.site') }}" style="display:grid; gap:14px;">
       @csrf
 
       <div class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
@@ -131,6 +131,7 @@
       </div>
 
       <div>
+@include('admin.settings.hero')
         <button class="btn" type="submit">حفظ إعدادات الموقع</button>
       </div>
     </form>

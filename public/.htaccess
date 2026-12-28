@@ -4,6 +4,12 @@
     </IfModule>
 
     RewriteEngine On
+RewriteCond %{REQUEST_URI} ^/menu/(فطائر-ومعصوب|%D9%81%D8%B7%D8%A7%D8%A6%D8%B1-%D9%88%D9%85%D8%B9%D8%B5%D9%88%D8%A8)/?$ [NC]
+RewriteRule ^ /menu/%D8%A7%D9%84%D8%B9%D8%B1%D9%8A%D9%83%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%B5%D9%88%D8%A8 [R=301,L,NE]
+    # Redirect www to non-www (canonical host for SEO)
+    RewriteCond %{HTTP_HOST} ^www\.marbrestaurant\.com$ [NC]
+    RewriteRule ^ https://marbrestaurant.com%{REQUEST_URI} [R=301,L,QSA]
+    
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

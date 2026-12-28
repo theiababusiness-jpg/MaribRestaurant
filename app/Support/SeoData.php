@@ -94,7 +94,7 @@ class SeoData
         | Add language query
         |--------------------------------------------------------------------------
         */
-        $query['lang'] = $lang;
+        if ($lang === "en") { $query["lang"] = "en"; } else { unset($query["lang"]); }
 
         return empty($query)
             ? $url

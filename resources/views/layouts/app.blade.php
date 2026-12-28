@@ -50,7 +50,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $seoData['title'] ?? $siteName }}</title>
+    @php /* PersuasiveTitles */
+if (app()->getLocale() === 'ar' && isset($seoData['title'])) {
+    $path = trim(request()->path(), '/'); $brand = 'مطاعم مأرب للأكلات الشعبية';
+    $title = $seoData['title']; $description = $seoData['description'] ?? '';
+    if ($path === '') { $title = $brand . ' | مطعم يمني في الدمام مفتوح 24 ساعة'; $description = 'جوعان؟ مندي وحنيذ وفحسة وسلتة ومطبق ومعصوب في حي السلام بالدمام، مفتوحين 24 ساعة مع توصيل. تصفح المنيو واطلب طبقك اليمني الآن.'; }
+    elseif ($path === 'menu') { $title = 'منيو ' . $brand . ' في الدمام | اطلب الآن'; $description = 'تصفح منيو مطاعم مأرب في الدمام: مندي ومظبي وحنيذ وفطور يمني وعريكة ومعصوب، بأسعار واضحة وطلب وتوصيل على مدار 24 ساعة.'; }
+    elseif (str_starts_with($path, 'menu/')) { $cat = trim(str_replace(['في الدمام','منيو'], '', trim(explode('|', $title)[0]))); $examples = ['الأكثر مبيعاً'=>'مندي لحم وحنيذ وفحسة','الدجاج'=>'مندي دجاج ومظبي ومضغوط','الأسماك'=>'سمك مقلي ومشوي على الطريقة اليمنية','الغداء'=>'مندي وحنيذ وعقدة لحم','المشويات'=>'مشويات ومظبي على الفحم','المقبلات والسلطات'=>'سلطات ومقبلات تفتح النفس','مطبق'=>'مطبق مالح وحلو يجهز طازجًا','عصائر'=>'عصائر طازجة تكمل وجبتك','الفطور'=>'كبدة وفول وشكشوكة وفطور يمني','الخبز والتميس'=>'تميس وخبز ساخن من التنور','العريكة والمعصوب'=>'عريكة ومعصوب بالعسل والقشطة','المشروبات'=>'مشروبات باردة وساخنة مع وجبتك']; $ex = $examples[$cat] ?? 'أطباق يمنية شعبية'; $title = $cat . ' في الدمام | ' . $brand; $description = $cat . ' عند مطاعم مأرب في حي السلام بالدمام: ' . $ex . '. شوف الأسعار واطلب الآن، مفتوحين 24 ساعة مع توصيل.'; }
+    elseif (str_starts_with($path, 'product/')) { $name = trim(explode('|', $title)[0]); $title = $name . ' في الدمام | ' . $brand; $d = trim(strip_tags($description)); $description = (mb_strlen($d) < 40 || preg_match('/^[A-Za-z0-9 ,.\-]+$/', $d)) ? $name . ' من مطاعم مأرب للأكلات الشعبية في حي السلام بالدمام، يجهز طازجًا عند الطلب. شوف السعر واطلب الآن، مفتوحين 24 ساعة مع توصيل.' : mb_substr($d, 0, 105) . ' — اطلبه من مطاعم مأرب في الدمام، مفتوحين 24 ساعة مع توصيل.'; }
+    elseif ($path === 'about') { $title = 'من نحن | ' . $brand . ' في الدمام'; $description = 'تعرف على مطاعم مأرب للأكلات الشعبية في حي السلام شارع 18 بالدمام: مطبخ يمني أصيل، مندي وحنيذ وفحسة، وخدمة على مدار 24 ساعة.'; }
+    elseif ($path === 'contact') { $title = 'تواصل واطلب | ' . $brand . ' في الدمام'; $description = 'زرنا في حي السلام شارع 18 بالدمام أو اطلب بالتوصيل في أي وقت، مفتوحين 24 ساعة. مطاعم مأرب للأكلات الشعبية بانتظار طلبك.'; }
+    $seoData['title'] = $title; $seoData['description'] = $description;
+}
+@endphp
+<title>{{ $seoData['title'] ?? $siteName }}</title>
     <meta name="description" content="{{ $seoData['description'] ?? '' }}">
     <meta name="robots" content="{{ $seoData['robots'] ?? 'index,follow' }}">
     <link rel="canonical" href="{{ $seoData['canonical'] ?? url()->current() }}">

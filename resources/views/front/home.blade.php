@@ -12,48 +12,7 @@ use Carbon\Carbon;
 @if(in_array('hero', $homeSections))
 <!-- =========================
      HERO (خلفية + ترحيب + بحث)
-     ========================= --><section class="hero dark-section" style="order:{{ $homeSectionOrder['hero'] ?? 1 }}; @if($siteSettings?->hero_image_path) background-image:url('{{ asset($siteSettings->hero_image_path) }}'); background-size:cover; background-position:center; @endif">
-    <div class="hero__overlay"></div>
-
-    <div class="hero__content">
-
-        <p class="hero__badge">
-            {{ FrontLang::db($siteSettings?->hero_badge, $siteSettings?->hero_badge_en) ?: FrontLang::t('مطعم مأرب • حي السلام • الدمام', 'Marib Restaurant • Al Salam • Dammam') }}
-        </p>
-
-        <h1 class="hero__title">
-            {{ FrontLang::db($siteSettings?->hero_title, $siteSettings?->hero_title_en) ?: FrontLang::t('أكلات يمنية بطابع أصيل', 'Authentic Yemeni Cuisine') }}
-        </h1>
-
-        <p class="hero__subtitle">
-            {{ FrontLang::db($siteSettings?->hero_subtitle, $siteSettings?->hero_subtitle_en) ?: FrontLang::t(
-                'من المندي إلى الفحسة والسلتة، يقدّم مطعم مأرب تجربة يمنية شعبية واضحة وسهلة تساعدك تصل لطلبك بسرعة.',
-                'From mandi to fahsa and saltah, Marib Restaurant offers a simple Yemeni dining experience designed to help you reach your order quickly.'
-            ) }}
-        </p>
-
-        <!-- البحث -->
-        <form class="searchbar" action="/menu" method="GET">
-            <input
-                class="searchbar__input dark-input"
-                type="text"
-                name="q"
-                placeholder="{{ FrontLang::t('ابحث عن طبق', 'Search for a dish') }}"
-            >
-
-            <button class="searchbar__btn dark-btn" type="submit">
-                {{ FrontLang::t('بحث', 'Search') }}
-            </button>
-        </form>
-
-        <div class="hero__actions">
-            <a class="btn dark-btn" href="{{ route('menu.index') }}">
-                {{ FrontLang::t('عرض المنيو', 'View Menu') }}
-            </a>
-        </div>
-
-    </div>
-</section>
+@include('front.partials.hero')
 @endif
 
 @if(in_array('intro', $homeSections))
@@ -297,7 +256,7 @@ use Carbon\Carbon;
     <div class="home-cats">
         @foreach($categories as $cat)
             <a
-                class="menu-cat {{ ($catSlug === $cat->slug) ? 'is-active' : '' }}"
+                class="menu-cat {{ ($catSlug === $cat->slug) ? 'is-active' : '' }}" @if($catSlug === $cat->slug) aria-current="true" @endif
                 href="{{ route('home', ['cat' => $cat->slug]) }}#home-products"
             >
                 <span class="menu-cat__img">
@@ -317,9 +276,10 @@ use Carbon\Carbon;
 
 {{-- منتجات --}}
 @if(in_array('products', $homeSections))
-<div id="home-products" style="margin-top:14px; order:{{ $homeSectionOrder['products'] ?? 5 }};" class="dark-section">
+@php $selectedHomeCat = ($categories ?? collect())->firstWhere('slug', $catSlug ?? ''); $isBestHomeCat = $selectedHomeCat ? (str_contains($selectedHomeCat->slug, 'الأكثر') or str_contains($selectedHomeCat->name, 'الأكثر')) : false; $homeProductsTitle = (empty($q) == false) ? 'نتائج البحث' : (($selectedHomeCat and $isBestHomeCat == false) ? $selectedHomeCat->name : 'أشهر الأطباق'); @endphp
+<div id="home-products" style="margin-top:14px;scroll-margin-top:190px; order:{{ $homeSectionOrder['products'] ?? 5 }};" class="dark-section">
     <h2 class="page-title dark-text" style="margin-bottom:6px;">
-        {{ FrontLang::t('أشهر الأطباق', 'Popular Dishes') }}
+        {{ FrontLang::t($homeProductsTitle, 'Popular Dishes') }}
     </h2>
 
     <p class="page-subtitle dark-text" style="margin-top:0;">

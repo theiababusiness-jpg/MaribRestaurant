@@ -63,7 +63,7 @@ class SiteSetting extends Model
         'hero_title',
         'hero_title_en',
         'hero_subtitle',
-        'hero_subtitle_en',
+        'hero_subtitle_en','hero_media_path','hero_media_url','hero_media_type','hero_poster_path','hero_poster_url','hero_badge_en','hero_primary_label_ar','hero_primary_label_en','hero_primary_url','hero_secondary_label_ar','hero_secondary_label_en','hero_secondary_url',
         'product_template',
         'enable_online_ordering',
         'show_whatsapp_button',

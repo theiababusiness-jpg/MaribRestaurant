@@ -18,6 +18,7 @@ class Product extends Model
         'special_message_en',
         'slug',
         'is_active',
+        'is_most_ordered',
         'sort_order',
         'image_path',
         'seo_title',
@@ -30,6 +31,7 @@ class Product extends Model
         'price' => 'decimal:2',
         'has_special_message' => 'boolean',
         'is_active' => 'boolean',
+        'is_most_ordered' => 'boolean',
     ];
 
     public function category()

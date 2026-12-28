@@ -25,3 +25,16 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Sync exclusions (2026-12-29)
+error_log
+*.log
+backup-*/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
