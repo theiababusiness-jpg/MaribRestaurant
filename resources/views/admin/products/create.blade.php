@@ -156,6 +156,20 @@
                     <input type="checkbox" name="is_active" value="1" {{ old('is_active',1) ? 'checked' : '' }}>
                     <strong>مفعل</strong>
                 </label>
+<div class="most-ordered-box" style="grid-column:1/-1;background:#f3efff;border:2px solid #7c3aed;border-radius:14px;padding:16px 18px;margin:6px 0;">
+<style>
+.most-ordered-switch{appearance:none!important;-webkit-appearance:none!important;width:68px!important;height:38px!important;min-width:68px;border-radius:999px!important;background:#cbd5e1!important;position:relative;cursor:pointer;transition:background .2s ease;outline:none;border:none!important;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);vertical-align:middle}
+.most-ordered-switch::before{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s ease}
+.most-ordered-switch:checked{background:#7c3aed!important}
+.most-ordered-switch:checked::before{transform:translateX(30px)}
+.most-ordered-switch:focus-visible{box-shadow:0 0 0 4px rgba(124,58,237,.35)}
+</style>
+<label for="is_most_ordered" style="display:flex;align-items:center;gap:16px;cursor:pointer;margin:0;">
+<input type="hidden" name="is_most_ordered" value="0">
+<input type="checkbox" id="is_most_ordered" name="is_most_ordered" value="1" class="most-ordered-switch" @checked(old('is_most_ordered'))>
+<span style="display:flex;flex-direction:column;gap:2px;"><strong style="font-size:19px;color:#4c1d95;">إضافة إلى الأكثر طلبًا</strong><small style="font-size:14px;color:#6d28d9;">فعّل الزر ليظهر هذا المنتج في قسم الأكثر طلبًا</small></span>
+</label>
+</div>
 
                 <div style="flex:1; min-width:180px;">
                     <label class="label">ترتيب العرض</label>

@@ -80,10 +80,10 @@ class MenuController extends Controller
 
         $seoTitle = $selectedCategory
             ? FrontLang::db(
-                $selectedCategory->seo_title ?: $selectedCategory->name,
+                $selectedCategory->seo_title ?: ($selectedCategory->name . " في الدمام | منيو مطاعم مأرب للأكلات الشعبية"),
                 $selectedCategory->seo_title_en ?: ($selectedCategory->name_en ?: $selectedCategory->name)
             )
-            : FrontLang::t('المنيو | مطاعم مأرب', 'Menu | Marib Restaurant');
+            : FrontLang::t('منيو مطاعم مأرب للأكلات الشعبية | مطعم يمني في الدمام', 'Menu | Marib Restaurant');
 
         $seoDescription = $selectedCategory
             ? FrontLang::db(

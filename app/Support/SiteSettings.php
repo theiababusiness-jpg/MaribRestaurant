@@ -16,7 +16,7 @@ class SiteSettings
                 return null;
             }
 
-            return Cache::remember('site_settings.current', 300, function () {
+            return Cache::remember('site_settings.current.v2', 300, function () {
                 return SiteSetting::query()->first() ?? SiteSetting::query()->create(SiteSetting::defaults());
             });
         } catch (Throwable) {
@@ -26,6 +26,6 @@ class SiteSettings
 
     public static function forget(): void
     {
-        Cache::forget('site_settings.current');
+        Cache::forget('site_settings.current.v2');
     }
 }

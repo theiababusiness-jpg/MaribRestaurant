@@ -13,9 +13,9 @@ class ContactController extends Controller
     public function index()
     {
         $seo = SeoData::make([
-            'title' => FrontLang::t('تواصل معنا | مطاعم مأرب', 'Contact Us | Marib Restaurant'),
+            'title' => FrontLang::t('تواصل معنا | مطاعم مأرب للأكلات الشعبية', 'Contact Us | Marib Restaurant'),
             'description' => FrontLang::t(
-                'تواصل مع مطاعم مأرب للاستفسارات والطلبات الخاصة والملاحظات العامة.',
+                'تواصل مع مطاعم مأرب للأكلات الشعبية للاستفسارات والطلبات الخاصة والملاحظات العامة.',
                 'Contact Marib Restaurant for inquiries, special orders, and general feedback.'
             ),
         ]);

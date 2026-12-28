@@ -84,6 +84,24 @@ class AdminSettingsController extends Controller
             'secondary_phone' => ['nullable', 'string', 'max:50'],
             'primary_address' => ['nullable', 'string', 'max:255'],
             'primary_address_en' => ['nullable', 'string', 'max:255'],
+            'hero_title' => ['nullable','string','max:255'],
+            'hero_title_en' => ['nullable','string','max:255'],
+            'hero_subtitle' => ['nullable','string','max:500'],
+            'hero_subtitle_en' => ['nullable','string','max:500'],
+            'hero_badge' => ['nullable','string','max:255'],
+            'hero_badge_en' => ['nullable','string','max:255'],
+            'hero_primary_label_ar' => ['nullable','string','max:120'],
+            'hero_primary_label_en' => ['nullable','string','max:120'],
+            'hero_primary_url' => ['nullable','string','max:2048'],
+            'hero_secondary_label_ar' => ['nullable','string','max:120'],
+            'hero_secondary_label_en' => ['nullable','string','max:120'],
+            'hero_secondary_url' => ['nullable','string','max:2048'],
+            'hero_media_url' => ['nullable','url','max:2048'],
+            'hero_poster_url' => ['nullable','url','max:2048'],
+            'hero_media_file' => ['nullable','file','mimes:jpg,jpeg,png,webp,gif,mp4,webm,mov','mimetypes:image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime','max:51200'],
+            'hero_poster_file' => ['nullable','file','image','mimes:jpg,jpeg,png,webp,gif','max:10240'],
+            'hero_remove_media' => ['nullable','boolean'],
+            'hero_remove_poster' => ['nullable','boolean'],
             'working_hours' => ['nullable', 'string', 'max:255'],
             'working_hours_en' => ['nullable', 'string', 'max:255'],
             'google_maps_url' => ['nullable', 'url'],
@@ -97,6 +115,7 @@ class AdminSettingsController extends Controller
             'search_console_verification' => ['nullable', 'string', 'max:255'],
         ]);
 
+        $data = $this->handleHeroMedia($request, $data);
         $settings = SiteSettings::current() ?? SiteSetting::create(SiteSetting::defaults());
         $settings->update($data);
         SiteSettings::forget();
@@ -183,5 +202,40 @@ class AdminSettingsController extends Controller
     public function socialsPage()
     {
         return view('admin.settings.socials', ['siteConfig' => SiteSettings::current()]);
+    }
+    private function handleHeroMedia(Request $request, array $data): array
+    {
+        $settings = SiteSettings::current();
+        foreach (['hero_title','hero_title_en','hero_subtitle','hero_subtitle_en','hero_badge','hero_badge_en','hero_primary_label_ar','hero_primary_label_en','hero_primary_url','hero_secondary_label_ar','hero_secondary_label_en','hero_secondary_url','hero_media_url','hero_poster_url'] as $k) {
+            if (array_key_exists($k, $data)) $data[$k] = filled($data[$k] ?? null) ? trim((string) $data[$k]) : null;
+        }
+        if ($request->boolean('hero_remove_media')) {
+            if ($settings?->hero_media_path) \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->hero_media_path);
+            $data['hero_media_path'] = null; $data['hero_media_url'] = null; $data['hero_media_type'] = null;
+        }
+        if ($request->boolean('hero_remove_poster')) {
+            if ($settings?->hero_poster_path) \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->hero_poster_path);
+            $data['hero_poster_path'] = null; $data['hero_poster_url'] = null;
+        }
+        if ($request->hasFile('hero_media_file')) {
+            $file = $request->file('hero_media_file');
+            $mime = (string) $file->getMimeType();
+            if ($settings?->hero_media_path) \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->hero_media_path);
+            $data['hero_media_path'] = $file->store('hero', 'public');
+            $data['hero_media_url'] = null;
+            $data['hero_media_type'] = str_starts_with($mime, 'video/') ? 'video' : 'image';
+        } elseif (!empty($data['hero_media_url'])) {
+            $ext = strtolower(pathinfo(parse_url($data['hero_media_url'], PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+            $data['hero_media_type'] = in_array($ext, ['mp4','webm','mov'], true) ? 'video' : 'image';
+        } elseif (array_key_exists('hero_media_url', $data) && empty($data['hero_media_url']) && empty($settings?->hero_media_path)) {
+            $data['hero_media_type'] = null;
+        }
+        if ($request->hasFile('hero_poster_file')) {
+            if ($settings?->hero_poster_path) \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->hero_poster_path);
+            $data['hero_poster_path'] = $request->file('hero_poster_file')->store('hero', 'public');
+            $data['hero_poster_url'] = null;
+        }
+        unset($data['hero_media_file'], $data['hero_poster_file'], $data['hero_remove_media'], $data['hero_remove_poster']);
+        return $data;
     }
 }

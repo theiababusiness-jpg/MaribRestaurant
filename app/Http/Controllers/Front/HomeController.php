@@ -44,26 +44,30 @@ class HomeController extends Controller
         });
 
         // التركيز الافتراضي في الصفحة الرئيسية على قسم «الأكثر مبيعاً» إن وُجد
-        if ($catSlug === '' && $q === '') {
+        // Resolve the best-selling category unconditionally: it is used below for ordering/filtering on every request. Defining it only when no ?cat= was given made every category link (e.g. ?cat=الدجاج) crash with a 500.
             $bestSellingCategory = $categories->first(function (Category $category) {
                 return $category->name === 'الأكثر مبيعاً'
                     || str_contains($category->slug ?? '', 'مبيعاً')
                     || stripos($category->name_en ?? '', 'best') !== false;
             });
 
-            if ($bestSellingCategory) {
+            if ($catSlug === '' && $q === '' && $bestSellingCategory) {
                 $catSlug = $bestSellingCategory->slug;
             }
-        }
 
         $productsQuery = Product::query()
             ->where('is_active', 1)
             ->with(['category', 'optionGroups.options'])
+            ->when($bestSellingCategory && $catSlug === $bestSellingCategory->slug, fn ($query) => $query->orderByDesc('is_most_ordered'))
             ->orderBy('sort_order')
             ->orderByDesc('id');
 
         if ($catSlug !== '') {
-            $productsQuery->whereHas('category', fn ($query) => $query->where('slug', $catSlug));
+            $isBestSellingSelection = $bestSellingCategory && $catSlug === $bestSellingCategory->slug;
+            $productsQuery->where(function ($query) use ($catSlug, $isBestSellingSelection) {
+                $query->whereHas('category', fn ($cq) => $cq->where('slug', $catSlug));
+                if ($isBestSellingSelection) { $query->orWhere('is_most_ordered', true); }
+            });
         }
 
         if ($q !== '') {
@@ -114,7 +118,7 @@ class HomeController extends Controller
 
         $seo = SeoData::make([
             'title' => FrontLang::t(
-                'مطعم مأرب | مطعم يمني في الدمام حي السلام',
+                'مطاعم مأرب للأكلات الشعبية | مطعم يمني في الدمام حي السلام',
                 'Marib Restaurant | Yemeni Restaurant in Dammam Al Salam'
             ),
             'description' => FrontLang::t(

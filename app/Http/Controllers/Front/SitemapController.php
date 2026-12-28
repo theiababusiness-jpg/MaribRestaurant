@@ -20,10 +20,10 @@ class SitemapController extends Controller
             |--------------------------------------------------------------------------
             */
             [
-                'loc' => route('home', ['lang' => 'ar']),
-                'alternate_ar' => route('home', ['lang' => 'ar']),
+                'loc' => route('home', []),
+                'alternate_ar' => route('home', []),
                 'alternate_en' => route('home', ['lang' => 'en']),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => '2026-12-28T00:00:00+03:00',
                 'changefreq' => 'daily',
                 'priority' => '1.0',
             ],
@@ -34,10 +34,10 @@ class SitemapController extends Controller
             |--------------------------------------------------------------------------
             */
             [
-                'loc' => route('menu.index', ['lang' => 'ar']),
-                'alternate_ar' => route('menu.index', ['lang' => 'ar']),
+                'loc' => route('menu.index', []),
+                'alternate_ar' => route('menu.index', []),
                 'alternate_en' => route('menu.index', ['lang' => 'en']),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => '2026-12-28T00:00:00+03:00',
                 'changefreq' => 'daily',
                 'priority' => '0.9',
             ],
@@ -48,10 +48,10 @@ class SitemapController extends Controller
             |--------------------------------------------------------------------------
             */
             [
-                'loc' => route('about', ['lang' => 'ar']),
-                'alternate_ar' => route('about', ['lang' => 'ar']),
+                'loc' => route('about', []),
+                'alternate_ar' => route('about', []),
                 'alternate_en' => route('about', ['lang' => 'en']),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => '2026-12-28T00:00:00+03:00',
                 'changefreq' => 'monthly',
                 'priority' => '0.5',
             ],
@@ -62,10 +62,10 @@ class SitemapController extends Controller
             |--------------------------------------------------------------------------
             */
             [
-                'loc' => route('contact', ['lang' => 'ar']),
-                'alternate_ar' => route('contact', ['lang' => 'ar']),
+                'loc' => route('contact', []),
+                'alternate_ar' => route('contact', []),
                 'alternate_en' => route('contact', ['lang' => 'en']),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => '2026-12-28T00:00:00+03:00',
                 'changefreq' => 'monthly',
                 'priority' => '0.5',
             ],
@@ -86,12 +86,10 @@ class SitemapController extends Controller
 
                     'loc' => route('menu.category', [
                         $category,
-                        'lang' => 'ar',
                     ]),
 
                     'alternate_ar' => route('menu.category', [
                         $category,
-                        'lang' => 'ar',
                     ]),
 
                     'alternate_en' => route('menu.category', [
@@ -100,7 +98,7 @@ class SitemapController extends Controller
                     ]),
 
                     'lastmod' => optional($category->updated_at)->toAtomString()
-                        ?? now()->toAtomString(),
+                        ?? '2026-12-28T00:00:00+03:00',
 
                     'changefreq' => 'weekly',
 
@@ -122,12 +120,10 @@ class SitemapController extends Controller
 
                     'loc' => route('product.show', [
                         $product,
-                        'lang' => 'ar',
                     ]),
 
                     'alternate_ar' => route('product.show', [
                         $product,
-                        'lang' => 'ar',
                     ]),
 
                     'alternate_en' => route('product.show', [
@@ -136,7 +132,7 @@ class SitemapController extends Controller
                     ]),
 
                     'lastmod' => optional($product->updated_at)->toAtomString()
-                        ?? now()->toAtomString(),
+                        ?? '2026-12-28T00:00:00+03:00',
 
                     'changefreq' => 'weekly',
 
@@ -147,10 +143,10 @@ class SitemapController extends Controller
         $pageUrls = Schema::hasTable('pages')
             ? Page::query()->published()->get()->map(function ($page) {
                 return [
-                    'loc' => route('page.show', [$page, 'lang' => 'ar']),
-                    'alternate_ar' => route('page.show', [$page, 'lang' => 'ar']),
+                    'loc' => route('page.show', [$page]),
+                    'alternate_ar' => route('page.show', [$page]),
                     'alternate_en' => route('page.show', [$page, 'lang' => 'en']),
-                    'lastmod' => optional($page->updated_at)->toAtomString() ?? now()->toAtomString(),
+                    'lastmod' => optional($page->updated_at)->toAtomString() ?? '2026-12-28T00:00:00+03:00',
                     'changefreq' => 'monthly',
                     'priority' => '0.5',
                 ];

@@ -74,12 +74,14 @@ class ProductController extends Controller
             'special_message_en' => ['nullable', 'string', 'max:1000'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:products,slug'],
             'is_active' => ['nullable', 'boolean'],
+            'is_most_ordered' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         $data['has_special_message'] = $request->boolean('has_special_message');
         $data['is_active'] = $request->boolean('is_active');
+        $data['is_most_ordered'] = $request->boolean('is_most_ordered');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
 
         $data['slug'] = $this->makeUniqueSlug($data['slug'] ?? null, $data['name']);
@@ -155,12 +157,14 @@ class ProductController extends Controller
             'special_message_en' => ['nullable', 'string', 'max:1000'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:products,slug,' . $product->id],
             'is_active' => ['nullable', 'boolean'],
+            'is_most_ordered' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         $data['has_special_message'] = $request->boolean('has_special_message');
         $data['is_active'] = $request->boolean('is_active');
+        $data['is_most_ordered'] = $request->boolean('is_most_ordered');
         $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
         $data['slug'] = $this->makeUniqueSlug($data['slug'] ?? null, $data['name'], $product->id);
 

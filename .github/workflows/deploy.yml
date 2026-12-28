@@ -88,7 +88,7 @@ jobs:
             fi
             head -20 ../public_html/index.php
 
-            if [ ! -e ../public_html/storage ]; then
+            if [ ! -L ../public_html/storage ]; then rm -rf ../public_html/storage;
               ln -s ../laravel-app/storage/app/public ../public_html/storage || true
             fi
 
