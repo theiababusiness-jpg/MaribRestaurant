@@ -74,8 +74,8 @@ jobs:
             ls ../public_html/images/ 2>/dev/null | head -20
 
             echo "== Install public_html entry point =="
-            cp deploy/public_html/index.php ../public_html/index.php
-            cp public/.htaccess ../public_html/.htaccess
+            [ -L ../public_html/index.php ] || cp deploy/public_html/index.php ../public_html/index.php
+            [ -L ../public_html/.htaccess ] || cp public/.htaccess ../public_html/.htaccess
             for d in app bootstrap config database resources routes tests vendor includes public .git; do
               rm -rf "../public_html/$d" || true
             done
