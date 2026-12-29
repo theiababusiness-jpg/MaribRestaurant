@@ -11,7 +11,7 @@
     $primaryUrl = $siteSettings?->hero_primary_url ?: route('menu.index');
     $secondaryUrl = $siteSettings?->hero_secondary_url ?: '#home-products';
 @endphp
-<section class="marib-hero hero--full" style="order:{{ $homeSectionOrder['hero'] ?? 1 }}">
+<section class="marib-hero hero--full" style="order:{{ $homeSectionOrder['hero'] ?? 1 }};display:flex !important;visibility:visible !important;opacity:1 !important">
     <div class="hero__media" aria-hidden="true">
         @if($heroType === 'video')
             <img class="hero__poster" src="{{ $heroPoster }}" alt="" loading="eager">
