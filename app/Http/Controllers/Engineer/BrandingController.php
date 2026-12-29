@@ -163,7 +163,7 @@ class BrandingController extends Controller
             ->values()
             ->all();
 
-        $data['home_sections'] = json_encode($visible !== [] ? $visible : $knownSections);
+        $data['home_sections'] = json_encode(array_values(array_unique(array_merge(['hero'], $visible !== [] ? $visible : $knownSections))));
 
         $settings->update($data);
         SiteSettings::forget();

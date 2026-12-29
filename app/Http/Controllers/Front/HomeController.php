@@ -211,6 +211,6 @@ class HomeController extends Controller
 
         $sections = array_values(array_filter($decoded, fn ($key) => in_array($key, $known, true)));
 
-        return $sections !== [] ? $sections : $known;
+        return array_values(array_unique(array_merge(['hero'], $sections !== [] ? $sections : $known)));
     }
 }
