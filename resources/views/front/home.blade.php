@@ -12,6 +12,7 @@ use Carbon\Carbon;
 @if(in_array('hero', $homeSections))
 <!-- =========================
      HERO (خلفية + ترحيب + بحث)
+-->
 @include('front.partials.hero')
 @endif
 
