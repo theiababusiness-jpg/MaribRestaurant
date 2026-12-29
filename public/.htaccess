@@ -1,6 +1,16 @@
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
+
+<IfModule mod_headers.c>
+    <FilesMatch "index\.php$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_php.c>
+    php_value opcache.revalidate_freq 0
+    php_flag opcache.validate_timestamps On
+</IfModule>
     </IfModule>
 
     RewriteEngine On
