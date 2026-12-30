@@ -2217,3 +2217,10 @@ body.dark .most-ordered__toggle{background:#1e1a24;color:#f0e4f4}
 body.dark .product-row{background:#1e1a24;border-color:rgba(255,255,255,.1)}
 body.dark .product-row__price{color:#f0e4f4}
 @media(max-width:768px){.most-ordered__slide{flex-basis:240px;width:240px}.product-row__media img{height:160px!important}}
+
+.product-row__media img{max-width:none!important;min-width:100%}
+.product-row__foot{flex-direction:row!important;flex-wrap:nowrap}
+.product-row__foot form{margin:0}
+.product-row__pill{background:var(--primary-color,#7a3e78)!important;color:#fff!important}
+.product-row__pill span:last-child{display:none!important}
+.product-row__pill span:first-child{display:inline!important}
