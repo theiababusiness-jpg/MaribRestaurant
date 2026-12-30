@@ -14,7 +14,7 @@ class Category extends Model
         'slug',
         'image_path',
         'is_active',
-        'sort_order',
+        'sort_order', 'display_mode',
         'seo_title',
         'seo_title_en',
         'seo_description',
