@@ -2131,3 +2131,18 @@ body.dark .hero-intro .hero__badge{color:#f3d98b}
 .hero-intro h1{font-size:clamp(1.8rem,8vw,2.5rem)}
 .hero-intro .hero__search{max-width:none}
 }
+
+
+/* Hero update 2: CTA buttons above wave, search above categories */
+.hero--full .hero__actions--bottom{position:absolute;left:0;right:0;bottom:54px;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:0 16px;margin:0}
+.hero-intro .hero__subtitle{margin-bottom:6px}
+.home-search{width:min(920px,100%);margin:0 auto;padding:10px 20px 20px;text-align:center}
+.home-search .hero__search{display:flex;gap:10px;max-width:560px;margin:0 auto}
+.home-search .hero__search input{flex:1;min-width:0;min-height:50px;border:1px solid rgba(109,37,96,.25);border-radius:999px;padding:12px 20px;font:inherit;background:#fff;color:#2b1230}
+.home-search .hero__search button{min-height:50px;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:800;background:#c9a227;color:#2b1d00;cursor:pointer}
+@media(max-width:768px){
+.hero--full .hero__actions--bottom{bottom:46px;gap:10px}
+.home-search{padding:8px 16px 16px}
+.home-search .hero__search{max-width:none}
+}
+.hero--full .hero__btn--ghost{background:rgba(255,255,255,.94);color:#4a1740;border:1px solid rgba(201,162,39,.8)}
