@@ -30,7 +30,7 @@ use App\Http\Controllers\Front\SitemapController;
 use App\Http\Controllers\Front\CustomerAuthController;
 use App\Http\Controllers\Front\AccountController;
 use Illuminate\Support\Facades\Route;
-Route::get('/', [HomeController::class, 'index'])->name('home'); Route::get('/favorites', function () { $products = \App\Models\Product::with('category')->where('is_active', true)->orderBy('sort_order')->get(); return view('front.favorites', compact('products')); })->name('favorites');
+Route::get('/', [HomeController::class, 'index'])->name('home'); Route::get('/favorites', function () { return redirect('/?cat=favorites#home-products'); })->name('favorites');
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
 Route::get('/menu/{category:slug}', [MenuController::class, 'show'])->name('menu.category');
 Route::get('/product/{product}', [ProductController::class, 'show'])->name('product.show');
