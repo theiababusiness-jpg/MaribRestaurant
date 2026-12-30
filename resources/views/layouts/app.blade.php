@@ -211,7 +211,7 @@ if (app()->getLocale() === 'ar' && isset($seoData['title'])) {
                 @endif
                 @if($siteSettings?->enable_dark_mode ?? true)
                     <button id="themeToggle" class="theme-toggle nav__link" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
-                @endif
+                @endif<a class="nav__link lang-toggle-mobile" href="{{ route('front.lang', $frontLang === 'ar' ? 'en' : 'ar') }}" aria-label="{{ $frontLang === 'ar' ? 'English' : 'العربية' }}">{{ $frontLang === 'ar' ? 'EN' : 'AR' }}</a>
                 @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
                     <a href="{{ route('cart.index') }}" class="nav__link cart-link" title="{{ FrontLang::t('السلة', 'Cart') }}">
                         🛒
@@ -221,35 +221,7 @@ if (app()->getLocale() === 'ar' && isset($seoData['title'])) {
                     </a>
                 @endif
             </div>
-            <div>
-                <button class="header-burger" type="button" onclick="toggleMobileMenu()" aria-label="menu">☰</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="mobileOverlay" class="mobile-overlay" onclick="toggleMobileMenu()"></div>
-
-    <nav id="mobileMenu" class="mobile-drawer" aria-hidden="true">
-        <div class="mobile-drawer__head">
-            <strong>{{ FrontLang::t('القائمة', 'Menu') }}</strong>
-            <button class="mobile-drawer__close" type="button" onclick="toggleMobileMenu()">✕</button>
-        </div>
-
-        <div class="mobile-drawer__links">
-            <a class="mobile-link" href="{{ route('front.lang', 'ar') }}">AR</a>
-            <a class="mobile-link" href="{{ route('front.lang', 'en') }}">EN</a>
-            <a class="mobile-link" href="{{ route('home') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
-            <a class="mobile-link" href="{{ route('menu.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('المنيو', 'Menu') }}</a>
-            @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
-                <a class="mobile-link" href="{{ route('cart.index') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('السلة', 'Cart') }}</a>
-            @endif
-            @if(($siteSettings?->enable_customer_accounts) && (($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only'))
-                <a class="mobile-link" href="{{ auth()->check() ? route('customer.account') : route('customer.login') }}" onclick="toggleMobileMenu()">{{ auth()->check() ? FrontLang::t('حسابي', 'Account') : FrontLang::t('دخول', 'Login') }}</a>
-            @endif
-            <a class="mobile-link" href="{{ route('contact') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('تواصل معنا', 'Contact Us') }}</a>
-            <a class="mobile-link" href="{{ route('about') }}" onclick="toggleMobileMenu()">{{ FrontLang::t('من نحن', 'About Us') }}</a>
-        </div>
-    </nav>
+            </div></div><nav class="mobile-bottom-nav" aria-label="{{ FrontLang::t('التنقل', 'Navigation') }}"><a class="mobile-bottom-nav__item {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>{{ FrontLang::t('الرئيسية', 'Home') }}</span></a><a class="mobile-bottom-nav__item {{ request()->routeIs('menu.*') || request()->routeIs('product.*') ? 'is-active' : '' }}" href="{{ route('menu.index') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7"/><path d="M4.5 3v4a2.5 2.5 0 0 0 5 0V3"/><path d="M7 10v11"/><path d="M17 3c-1.8 1.6-2.6 4-2.6 6.5 0 2 .9 3.5 2.6 3.5v8"/><path d="M17 3v18"/></svg><span>{{ FrontLang::t('الأصناف', 'Categories') }}</span></a><a class="mobile-bottom-nav__item {{ request()->routeIs('about') ? 'is-active' : '' }}" href="{{ route('about') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg><span>{{ FrontLang::t('من نحن', 'About Us') }}</span></a><a class="mobile-bottom-nav__item {{ request()->routeIs('contact') ? 'is-active' : '' }}" href="{{ route('contact') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>{{ FrontLang::t('اتصل بنا', 'Contact Us') }}</span></a></nav>
 </header>
 
 @if(session('success'))
