@@ -2244,3 +2244,18 @@ body [data-favorites-grid] .product-row[style*="none"]{display:none!important}[d
 @media(max-width:768px){.home-products-list{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 
 
+
+/* Home grid under strip: 3 cols mobile, more wider */
+.home-products-list{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;justify-content:stretch;margin-top:18px}
+.home-products-list>.product-row{padding:7px!important;border-radius:16px!important;min-width:0}
+body .home-products-list .product-row__media{height:82px!important;border-radius:12px!important}
+.home-products-list .product-row__body{padding:7px 2px 2px!important}
+.home-products-list .product-row__title{font-size:.78rem!important;line-height:1.35!important}
+.home-products-list .product-row__en{display:none!important}
+.home-products-list .product-row__foot{flex-direction:column!important;align-items:stretch!important;gap:6px;padding-top:8px!important}
+.home-products-list .product-row__price{font-size:.85rem!important;text-align:center}
+body .home-products-list .product-row__foot button,body .home-products-list .product-row__foot a{padding:6px 4px!important;font-size:.68rem!important;text-align:center;white-space:nowrap}
+.home-products-list .fav-btn{top:12px!important;inset-inline-end:12px!important;width:28px!important;height:28px!important}
+@media(min-width:769px){.home-products-list{grid-template-columns:repeat(4,1fr)!important;gap:14px!important}body .home-products-list .product-row__media{height:120px!important}.home-products-list .product-row__title{font-size:.95rem!important}.home-products-list .product-row__en{display:block!important;font-size:.75rem!important}.home-products-list .product-row__foot{flex-direction:row!important;align-items:center!important}.home-products-list .product-row__price{font-size:1rem!important;text-align:start}body .home-products-list .product-row__foot button,body .home-products-list .product-row__foot a{padding:8px 12px!important;font-size:.8rem!important}}
+@media(min-width:1024px){.home-products-list{grid-template-columns:repeat(5,1fr)!important}body .home-products-list .product-row__media{height:130px!important}}
+@media(min-width:1400px){.home-products-list{grid-template-columns:repeat(6,1fr)!important}}
