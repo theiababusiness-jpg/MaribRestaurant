@@ -2303,3 +2303,4 @@ body.dark .cat-display-toggle,body.dark .cat-circ-controls button{background:#1e
 .cat-grid .product-row__foot{flex-direction:column!important;align-items:stretch!important;gap:6px}
 .cat-grid .product-row__price{font-size:.9rem!important;text-align:center}
 body .cat-grid .product-row__foot button,body .cat-grid .product-row__foot a{padding:7px 4px!important;font-size:.72rem!important;text-align:center;white-space:nowrap}
+.cat-marquee{direction:ltr}.cat-marquee-slide{direction:rtl}
