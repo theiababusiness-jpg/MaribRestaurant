@@ -31,13 +31,13 @@
     <div class="product-row__body">
         <h3 class="product-row__title">
             <a href="{{ route('product.show', $p) }}">{{ FrontLang::db($p->name, $p->name_en ?? null) }}</a>
-        </h3>
+        </h3>@if(!empty($p->name_en))<p class="product-row__en">{{ $p->name_en }}</p>@endif
 
         @if($p->description)
             <p class="product-row__desc">{{ FrontLang::db($p->description, $p->description_en ?? null) }}</p>
         @endif
 
-        <div class="product-row__foot">
+        <div class="product-row__foot">@if($displayPrice !== null)<span class="product-row__price">{{ $displayPrice }} <small>{{ FrontLang::t('ريال', 'SAR') }}</small></span>@endif
             @if($requiresDetails)
                 <a class="pill-btn pill-btn--details" href="{{ route('product.show', $p) }}">
                     <span>{{ FrontLang::t('تفاصيل الطلب', 'Order details') }}</span>
@@ -59,7 +59,7 @@
                         @endif
                     @endforeach
                     <button type="submit" class="pill-btn pill-btn--add" aria-label="{{ FrontLang::t('إضافة إلى السلة', 'Add to cart') }}">
-                        <span>{{ FrontLang::t('إضافة', 'Add') }}</span>
+                        <span>+ {{ FrontLang::t('أضف للسلة', 'Add to cart') }}</span>
                         @if($displayPrice !== null)
                             <span class="pill-btn__price">{{ $displayPrice }} {{ FrontLang::t('ريال', 'SAR') }}</span>
                         @endif
