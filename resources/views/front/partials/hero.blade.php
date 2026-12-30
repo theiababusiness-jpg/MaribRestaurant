@@ -8,7 +8,7 @@
     $heroPoster = $siteSettings?->hero_poster_url ?: ($siteSettings?->hero_poster_path ? asset('storage/' . ltrim($siteSettings->hero_poster_path, '/')) : asset('images/restaurant-hero.webp'));
     $primaryLabel = $heroEn ? ($siteSettings?->hero_primary_label_en ?: 'Order now') : ($siteSettings?->hero_primary_label_ar ?: 'اطلب الآن');
     $secondaryLabel = $heroEn ? ($siteSettings?->hero_secondary_label_en ?: 'View categories') : ($siteSettings?->hero_secondary_label_ar ?: 'عرض الأصناف');
-    $primaryUrl = $siteSettings?->hero_primary_url ?: route('menu.index');
+    $primaryUrl = $siteSettings?->hero_primary_url ?: 'https://wa.me/966558111372?text=' . rawurlencode('السلام عليكم، أرغب في الطلب من مطاعم مأرب للأكلات الشعبية');
     $secondaryUrl = $siteSettings?->hero_secondary_url ?: '#home-products';
 @endphp
 <section class="marib-hero hero--full" style="order:{{ $homeSectionOrder['hero'] ?? 1 }};display:flex !important;visibility:visible !important;opacity:1 !important">
@@ -24,7 +24,7 @@
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__actions hero__actions--bottom">
-        <a class="hero__btn hero__btn--primary" href="{{ $primaryUrl }}">{{ $primaryLabel }}</a>
+        <a class="hero__btn hero__btn--primary" href="{{ $primaryUrl }}" target="_blank" rel="noopener">{{ $primaryLabel }}</a>
         <a class="hero__btn hero__btn--ghost" href="{{ $secondaryUrl }}">{{ $secondaryLabel }}</a>
     </div>
     <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
