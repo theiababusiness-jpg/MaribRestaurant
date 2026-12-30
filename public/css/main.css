@@ -2164,3 +2164,27 @@ body.dark .mobile-bottom-nav{background:#1e1a24;box-shadow:0 10px 34px rgba(0,0,
 body.dark .mobile-bottom-nav__item{color:#f0e4f4}
 body.dark .mobile-bottom-nav__item.is-active{background:var(--primary-color,#7a3e78);color:#fff}
 }
+
+
+/* Favorites + Most-ordered marquee */
+.product-row{position:relative}
+.fav-btn{position:absolute;top:10px;inset-inline-end:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid rgba(109,37,96,.18);background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(43,18,48,.14)}
+.fav-btn svg{width:20px;height:20px;fill:none;stroke:#7a3e78;stroke-width:2;stroke-linejoin:round}
+.fav-btn.is-fav svg{fill:#d6336c;stroke:#d6336c}
+.fav-link{position:relative}
+.fav-link__heart{color:#d6336c;font-size:1.05rem}
+.fav-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;margin-inline-start:4px;border-radius:999px;background:#d6336c;color:#fff;font-size:.7rem;font-weight:800;vertical-align:top}
+.favorites-empty{text-align:center;padding:48px 20px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.favorites-empty[hidden]{display:none}
+.most-ordered{width:min(1100px,92%);margin:0 auto;padding:18px 0 8px}
+.most-ordered__head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.most-ordered__head .section-title{margin:0}
+.most-ordered__toggle{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(109,37,96,.25);background:#fff;color:#4a1740;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(43,18,48,.12)}
+.most-ordered__viewport{overflow:hidden;direction:ltr;cursor:grab;touch-action:pan-y;padding:6px 2px 14px}
+.most-ordered__viewport:active{cursor:grabbing}
+.most-ordered__track{display:flex;width:max-content;will-change:transform}
+.most-ordered__slide{flex:0 0 260px;width:260px;padding-inline-end:16px;direction:rtl}
+.most-ordered__slide .product-row{height:100%;margin:0}
+.most-ordered__slide .product-row__media img{object-fit:contain!important;background:#fff}
+body.dark .most-ordered__toggle{background:#1e1a24;color:#f0e4f4}
+@media(max-width:768px){.most-ordered__slide{flex-basis:220px;width:220px}}
