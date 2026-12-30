@@ -57,7 +57,7 @@ class CategoryController extends Controller
             'description_en'  => ['nullable', 'string'],
             'slug'        => ['nullable', 'string', 'max:255', 'unique:categories,slug'],
             'is_active'   => ['nullable', 'boolean'],
-            'sort_order'  => ['nullable', 'integer', 'min:0'],
+            'sort_order'  => ['nullable', 'integer', 'min:0'], 'display_mode' => ['nullable', 'in:grid,marquee_right,marquee_left,circular'],
             'image'       => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
@@ -116,7 +116,7 @@ class CategoryController extends Controller
             'description_en'  => ['nullable', 'string'],
             'slug'        => ['nullable', 'string', 'max:255', 'unique:categories,slug,' . $category->id],
             'is_active'   => ['nullable', 'boolean'],
-            'sort_order'  => ['nullable', 'integer', 'min:0'],
+            'sort_order'  => ['nullable', 'integer', 'min:0'], 'display_mode' => ['nullable', 'in:grid,marquee_right,marquee_left,circular'],
             'image'       => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
