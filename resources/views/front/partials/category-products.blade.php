@@ -23,7 +23,6 @@ $reps = $items->count() >= 6 ? 1 : 2;
 <div class="cat-circ-stage" data-circ-stage>
 @for($r = 0; $r < $reps; $r++)
 @foreach($items as $i => $p)
-<div class="cat-circ-bg" data-circ-bg><span class="cat-circ-logo"><img src="/favicon.jpeg" alt="مأرب" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></span></div>
 <div class="cat-circ-slide" data-circ-slide data-index="{{ $i }}">@include('front.partials.product-row', ['p' => $p])</div>
 @endforeach
 @endfor
