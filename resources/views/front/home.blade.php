@@ -238,18 +238,9 @@ use Carbon\Carbon;
 
 
 @if(in_array('categories', $homeSections))
-<div class="section-head" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
+<div class="home-search" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
 
-    <h2 class="section-title dark-text">
-        {{ FrontLang::t('ابدأ من القسم الأقرب لذوقك', 'Start with the category that matches your taste') }}
-    </h2>
-
-    <p class="section-description">
-        {{ FrontLang::t(
-            'تصفح أقسام المنيو بسرعة ثم انتقل مباشرة إلى الأطباق والتفاصيل.',
-            'Browse menu categories quickly and jump directly to dishes and details.'
-        ) }}
-    </p>
+    <form class="hero__search" action="{{ route('menu.index') }}" method="get" role="search"><input type="search" name="q" placeholder="{{ FrontLang::t('ابحث عن طبق', 'Search for a dish') }}" aria-label="{{ FrontLang::t('ابحث عن طبق', 'Search for a dish') }}"><button type="submit">{{ FrontLang::t('بحث', 'Search') }}</button></form>
 
 </div>
 {{-- شريط التصنيفات: دوائر كالمنيو داخل شريط زجاجي ثابت يظهر ما خلفه عند السحب --}}
