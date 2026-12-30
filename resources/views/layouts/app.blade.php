@@ -190,7 +190,7 @@ if (app()->getLocale() === 'ar' && isset($seoData['title'])) {
                 </div>
 
                 <a class="nav__link" href="{{ route('home') }}">{{ FrontLang::t('الرئيسية', 'Home') }}</a>
-                <a class="nav__link" href="{{ route('menu.index') }}">{{ FrontLang::t('المنيو', 'Menu') }}</a>
+                <a class="nav__link" href="{{ route('menu.index') }}">{{ FrontLang::t('المنيو', 'Menu') }}</a><a class="nav__link fav-link" href="{{ route('favorites') }}"><span class="fav-link__heart">♥</span> {{ FrontLang::t('المفضلة', 'Favorites') }}<span class="fav-count" data-fav-count hidden>0</span></a>
                 @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
                     <a class="nav__link fav-link" href="{{ route('favorites') }}"><span class="fav-link__heart">♥</span> {{ FrontLang::t('المفضلة', 'Favorites') }}<span class="fav-count" data-fav-count hidden>0</span></a><a class="nav__link" href="{{ route('cart.index') }}">{{ FrontLang::t('السلة', 'Cart') }}</a>
                 @endif
@@ -211,7 +211,7 @@ if (app()->getLocale() === 'ar' && isset($seoData['title'])) {
                 @endif
                 @if($siteSettings?->enable_dark_mode ?? true)
                     <button id="themeToggle" class="theme-toggle nav__link" type="button" style="border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; line-height: 1;">☾</button>
-                @endif<a class="nav__link lang-toggle-mobile" href="{{ route('front.lang', $frontLang === 'ar' ? 'en' : 'ar') }}" aria-label="{{ $frontLang === 'ar' ? 'English' : 'العربية' }}">{{ $frontLang === 'ar' ? 'EN' : 'AR' }}</a>
+                @endif<a class="nav__link fav-link" href="{{ route('favorites') }}" aria-label="{{ FrontLang::t('المفضلة', 'Favorites') }}"><span class="fav-link__heart">♥</span><span class="fav-count" data-fav-count hidden>0</span></a><a class="nav__link lang-toggle-mobile" href="{{ route('front.lang', $frontLang === 'ar' ? 'en' : 'ar') }}" aria-label="{{ $frontLang === 'ar' ? 'English' : 'العربية' }}">{{ $frontLang === 'ar' ? 'EN' : 'AR' }}</a>
                 @if(($siteSettings?->ordering_mode ?? 'full') !== 'whatsapp_only')
                     <a class="nav__link fav-link" href="{{ route('favorites') }}" aria-label="{{ FrontLang::t('المفضلة', 'Favorites') }}"><span class="fav-link__heart">♥</span><span class="fav-count" data-fav-count hidden>0</span></a><a href="{{ route('cart.index') }}" class="nav__link cart-link" title="{{ FrontLang::t('السلة', 'Cart') }}">
                         🛒
