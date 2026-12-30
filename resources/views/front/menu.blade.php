@@ -96,11 +96,11 @@
                         <section class="menu-section" id="cat-{{ $cat->slug }}" data-cat-slug="{{ $cat->slug }}">
                             <h3 class="menu-section__title">{{ FrontLang::db($cat->name, $cat->name_en ?? null) }}</h3>
                             <div class="menu-products">
-                                @foreach($cat->products as $p)
+                                @include('front.partials.category-products', ['products' => $cat->products, 'mode' => $cat->display_mode ?? 'grid', 'gridClass' => 'menu-products'])@if(false)@foreach($cat->products as $p)
                                     @include('front.partials.product-row', ['p' => $p])
                                 @endforeach
                             </div>
-                        </section>
+                        @endif</section>
                     @endif
                 @endforeach
             @endif
