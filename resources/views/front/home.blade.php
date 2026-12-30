@@ -238,7 +238,7 @@ use Carbon\Carbon;
 
 
 @if(in_array('categories', $homeSections))
-@php $mostOrdered = \App\Models\Product::with('category')->where('is_active', true)->where('is_most_ordered', true)->orderBy('sort_order')->take(12)->get(); if ($mostOrdered->isEmpty()) { $mostOrdered = \App\Models\Product::with('category')->where('is_active', true)->whereHas('category', function ($q) { $q->where('name', 'like', '%الأكثر%')->orWhere('slug', 'like', '%best%')->orWhere('slug', 'like', '%most%'); })->orderBy('sort_order')->take(12)->get(); } @endphp @if($mostOrdered->isNotEmpty())<section class="most-ordered" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}" aria-label="{{ FrontLang::t('الأكثر طلبًا', 'Most Ordered') }}"><div class="most-ordered__head"><h2 class="section-title dark-text">{{ FrontLang::t('الأكثر طلبًا', 'Most Ordered') }}</h2><button type="button" class="most-ordered__toggle" data-marquee-toggle aria-pressed="false" aria-label="{{ FrontLang::t('إيقاف أو تشغيل الحركة', 'Pause or play motion') }}"><span data-marquee-icon>❚❚</span></button></div><div class="most-ordered__viewport" data-marquee><div class="most-ordered__track" data-marquee-track>@foreach($mostOrdered as $p)<div class="most-ordered__slide">@include('front.partials.product-row', ['p' => $p])</div>@endforeach</div></div></section>@endif <div class="home-search" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
+<div class="home-search" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
 
     <form class="hero__search" action="{{ route('menu.index') }}" method="get" role="search"><input type="search" name="q" placeholder="{{ FrontLang::t('ابحث عن طبق', 'Search for a dish') }}" aria-label="{{ FrontLang::t('ابحث عن طبق', 'Search for a dish') }}"><button type="submit">{{ FrontLang::t('بحث', 'Search') }}</button></form>
 
@@ -271,7 +271,7 @@ use Carbon\Carbon;
 @php $selectedHomeCat = ($categories ?? collect())->firstWhere('slug', $catSlug ?? ''); $isBestHomeCat = $selectedHomeCat ? (str_contains($selectedHomeCat->slug, 'الأكثر') or str_contains($selectedHomeCat->name, 'الأكثر')) : false; $homeProductsTitle = (empty($q) == false) ? 'نتائج البحث' : (($selectedHomeCat and $isBestHomeCat == false) ? $selectedHomeCat->name : 'أشهر الأطباق'); @endphp
 <div id="home-products" style="margin-top:14px;scroll-margin-top:190px; order:{{ $homeSectionOrder['products'] ?? 5 }};" class="dark-section">
     <h2 class="page-title dark-text" style="margin-bottom:6px;">
-        {{ FrontLang::t($homeProductsTitle, 'Popular Dishes') }}
+        {{ empty($q) && (empty($catSlug) || $isBestHomeCat) ? FrontLang::t('الأكثر طلبًا', 'Most Ordered') : FrontLang::t($homeProductsTitle, 'Popular Dishes') }}
     </h2>
 
     <p class="page-subtitle dark-text" style="margin-top:0;">
@@ -289,11 +289,7 @@ use Carbon\Carbon;
             {{ FrontLang::t('لا توجد منتجات مطابقة حاليا.', 'No matching products found.') }}
         </p>
     @else
-        <div class="menu-products home-products-list">
-            @foreach($products as $p)
-                @include('front.partials.product-row', ['p' => $p])
-            @endforeach
-        </div>
+        @if(empty($q) && (empty($catSlug) || $isBestHomeCat))@php $mostOrdered = \App\Models\Product::with('category')->where('is_active', true)->where('is_most_ordered', true)->orderBy('sort_order')->take(12)->get(); if ($mostOrdered->isEmpty()) { $mostOrdered = $products; } @endphp<div class="most-ordered__head"><button type="button" class="most-ordered__toggle" data-marquee-toggle aria-pressed="false" aria-label="{{ FrontLang::t('إيقاف أو تشغيل الحركة', 'Pause or play motion') }}"><span data-marquee-icon>❚❚</span></button></div><div class="most-ordered__viewport" data-marquee><div class="most-ordered__track" data-marquee-track>@foreach($mostOrdered as $p)<div class="most-ordered__slide">@include('front.partials.product-row', ['p' => $p])</div>@endforeach</div></div>@else<div class="menu-products home-products-list">@foreach($products as $p)@include('front.partials.product-row', ['p' => $p])@endforeach</div>@endif
     @endif
 </div>
 
