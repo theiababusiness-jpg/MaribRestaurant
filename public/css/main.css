@@ -2259,3 +2259,15 @@ body .home-products-list .product-row__foot button,body .home-products-list .pro
 @media(min-width:769px){.home-products-list{grid-template-columns:repeat(4,1fr)!important;gap:14px!important}body .home-products-list .product-row__media{height:120px!important}.home-products-list .product-row__title{font-size:.95rem!important}.home-products-list .product-row__en{display:block!important;font-size:.75rem!important}.home-products-list .product-row__foot{flex-direction:row!important;align-items:center!important}.home-products-list .product-row__price{font-size:1rem!important;text-align:start}body .home-products-list .product-row__foot button,body .home-products-list .product-row__foot a{padding:8px 12px!important;font-size:.8rem!important}}
 @media(min-width:1024px){.home-products-list{grid-template-columns:repeat(5,1fr)!important}body .home-products-list .product-row__media{height:130px!important}}
 @media(min-width:1400px){.home-products-list{grid-template-columns:repeat(6,1fr)!important}}
+
+.home-info{max-width:1100px;margin:26px auto 10px;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.home-browse-menu{display:flex;align-items:center;justify-content:center;gap:10px;background:#7a3e78;color:#fff!important;font-weight:900;font-size:1.15rem;padding:16px;border-radius:18px;text-decoration:none;box-shadow:0 10px 24px rgba(122,62,120,.28)}
+.home-info-card{position:relative;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid rgba(122,62,120,.16);border-radius:22px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(74,23,64,.07)}
+.home-info-card strong{display:block;font-size:1.35rem;color:#4a1740;margin-bottom:8px}
+.home-info-card small{display:block;font-size:1rem;line-height:1.9;color:#6b5a6d}
+.home-info-icon{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#7a3e78;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900}
+.home-card-link{position:absolute;inset:0;border-radius:22px}
+.home-phone{position:relative;z-index:1;display:inline-block;margin-top:8px;font-weight:900;font-size:1.25rem;color:#7a3e78;text-decoration:none}
+body.dark .home-info-card{background:#1e1a24;border-color:rgba(255,255,255,.1)}
+body.dark .home-info-card strong{color:#f0e4f4}
+body.dark .home-info-card small{color:#cbbfd2}
