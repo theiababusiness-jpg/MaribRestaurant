@@ -297,5 +297,5 @@ use Carbon\Carbon;
 @endif
     </div>
 
-@endsection
+<section class="home-info"><a class="home-browse-menu" href="{{ route('menu.index') }}"><span>🍽️</span> {{ FrontLang::t('تصفح المنيو', 'Browse the menu') }}</a><a class="home-info-card" href="{{ route('about') }}"><span class="home-info-icon">ⓘ</span><span><strong>{{ FrontLang::t('من نحن', 'About us') }}</strong><small>{{ FrontLang::t('مطاعم مأرب للأكلات الشعبية في حي السلام بالدمام — مندي ومظبي وفحسة وفطور يمني على مدار 24 ساعة، بخيارات استلام من الفرع أو توصيل.', 'Marib Restaurants for traditional dishes in Al Salam, Dammam — mandi, madhbi, fahsa and Yemeni breakfast, 24 hours, for pickup or delivery.') }}</small></span></a><div class="home-info-card home-contact-card"><a class="home-card-link" href="{{ route('contact') }}" aria-label="{{ FrontLang::t('اتصل بنا', 'Contact us') }}"></a><span class="home-info-icon">☎</span><span><strong>{{ FrontLang::t('اتصل بنا', 'Contact us') }}</strong><small>{{ FrontLang::t('للطلب والاستفسار اتصل بنا أو راسلنا واتساب، في خدمتكم 24 ساعة.', 'Call or WhatsApp us to order or ask — we serve you 24 hours.') }}</small><a class="home-phone" href="tel:+966558111372" dir="ltr">0558111372</a></span></div></section> @endsection
 
