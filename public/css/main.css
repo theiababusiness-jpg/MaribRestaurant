@@ -2339,3 +2339,6 @@ main,section,article,div{min-width:0}
 
 
 .menu-products.home-products-list,.menu-products.cat-grid{display:grid!important}
+
+@media(min-width:1024px){.menu-sheet{max-width:1100px!important;width:min(1100px,100% - 32px)!important;margin-inline:auto!important}}
+
