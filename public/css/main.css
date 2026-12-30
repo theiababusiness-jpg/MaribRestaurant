@@ -2238,3 +2238,4 @@ body .pill-btn__price,body .product-row__foot a span{display:none!important}
 
 body .product-row__foot a span:first-child{display:inline!important}body .product-row__foot a .pill-btn__price{display:none!important}
 
+body [data-favorites-grid] .product-row[style*="none"]{display:none!important}[data-favorites-grid]>.product-row[style*="none"]{display:none!important}
