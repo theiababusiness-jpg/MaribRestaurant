@@ -19,7 +19,7 @@
     }
 @endphp
 
-<article class="product-row">
+<article class="product-row" data-fav-card="{{ $p->id }}"><button type="button" class="fav-btn" data-fav-toggle="{{ $p->id }}" aria-pressed="false" aria-label="{{ FrontLang::t('المفضلة', 'Favorite') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg></button>
     <a class="product-row__media" href="{{ route('product.show', $p) }}" aria-label="{{ FrontLang::db($p->name, $p->name_en ?? null) }}">
         @if(!empty($p->image_path))
             <img src="{{ asset($p->image_path) }}" alt="{{ FrontLang::db($p->name, $p->name_en ?? null) }}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\'><rect width=\'100%25\' height=\'100%25\' fill=\'%23e5dbe5\'/><text x=\'50%25\' y=\'56%25\' font-size=\'52\' text-anchor=\'middle\'>🍽️</text></svg>'">
