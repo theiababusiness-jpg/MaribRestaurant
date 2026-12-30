@@ -2331,3 +2331,10 @@ main,section,article,div{min-width:0}
 .home-info{width:min(1100px,100% - 32px);max-width:1100px;padding-inline:0}
 .menu-cats,.menu-cat-row,.cats-row{max-width:100%;overflow-x:auto;scrollbar-width:none}
 @media(max-width:480px){.cat-grid .product-row,.home-products-list .product-row{padding:6px!important}body .cat-grid .product-row__media{height:92px!important}.cat-marquee-slide{flex-basis:min(200px,62vw);width:min(200px,62vw)}}
+
+.menu-products{display:block!important}
+.menu-products>.cat-grid,.menu-products>.cat-display{display:grid;width:100%!important;max-width:100%!important}
+.menu-products>.cat-display{display:block}
+
+
+
