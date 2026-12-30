@@ -4,7 +4,7 @@ $gridClass = $gridClass ?? 'menu-products home-products-list';
 $items = collect($products);
 $isMarquee = in_array($mode, ['marquee_right','marquee_left'], true);
 $isCircular = $mode === 'circular' && $items->count() > 1;
-$reps = $items->count() >= 5 ? 1 : (int) ceil(6 / max(1, $items->count()));
+$reps = $items->count() >= 6 ? 1 : 2;
 @endphp
 @if($isMarquee)
 <div class="cat-display" data-cat-display>
@@ -19,7 +19,7 @@ $reps = $items->count() >= 5 ? 1 : (int) ceil(6 / max(1, $items->count()));
 </div>
 @endif
 @if($isCircular)
-<div class="cat-display cat-circular" data-cat-display data-circular data-count="{{ $items->count() }}">
+<div class="cat-display cat-circular" data-cat-display data-circular2 data-count="{{ $items->count() }}">
 <div class="cat-circ-stage" data-circ-stage>
 @for($r = 0; $r < $reps; $r++)
 @foreach($items as $i => $p)
@@ -28,7 +28,7 @@ $reps = $items->count() >= 5 ? 1 : (int) ceil(6 / max(1, $items->count()));
 @endforeach
 @endfor
 </div>
-<div class="cat-circ-controls"><button type="button" data-circ-prev aria-label="Previous">‹</button><span data-circ-counter>1 / {{ $items->count() }}</span><span class="cat-circ-dots" data-circ-dots></span><button type="button" data-circ-toggle aria-label="Pause">❚❚</button><button type="button" data-circ-next aria-label="Next">›</button></div>
+<div class="cat-circ-controls"><button type="button" data-circ-prev aria-label="Previous">‹</button><span data-circ-counter>1 / {{ $items->count() }}</span><span class="cat-circ-dots" data-circ-dots></span><button type="button" data-circ-toggle aria-label="Pause">❚❚</button><button type="button" data-circ-next aria-label="Next">›</button></div><p class="cat-circ-hint">اسحب يمينًا أو يسارًا للتنقل بين الأصناف</p>
 </div>
 @endif
 @if(!$isMarquee && !$isCircular)
