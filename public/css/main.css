@@ -2224,3 +2224,8 @@ body.dark .product-row__price{color:#f0e4f4}
 .product-row__pill{background:var(--primary-color,#7a3e78)!important;color:#fff!important}
 .product-row__pill span:last-child{display:none!important}
 .product-row__pill span:first-child{display:inline!important}
+
+body .product-row__media{width:100%!important;max-width:none!important;flex:0 0 auto!important;align-self:stretch}
+body .product-row__media img{width:100%!important;max-width:none!important;height:180px!important;object-fit:cover!important}
+body .most-ordered__slide .product-row__media img{object-fit:cover!important}
+body .product-row__pill{background:#7a3e78!important;color:#fff!important}
