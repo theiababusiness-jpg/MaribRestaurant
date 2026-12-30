@@ -471,3 +471,40 @@ render();restart();}
 function init(){document.querySelectorAll('[data-cat-marquee]').forEach(initMarquee);document.querySelectorAll('[data-circular]').forEach(initCircular);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* True cylinder circular display */
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function visible(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&!document.hidden;}
+function init(root){
+var stage=root.querySelector('[data-circ-stage]'),slides=[].slice.call(root.querySelectorAll('[data-circ-slide]')),bgs=[].slice.call(root.querySelectorAll('[data-circ-bg]')),count=parseInt(root.getAttribute('data-count')||slides.length,10),n=slides.length;if(!stage||!n)return;
+var pos=0,target=0,playing=!reduced,drag=false,moved=false,sx=0,sp=0,vel=0,lastT=0,timer=null;
+var counter=root.querySelector('[data-circ-counter]'),dots=root.querySelector('[data-circ-dots]');
+for(var i=0;i<count;i++){(function(idx){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',''+(idx+1));b.addEventListener('click',function(){go(idx);restart();});dots.appendChild(b);})(i);}
+function place(el,off,deep,scaleMul){
+var ang=off*62,rad=ang*Math.PI/180,R=Math.max(170,Math.min(350,stage.clientWidth*0.44)),a=Math.abs(off);
+var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang));
+var sc=(1-Math.min(a,2.2)*0.11)*scaleMul;
+el.style.transform='translateX('+x+'px) translateZ('+z+'px) rotateY('+rot+'deg) scale('+sc+')';
+el.style.opacity=a>2.7?'0':String(Math.max(.25,1-Math.max(0,a-1.6)*0.55));
+el.style.zIndex=String(100-Math.round(a*12)-(deep?30:0));}
+function render(){
+slides.forEach(function(el,i){var off=i-pos;off=((off%n)+n)%n;if(off>n/2)off-=n;place(el,off,0,1);el.style.pointerEvents=Math.abs(off)<2.7?'auto':'none';el.setAttribute('data-off',off);});
+bgs.forEach(function(el,i){var off=(i+0.5)-pos;off=((off%n)+n)%n;if(off>n/2)off-=n;place(el,off,95,0.86);});
+var cur=((Math.round(target)%count)+count)%count;if(counter)counter.textContent=(cur+1)+' / '+count;[].slice.call(dots.children).forEach(function(d,i){d.classList.toggle('on',i===cur);});}
+function frame(){if(!drag){pos+=(target-pos)*0.085;if(Math.abs(target-pos)<0.001)pos=target;}render();requestAnimationFrame(frame);}
+function go(idx){var cur=((Math.round(target)%n)+n)%n,d=idx-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;target=Math.round(target)+d;render();}
+function step(d){target=Math.round(target)+d;render();}
+function restart(){clearInterval(timer);if(playing&&!reduced)timer=setInterval(function(){if(visible(root)&&!drag)step(1);},2000);}
+root.querySelector('[data-circ-next]').addEventListener('click',function(){step(1);restart();});
+root.querySelector('[data-circ-prev]').addEventListener('click',function(){step(-1);restart();});
+var tg=root.querySelector('[data-circ-toggle]');tg.textContent=playing?'❚❚':'▶';tg.addEventListener('click',function(){playing=!playing;tg.textContent=playing?'❚❚':'▶';restart();});
+stage.addEventListener('pointerdown',function(e){drag=true;moved=false;sx=e.clientX;sp=pos;vel=0;lastT=performance.now();});
+window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;if(moved){var now=performance.now(),np=sp-dx/170;vel=(np-pos)/Math.max(1,now-lastT)*16;pos=np;target=pos;lastT=now;}});
+window.addEventListener('pointerup',function(){if(!drag)return;drag=false;target=Math.round(pos+vel*2.2);restart();setTimeout(function(){moved=false;},60);});
+stage.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();return;}var s=e.target.closest('[data-circ-slide]');if(s){var off=parseFloat(s.getAttribute('data-off')||'0');if(Math.abs(off)>0.5){e.preventDefault();e.stopPropagation();target=Math.round(target)+Math.round(off);restart();}}},true);
+stage.querySelectorAll('img').forEach(function(i){i.draggable=false;});
+render();requestAnimationFrame(frame);restart();}
+function initAll(){document.querySelectorAll('[data-circular2]').forEach(init);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll);else initAll();
+})();
