@@ -116,7 +116,7 @@
                 <button class="btn" type="submit">حفظ التعديل</button>
                 <a class="btn btn--ghost" href="{{ route('admin.categories.index') }}">رجوع</a>
             </div>
-        </form>
+        @php $dm = old('display_mode', $category->display_mode ?? 'grid'); @endphp<div style="margin:14px 0"><label class="label">طريقة عرض منتجات هذا القسم</label><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">@foreach(['grid'=>['▦▦','عادي ثابت شبكي'],'marquee_right'=>['➡▦','متحرك يمينًا'],'marquee_left'=>['⬅▦','متحرك يسارًا'],'circular'=>['◎▦','دائري ثلاثي الأبعاد']] as $val=>$opt)<label style="border:2px solid #d8c4da;border-radius:14px;padding:12px;text-align:center;cursor:pointer"><input type="radio" name="display_mode" value="{{ $val }}" @checked($dm===$val)><div style="font-size:28px;color:#7a3e78;line-height:1.4">{{ $opt[0] }}</div><div>{{ $opt[1] }}</div></label>@endforeach</div></div></form>
     </div>
 
 </div>
