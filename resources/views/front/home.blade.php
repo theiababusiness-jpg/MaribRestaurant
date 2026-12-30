@@ -246,7 +246,7 @@ use Carbon\Carbon;
 {{-- شريط التصنيفات: دوائر كالمنيو داخل شريط زجاجي ثابت يظهر ما خلفه عند السحب --}}
 <div class="home-cats-wrap" style="order:{{ $homeSectionOrder['categories'] ?? 4 }}">
     <div class="home-cats">
-        @foreach($categories as $cat)
+        <a class="menu-cat {{ ($catSlug === 'favorites') ? 'is-active' : '' }}" href="{{ route('home', ['cat' => 'favorites']) }}#home-products"><span class="menu-cat__img fav-cat__heart">♥</span><span class="menu-cat__name">{{ FrontLang::t('المفضلة', 'Favorites') }}</span></a>@foreach($categories as $cat)
             <a
                 class="menu-cat {{ ($catSlug === $cat->slug) ? 'is-active' : '' }}" @if($catSlug === $cat->slug) aria-current="true" @endif
                 href="{{ route('home', ['cat' => $cat->slug]) }}#home-products"
@@ -271,7 +271,7 @@ use Carbon\Carbon;
 @php $selectedHomeCat = ($categories ?? collect())->firstWhere('slug', $catSlug ?? ''); $isBestHomeCat = $selectedHomeCat ? (str_contains($selectedHomeCat->slug, 'الأكثر') or str_contains($selectedHomeCat->name, 'الأكثر')) : false; $homeProductsTitle = (empty($q) == false) ? 'نتائج البحث' : (($selectedHomeCat and $isBestHomeCat == false) ? $selectedHomeCat->name : 'أشهر الأطباق'); @endphp
 <div id="home-products" style="margin-top:14px;scroll-margin-top:190px; order:{{ $homeSectionOrder['products'] ?? 5 }};" class="dark-section">
     <h2 class="page-title dark-text" style="margin-bottom:6px;">
-        {{ empty($q) && (empty($catSlug) || $isBestHomeCat) ? FrontLang::t('الأكثر طلبًا', 'Most Ordered') : FrontLang::t($homeProductsTitle, 'Popular Dishes') }}
+        {{ $catSlug === 'favorites' ? FrontLang::t('المفضلة', 'Favorites') : (empty($q) && (empty($catSlug) || $isBestHomeCat) ? FrontLang::t('الأكثر طلبًا', 'Most Ordered') : FrontLang::t($homeProductsTitle, 'Popular Dishes')) }}
     </h2>
 
     <p class="page-subtitle dark-text" style="margin-top:0;">
@@ -284,7 +284,7 @@ use Carbon\Carbon;
         @endif
     </p>
 
-    @if($products->count() === 0)
+    @if($catSlug === 'favorites')@php $favProducts = \App\Models\Product::with('category')->where('is_active', true)->orderBy('sort_order')->get(); @endphp<div class="favorites-empty" data-favorites-empty hidden><p>{{ FrontLang::t('لا توجد أصناف في مفضلتك بعد. تصفح المنيو واضغط القلب على أي صنف يعجبك.', 'No favorites yet. Browse the menu and tap the heart on any dish you like.') }}</p><a class="btn btn-primary" href="{{ route('menu.index') }}">{{ FrontLang::t('تصفح المنيو', 'Browse the menu') }}</a></div><div class="menu-products home-products-list" data-favorites-grid>@foreach($favProducts as $p)@include('front.partials.product-row', ['p' => $p])@endforeach</div>@elseif($products->count() === 0)
         <p class="page-subtitle dark-text">
             {{ FrontLang::t('لا توجد منتجات مطابقة حاليا.', 'No matching products found.') }}
         </p>
