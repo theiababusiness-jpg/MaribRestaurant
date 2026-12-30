@@ -2229,3 +2229,8 @@ body .product-row__media{width:100%!important;max-width:none!important;flex:0 0 
 body .product-row__media img{width:100%!important;max-width:none!important;height:180px!important;object-fit:cover!important}
 body .most-ordered__slide .product-row__media img{object-fit:cover!important}
 body .product-row__pill{background:#7a3e78!important;color:#fff!important}
+
+body .product-row__media{height:180px!important}
+body .product-row__media img{height:100%!important}
+body .product-row__foot button,body .product-row__foot a{background:#7a3e78!important;color:#fff!important;border-radius:999px!important;padding:10px 18px!important;font-weight:800;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+body .product-row__foot button span:last-child,body .product-row__foot a span:last-child{display:none!important}
