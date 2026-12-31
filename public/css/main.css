@@ -2363,3 +2363,6 @@ body .product-row__media,body .cat-grid .product-row__media,body .cat-marquee-sl
 
 body .product-row__media{max-height:none!important;min-height:0!important}
 body .product-row__media{aspect-ratio:4/3}
+
+.menu-products:has(>article.product-row){display:flex!important;flex-wrap:wrap;gap:16px}.menu-products>article.product-row{flex:0 1 260px;max-width:280px}@media(max-width:768px){.menu-products>article.product-row{flex-basis:calc(50% - 8px);max-width:none}}
+.cat-circ-stage{height:490px}@media(max-width:768px){.cat-circ-stage{height:430px}}
