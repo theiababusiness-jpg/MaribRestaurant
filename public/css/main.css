@@ -2369,3 +2369,18 @@ body .product-row__media{aspect-ratio:4/3}
 
 /* Circular: phone layout */
 @media(max-width:600px){.cat-circ-slide{width:58vw!important;margin-left:-29vw!important}.cat-circ-bg{width:50vw!important;margin-left:-25vw!important;height:300px!important}.cat-circ-stage{height:345px!important}.cat-display{padding-bottom:28px}}
+
+/* Circular: warm stage, taller card, prominent cream cards */
+.cat-circ-stage{background:linear-gradient(180deg,#fdf8f0,#f7ecdc)!important;border-radius:28px;box-shadow:inset 0 0 0 1px #f0e2cd}
+body.dark .cat-circ-stage{background:linear-gradient(180deg,#2b2133,#211826)!important;box-shadow:inset 0 0 0 1px #3a2c44}
+.cat-circ-slide{width:245px!important;margin-left:-122.5px!important}
+body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
+.cat-circ-slide .product-row{box-shadow:0 18px 35px rgba(90,45,90,.18)!important;border:1px solid #efe3f0!important}
+.cat-circ-bg{width:290px!important;margin-left:-145px!important;height:400px!important;top:8px!important;border:1px solid #ead9c2!important;box-shadow:0 16px 32px rgba(120,85,40,.16)!important}
+@media(max-width:600px){.cat-circ-slide{width:58vw!important;margin-left:-29vw!important}.cat-circ-bg{width:62vw!important;margin-left:-31vw!important;height:335px!important;top:14px!important}.cat-circ-stage{height:400px!important}}
+
+
+
+
+
+
