@@ -2384,3 +2384,11 @@ body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
 
 
 
+
+/* Circular five-card: smaller cards, clear gaps, outer edges visible */
+[data-circular2]{max-width:880px;margin-inline:auto}
+[data-circular2] .cat-circ-stage{height:470px}
+[data-circular2] .cat-circ-slide{width:218px!important;margin-left:-109px!important;will-change:transform,opacity}
+[data-circular2] .cat-circ-bg{width:254px!important;margin-left:-127px!important;height:368px!important;top:16px!important;will-change:transform,opacity}
+@media(max-width:900px){[data-circular2] .cat-circ-slide{width:198px!important;margin-left:-99px!important}[data-circular2] .cat-circ-bg{width:232px!important;margin-left:-116px!important;height:340px!important}}
+@media(max-width:600px){[data-circular2] .cat-circ-stage{height:400px}[data-circular2] .cat-circ-slide{width:38vw!important;margin-left:-19vw!important;top:22px}[data-circular2] .cat-circ-bg{width:43vw!important;margin-left:-21.5vw!important;height:292px!important;top:8px!important}[data-circular2] .product-row__body{padding:10px}[data-circular2] .product-row__title{font-size:.92rem}[data-circular2] .product-row__price{font-size:.95rem}}
