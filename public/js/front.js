@@ -482,9 +482,9 @@ var pos=0,target=0,playing=!reduced,drag=false,moved=false,sx=0,sp=0,vel=0,lastT
 var counter=root.querySelector('[data-circ-counter]'),dots=root.querySelector('[data-circ-dots]');
 for(var i=0;i<count;i++){(function(idx){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',''+(idx+1));b.addEventListener('click',function(){go(idx);restart();});dots.appendChild(b);})(i);}
 function place(el,off,deep,scaleMul){
-var ang=off*62,rad=ang*Math.PI/180,R=Math.max(170,Math.min(350,stage.clientWidth*0.44)),a=Math.abs(off);
-var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang));
-var sc=(1-Math.min(a,2.2)*0.11)*scaleMul;
+var mob=stage.clientWidth<600,ang=off*(mob?50:58),rad=ang*Math.PI/180,R=mob?stage.clientWidth*0.56:Math.max(170,Math.min(250,stage.clientWidth*0.3)),a=Math.abs(off);
+var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang*(mob?1.5:1)));
+var sc=(1-Math.min(a,2.2)*(mob?0.15:0.11))*scaleMul;
 el.style.transform='translateX('+x+'px) translateZ('+z+'px) rotateY('+(-rot)+'deg) scale('+sc+')';
 el.style.opacity=a>2.7?'0':String(Math.max(.25,1-Math.max(0,a-1.6)*0.55));
 el.style.zIndex=String(100-Math.round(a*12)-(deep?30:0));}
