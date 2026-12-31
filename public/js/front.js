@@ -485,7 +485,7 @@ function place(el,off,deep,scaleMul){
 var ang=off*62,rad=ang*Math.PI/180,R=Math.max(170,Math.min(350,stage.clientWidth*0.44)),a=Math.abs(off);
 var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang));
 var sc=(1-Math.min(a,2.2)*0.11)*scaleMul;
-el.style.transform='translateX('+x+'px) translateZ('+z+'px) rotateY('+rot+'deg) scale('+sc+')';
+el.style.transform='translateX('+x+'px) translateZ('+z+'px) rotateY('+(-rot)+'deg) scale('+sc+')';
 el.style.opacity=a>2.7?'0':String(Math.max(.25,1-Math.max(0,a-1.6)*0.55));
 el.style.zIndex=String(100-Math.round(a*12)-(deep?30:0));}
 function render(){
