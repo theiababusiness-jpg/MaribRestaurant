@@ -483,7 +483,7 @@ var counter=root.querySelector('[data-circ-counter]'),dots=root.querySelector('[
 for(var i=0;i<count;i++){(function(idx){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',''+(idx+1));b.addEventListener('click',function(){go(idx);restart();});dots.appendChild(b);})(i);}
 function place(el,off,deep,scaleMul){
 var mob=stage.clientWidth<600,ang=off*(mob?50:54),rad=ang*Math.PI/180,R=mob?stage.clientWidth*0.56:Math.max(170,Math.min(270,stage.clientWidth*0.32)),a=Math.abs(off);
-var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang*(mob?1.5:1.25)*(deep?1.35:1)));
+var x=Math.sin(rad)*R,z=(Math.cos(rad)-1)*R-deep,rot=Math.max(-82,Math.min(82,-ang*(mob?1.5:1.12)*(deep?1.35:1)));
 var sc=(1-Math.min(a,2.2)*(mob?0.15:0.11))*scaleMul;
 el.style.transform='translateX('+x+'px) translateZ('+z+'px) rotateY('+(-rot)+'deg) scale('+sc+')';
 el.style.opacity=a>2.7?'0':String(Math.max(.25,1-Math.max(0,a-1.6)*0.55));
