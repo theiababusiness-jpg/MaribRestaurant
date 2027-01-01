@@ -2418,3 +2418,6 @@ body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
 @media(max-width:640px){.home-section{margin-block:24px}}
 
 
+
+.cat-marquee,.most-ordered,.cat-circ-stage{user-select:none;-webkit-user-select:none}.fav-btn{min-width:40px;min-height:40px}
+
