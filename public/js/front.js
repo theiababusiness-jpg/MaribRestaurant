@@ -508,3 +508,8 @@ render();requestAnimationFrame(frame);restart();}
 function initAll(){document.querySelectorAll('[data-circular2]').forEach(init);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll);else initAll();
 })();
+/* Drag smoothness: when the browser takes over a gesture for vertical page scroll (touch-action:pan-y) it fires pointercancel instead of pointerup; release any active card drag cleanly so it never sticks or fights page scrolling. */
+(function(){function release(x,y,id){try{window.dispatchEvent(new PointerEvent('pointerup',{pointerId:id||0,clientX:x||0,clientY:y||0,bubbles:true}));}catch(e){}}
+window.addEventListener('pointercancel',function(e){release(e.clientX,e.clientY,e.pointerId);},true);
+window.addEventListener('blur',function(){release(0,0,0);});
+document.addEventListener('visibilitychange',function(){if(document.hidden)release(0,0,0);});})();
