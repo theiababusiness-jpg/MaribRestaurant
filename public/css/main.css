@@ -2395,3 +2395,26 @@ body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
 
 @media(max-width:600px){[data-circular2] .product-row__foot{flex-wrap:wrap!important;gap:6px}[data-circular2] .product-row__title{font-size:.85rem}}
 
+/* UI/UX card polish: touch targets, tablet step, spacing rhythm, drag smoothness; five-card circular geometry unchanged */
+.container{width:min(1240px,92%)}
+.home-section{margin:30px auto}.section-title{margin-bottom:14px}
+.home-grid{gap:12px}.cat-grid{gap:14px}
+.btn-add,.btn-order{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.home-grid .fav-btn{width:40px;height:40px}
+.most-ordered__card img{object-fit:contain}
+.cat-marquee,.cat-circ-stage,.most-ordered{overscroll-behavior-x:contain}
+.cat-marquee img,.cat-circ-slide img,.most-ordered__card img{-webkit-user-drag:none;user-select:none}
+.menu-cats{scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.menu-cats::-webkit-scrollbar{display:none}
+.menu-cats .chip,.menu-cats a,.menu-cats button{min-height:44px;scroll-snap-align:start}
+.cat-circ-dot{width:24px;height:24px;background:transparent!important;position:relative}
+.cat-circ-dot::after{content:'';position:absolute;inset:8px;border-radius:50%;background:#d8c6e2}
+.cat-circ-dot.active::after{background:var(--primary,#6b21a8)}
+@media(min-width:641px) and (max-width:900px){.home-grid{grid-template-columns:repeat(4,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.home-section{margin:24px auto}.section-title{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.product-row,.cat-marquee-slide,.cat-circ-slide{transition:none!important}}
+
+.home-section{margin-block:30px;margin-inline:auto}.menu-cats{scroll-snap-type:x}
+@media(max-width:640px){.home-section{margin-block:24px}}
+
+
