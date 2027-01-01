@@ -2430,3 +2430,7 @@ body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
 .cat-circ-dots button::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#d8c6e2}
 .cat-circ-dots button.active::after{background:#6b21a8}
 @media(min-width:641px) and (max-width:768px){.home-products-list{grid-template-columns:repeat(4,1fr)!important}.cat-grid{grid-template-columns:repeat(3,1fr)}}
+body .most-ordered__slide .product-row__media img{object-fit:contain!important}
+.cat-grid{gap:14px!important}
+@media(min-width:1024px){.menu-sheet{max-width:1240px}}
+@media(min-width:641px) and (max-width:768px){.cat-grid{grid-template-columns:repeat(3,1fr)!important}}
