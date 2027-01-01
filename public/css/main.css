@@ -2421,3 +2421,12 @@ body .cat-circ-slide .product-row__media{aspect-ratio:1/1}
 
 .cat-marquee,.most-ordered,.cat-circ-stage{user-select:none;-webkit-user-select:none}.fav-btn{min-width:40px;min-height:40px}
 
+/* Correct selectors for the layer above */
+.container{width:min(1240px,calc(100% - 32px))!important;max-width:1240px!important}
+.home-products-list{gap:12px!important}.cat-grid{gap:14px}
+.product-row__foot button,.product-row__foot a{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.home-products-list .fav-btn{width:40px!important;height:40px!important}
+.cat-circ-dots button{width:24px;height:24px;background:transparent!important;position:relative}
+.cat-circ-dots button::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#d8c6e2}
+.cat-circ-dots button.active::after{background:#6b21a8}
+@media(min-width:641px) and (max-width:768px){.home-products-list{grid-template-columns:repeat(4,1fr)!important}.cat-grid{grid-template-columns:repeat(3,1fr)}}
