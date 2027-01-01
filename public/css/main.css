@@ -2434,3 +2434,4 @@ body .most-ordered__slide .product-row__media img{object-fit:contain!important}
 .cat-grid{gap:14px!important}
 @media(min-width:1024px){.menu-sheet{max-width:1240px}}
 @media(min-width:641px) and (max-width:768px){.cat-grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1024px){.menu-sheet{max-width:1240px!important}}
